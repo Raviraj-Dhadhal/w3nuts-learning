@@ -1,0 +1,69 @@
+<!--------
+    HTML Attributes
+----------->
+
+<!-- 
+All Elements can have attributes 
+it provides additional information about HTML elements
+
+Attributes are always specified in start tag
+attributes usually come in name/value pair, name="value"
+-->
+
+<!-- <a> tag defines hyperlinks. it uses href attribute specifies the URL of page link that you wish to go -->
+
+<!-- <img> uses src attribute to specifies the path to image to be displayed -->
+
+<!--
+2 ways to specify URL in src attribute :
+    i) absolute URL : Links to external image that is hosted on another website
+                     ex. src="https://www.w3schools.com/images/img_girl.jpg"
+    ii) relative URL : Links to an image that is hosted within website
+                     ex. src="/images/img_girl.jpg"
+-->
+
+<!--
+width and height attribute uses to defines width and height in px of image
+-->
+
+<!--
+alt is alternative text, if somehow image is not load or visible on webpage then it can shows
+-->
+
+<!--
+The style attribute is used to add styles to an element, such as color, font, size, and more. 
+ex. <p style="color:red;"> Hello </p>
+-->
+
+<!--
+lang attribute in html tag declares language of web page
+it used to assist browser search engine
+
+country code can also be added to lang attribute, first 2 will be language code and last 2 will be country code
+-->
+
+<html lang="en-US">
+</html>
+
+<!--
+title 'attribute' used to defines some extra information, when you hover mouse it will display
+-->
+<p title="I'm a tooltip">This is a paragraph.</p>
+
+<!--
+W3C recommend using quotes in attributes as when there is space in value it can't fetch correctly 
+otherwise quote is not mandatory
+-->
+
+<a href="https://www.w3schools.com/html/">Visit our HTML tutorial</a> <!-- Good -->
+<a href=https://www.w3schools.com/html/>Visit our HTML tutorial</a> <!-- Bad -->
+<p title=Description of W3Schools></p> <!-- will not display the title attribute correctly -->
+
+<!--
+Double quotes around attribute values are the most common in HTML, but single quotes can also be used.
+In some situations, when the attribute value itself contains double quotes, it is necessary to use single quotes:
+Vice versa
+-->
+
+<p title='John "ShotGun" Nelson'></p>
+<p title="John 'ShotGun' Nelson"></p>
