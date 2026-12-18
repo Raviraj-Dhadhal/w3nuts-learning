@@ -2,3 +2,108 @@
     HTML Global Attributes
 ----------->
 
+certain attributes like href(works in a only), src(works in img only)
+
+Global Attributes can be used on any element
+ex., class, id, style, title, lang
+<hr>
+
+other
+
+<!-- hidden -->
+
+hidden attributes hides an element but it stay in HTML code
+
+<p>This paragraph is visible.</p>
+<p hidden>This paragraph is hidden.</p>
+<p>This paragraph is also visible.</p>
+
+this can e used when you show content with js later
+never use hidden to sensitive information
+
+<hr>
+
+<!-- data-* attribute -->
+
+<!--
+The data-* attributes let you store your own information on an element.
+The name must start with data-, and the rest of the name is up to you, like data-color or data-price.
+The browser does not show the value, but JavaScript can read it with the dataset property:
+-->
+
+<ul>
+  <li data-color="red" onclick="showColor(this)">Apple</li>
+  <li data-color="yellow" onclick="showColor(this)">Banana</li>
+  <li data-color="orange" onclick="showColor(this)">Orange</li>
+</ul>
+
+<p id="result"></p>
+
+<script>
+function showColor(fruit) {
+  document.getElementById("result").innerHTML = fruit.innerHTML + " is " + fruit.dataset.color + ".";
+}
+</script>
+
+If you click Banana, the page shows:
+
+Banana is yellow.
+
+<hr>
+
+<!-- The contenteditable Attribute -->
+
+The contenteditable attribute lets the user change the text of an element, right in the page:
+
+<p contenteditable="true">Click here and change this text.</p>
+
+Note: The changes only live in the browser, and are gone when the user reloads the page (unless you save them with JavaScript).
+
+<hr>
+
+<!-- The spellcheck Attribute -->
+
+The spellcheck attribute turns the spelling check on or off for text the user types
+
+<textarea spellcheck="true">Spellcheck is on</textarea>
+<textarea spellcheck="false">Spellcheck is off</textarea>
+
+Tip: You can turn spellcheck off for fields where the words are not normal text, like usernames or code.
+
+<hr>
+
+<!-- The translate Attribute -->
+
+Translation tools, like the ones built into browsers, can translate a whole web page into another language.
+The translate attribute is used to tell browsers which text to NOT translate:
+
+<p>Use the <code translate="no">print()</code> function to show text.</p>
+
+Use it for names, brands, and code that must not change.
+
+<hr>
+
+<!-- dir attribute -->
+
+Some languages, like Arabic and Hebrew, are written from right to left.
+The dir attribute sets the direction of the text.
+
+The values are ltr (left to right), rtl (right to left), and auto (the browser decides):
+
+<p>This text goes from left to right.</p>
+
+<p dir="rtl">This text goes from right to left!</p>
+
+<br>
+In the example above, the second paragraph moves to the right side of the page.
+The exclamation mark also moves to the left end of the sentence, because that is where a right to left sentence ends.
+
+<hr>
+
+<!-- Other -->
+	
+tabindex	Sets the order in which elements get keyboard focus	
+draggable	Lets the user drag an element with the mouse	
+popover	    Turns an element into a popover	
+inert	    Makes an element and its content impossible to click or focus
+
