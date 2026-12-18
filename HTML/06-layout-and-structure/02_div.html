@@ -1,0 +1,98 @@
+<!--------
+    HTML div element
+----------->
+
+<!-- div is block level element so it will by default create space above and below and also take full width -->
+
+Lorem, <div style="background-color: bisque;">ipsum</div> dolor.
+
+<!-- use div as container -->
+
+<div style="background-color: red;">
+    <h2>Hii</h2>
+    <p>this is using div as container</p>
+</div>
+
+<!-- align div at center -->
+
+<!-- if you defined specific width and want it in center then use margin as auto -->
+
+<hr>
+<p> Align Center Div</p>
+<div style="background-color: red;
+            width:300;
+            margin:auto">
+    <h2>Hii</h2>
+    <p>this is using div as container</p>
+</div>
+
+<!-- using multiple div -->
+
+<hr>
+<p> Multiple Div </p>
+<div style="background-color:#FFF4A3;padding:8px;">
+  <h2>London</h2>
+  <p>London is the capital city of England.</p>
+</div>
+
+<div style="background-color:#FFC0C7;padding:8px;">
+  <h2>Oslo</h2>
+  <p>Oslo is the capital city of Norway.</p>
+</div>
+
+<div style="background-color:#D9EEE1;padding:8px;">
+  <h2>Rome</h2>
+  <p>Rome is the capital city of Italy.</p>
+</div>
+
+<!-- aligning div side-by-side -->
+
+<!----------------- using CSS flexbox ---------------->
+
+<!--
+flexbox is layout model for arranging items(horizontally or vertically) within container,
+in a flexible & responsive way
+
+flexbox contains
+flex container: the parent(div) element, where the display property set to flex or inline-flex
+one or more flex item: the direct children(divs) of the flex container becomes flex items
+-->
+
+<style>
+.container {
+  display: flex;
+}
+.container div {
+  width: 33%;
+}
+</style>
+
+<div class="container">
+  <div><h2>London</h2><p>100%</p></div>
+  <div><h2>Oslo</h2><p>width using only display:flex</p></div>
+  <div><h2>Rome</h2><p>will convert it into 33.33% as flex aautomatically shrink</p></div>
+</div>
+
+<!----------------- using CSS grids ---------------->
+
+<!--
+grid based layout module offers a grid based layout system, with rows and column which make it easy to design
+resposnsive layout. 
+sounds same as flex, but it has ability to define more than one row and position each row individually
+
+grid always contains
+flex container: the parent(div) element, where the display property set to grid or inline-grid
+one or more grid item: the direct children(divs) of the grid container becomes grid items
+-->
+<hr>
+<style>
+    .container2 {
+        display:grid;
+        grid-template-columns: 1fr 2fr 5fr
+    }
+</style>
+<div class="container2">
+    <div><h2>London</h2><p>1fr</p></div>
+    <div><h2>Oslo</h2><p>2fr</p></div>
+    <div><h2>Rome</h2><p>5fr</p></div>
+</div>
