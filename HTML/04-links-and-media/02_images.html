@@ -1,0 +1,247 @@
+<!--------
+    HTML Images
+----------->
+
+<!-- <img> tag used to embed image in web-page -->
+
+
+<!--
+img has 2 required attributes
+src & alt
+-->
+
+<!-- <img src="url" alt="alternate text" -->
+
+ <!-- 
+screen reader is a software program that reads the HTML code, and allows the user to "listen" 
+to the content. Screen readers are useful for people who are visually impaired or learning disabled 
+-->
+
+<!--
+src is for path of image
+alt is used when anyhow image is not loaded so user can get description or screen-reader read it
+-->
+
+<!--
+width and height is necessary attributes for image 
+
+Always specify the width and height of an image. 
+If width and height are not specified, the web page might flicker while the image loads.
+-->
+
+<!-- Allowed common Image format in HTML 
+
+Abbreviation	File Format	File                        Extension
+APNG	        Animated Portable Network Graphics	    .apng
+GIF	            Graphics Interchange Format	            .gif
+ICO	            Microsoft Icon	                        .ico, .cur
+JPEG	        Joint Photographic Expert Group image	.jpg, .jpeg, .jfif, .pjpeg, .pjp
+PNG	            Portable Network Graphics	            .png
+SVG	            Scalable Vector Graphics	            .svg
+
+-->
+
+<!--------
+    HTML Images as Links
+----------->
+
+<!-- put <img> inside <a></a> -->
+<a href="">
+    <img src="">
+</a>
+
+<!--------
+    HTML Floating Images 
+----------->
+
+<!-- Use the CSS float property to let the image float to the right or to the left of a text -->
+
+<p><img src="https://www.w3schools.com/html/smiley.gif" alt="Smiley face" style="float:right;width:42px;height:42px;">
+The image will float to the right of the text.</p>
+<hr>
+<p><img src="https://www.w3schools.com/html/smiley.gif" alt="Smiley face" style="float:left;width:42px;height:42px;">
+The image will float to the left of the text.</p>
+
+<!--------
+    HTML Image Maps 
+----------->
+
+<!-- HTML image map allows you to create clicable areas on image -->
+
+<!-- <map></map> defines image map while <area shape="" coords="" href="" alt=""> defines clicable areas -->
+
+<hr>
+<img src="https://www.w3schools.com/html/workplace.jpg" alt="Workspace" usemap="#workmap">
+<map name="workmap">
+    <area shape="rect" coords="34,44,270,350" alt="computer" href="https://www.w3schools.com/html/computer.htm">
+    <area shape="circle" coords="337,300,44" alt="coffee" href="https://www.w3schools.com/html/coffee.htm">
+</map>
+
+<!--
+usemap attribute use for create relationship between image and image map
+usemap attribute starts with "#" and you have to use name attribute in map tag
+-->
+
+<!-- Shape : rect,circle,poly(defines polygonal region),default(defines entire region) -->
+
+<!-- rect coordinates: above left(left from margin,top from margin), now go to below right(left from margin,top from margin) -->
+
+<!-- circle coordinates: first locate the coordinates of the center of the circle, and radius -->
+
+<!-- 
+poly contains several coordinate points, which creates a shape formed with straight lines (a polygon) 
+This can be used to create any shape.
+Like maybe a croissant shape! 
+-->
+
+<img src="https://www.w3schools.com/html/frenchfood4.jpg" alt="Crossiont shape with x and y coordinates" usemap="#poly">
+<map name="poly">
+    <area shape="poly" coords="140,121,181,116,204,160,204,222,191,270,140,329,85,355,58,352,37,322,40,259,103,161,128,147" href="https://www.w3schools.com/html/frenchfood4.jpg">
+</map>
+
+<!--------
+    HTML Background Image 
+----------->
+
+<!-- To add background image in html use style attribute with background-image property -->
+<p style="background-image: url('https://w3schools.com/html/img_girl.jpg');"> hi </p>
+
+<!-- You can also specify the background image in the <style> element, in the <head> section -->
+<style>
+p {
+  background-image: url('https://w3schools.com/html/img_girl.jpg');
+}
+</style>
+
+<!-- if you want bg as whole page you should add it in body element -->
+<style>
+body {
+  background-image: url('img_girl.jpg');
+}
+</style>
+
+<!-- 
+If the background image is smaller than the element, 
+the image will repeat itself, horizontally and vertically, until it reaches the end of the element 
+
+To avoid this use background-repeatproperty with no-repeat as value
+-->
+
+<style>
+body {
+  background-image: url('example_img_girl.jpg');
+  background-repeat: no-repeat;
+}
+</style>
+
+
+<!-- 
+if you want background cover  
+You can set background-size: cover;
+
+and make sure entire element is always covered, set background-attachment:fixed;
+The background image will cover the entire element, with no stretching (the image will keep its original proportions)
+-->
+<style>
+body {
+  background-image: url('img_girl.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+</style>
+
+<!-- 
+Background Stretch
+If you want the background image to stretch to fit the entire element, 
+you can set the background-size property to 100% 100%
+
+Try resizing the browser window, 
+and you will see that the image will stretch, but always cover the entire element.
+-->
+<style>
+body {
+  background-image: url('img_girl.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+</style>
+
+<!--------
+    HTML Pictures
+----------->
+
+<!--
+<picture> element allows developer to add multiple images sources for different sizes of screen
+<picture> element will contains one or more <source> elements, each referring to diff img using 'srcset' attribute
+this way the browser can choose the image that best fits the current view and/or device.
+
+each source element have media attribute that will tell browser that at this size show this img
+
+Always specify an <img> element as the last child element of the <picture> element. The <img> element 
+is used by browsers that do not support the <picture> element, or if none of the <source> tags match.
+-->
+<hr>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h2>The picture Element</h2>
+
+<picture>
+  <source media="(min-width: 650px)" srcset="https://www.w3schools.com/html/img_food.jpg">
+  <source media="(min-width: 465px)" srcset="https://www.w3schools.com/html/img_car.jpg">
+  <img src="https://www.w3schools.com/html/img_girl.jpg" style="width:auto;">
+</picture>
+
+<p>Resize the browser to see different versions of the picture loading at different viewport sizes.
+The browser looks for the first source element where the media query matches the user's current viewport width,
+and fetches the image specified in the srcset attribute.</p>
+
+<p>The img element is required as the last child tag of the picture declaration block.
+The img element is used to provide backward compatibility for browsers that do not support the picture element, or if none of the source tags matched.
+</p>
+
+</body>
+</html>
+
+<!-- 
+There are 2 main purpose of when you can use picture element 
+
+i) bandwidth : If you have a small screen or device, it is not necessary to load a large image file. 
+               The browser will use the first <source> element with matching attribute values,
+               and ignore any of the following elements.
+
+ii) format support : Some browsers or devices may not support all image formats. 
+                     By using the <picture> element, you can add images of all formats, 
+                     and the browser will use the first format it recognizes, and ignore any of the following elements.
+                     i.e, The browser will use the first <source> element with matching attribute values,
+                          and ignore any following <source> elements.
+-->
+
+<hr>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h2>The picture Element</h2>
+
+<picture>
+  <source srcset="https://www.w3schools.com/html/img_avatar.png">
+  <source srcset="https://www.w3schools.com/html/img_girl.jpg">
+  <img src="https://www.w3schools.com/html/img_beatles.gif" alt="Beatles" style="width:auto;">
+</picture>
+
+<p>The picture element can be used when the image format is not supported by all devices.</p>
+
+<p>The device will use the first image format it supports, and ignore the rest of the images.</p>
+
+</body>
+</html>
