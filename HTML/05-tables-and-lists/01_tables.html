@@ -1,0 +1,504 @@
+<!--------
+    HTML Tables
+----------->
+
+<!-- HTML tables alllows developer to arrange data in row and column -->
+
+<!--
+<table> - defines the table container
+<tr> - defines a table row
+<th> - defines a header cell
+<td> - defines a standard data cell
+-->
+
+<table>
+    <tr>
+        <th>Sr. no.</th>
+        <th>Country</th>
+    </tr>
+    <tr>
+        <td>1.</td>
+        <td>India</td>
+        <td> USA </td>
+    </tr>
+</table>
+
+<!--------
+    HTML Tables Cell
+----------->
+
+<!-- standard table cells is defined by <td></td> element -->
+<!-- A standard table cell can contain all sorts of HTML elements: text, images, lists, links, other tables, etc. -->
+
+<table>
+  <tr>
+    <td>Emil</td>
+    <td>Tobias</td>
+    <td>Linus</td>
+  </tr>
+</table>
+
+<!--------
+    HTML Table row
+----------->
+
+<!-- table row use <tr></tr> element -->
+
+<table>
+  <tr>
+    <td>Emil</td>
+    <td>Tobias</td>
+    <td>Linus</td>
+  </tr>
+  <tr>
+    <td>Emil</td>
+    <td>Tobias</td>
+    <td>Linus</td>
+  </tr>
+</table>
+
+<!-- You can have as many rows as you like in a table; just make sure that the number of cells are the same in each row. -->
+
+<!--------
+    HTML Table Header cell
+----------->
+
+<!--
+it is defined by <th></th> element
+By default, the text in header cells are bold and centered, but you can change that with CSS.
+-->
+<hr>
+<table>
+  <tr>
+    <th>Person 1</th>
+    <th>Person 2</th>
+    <th>Person 3</th>
+  </tr>
+  <tr>
+    <td>Emil</td>
+    <td>Tobias</td>
+    <td>Linus</td>
+  </tr>
+</table>
+
+<!--
+Table tags
+
+<table>	    Defines a table
+<th>	    Defines a header cell in a table
+<tr>	    Defines a row in a table
+<td>	    Defines a cell in a table
+<caption>	Defines a table caption
+<colgroup>	Specifies a group of one or more columns in a table for formatting
+<col>	    Specifies column properties for each column within a <colgroup> element
+<thead>	    Groups the header content in a table
+<tbody>	    Groups the body content in a table
+<tfoot>	    Groups the footer content in a table
+-->
+
+<!--------
+    HTML Table Borders
+----------->
+
+<!--
+HTML tables can have borders of different styles and shapes.
+To add a table border, use the CSS border property on table, th, and td elements:
+-->
+<style>
+table, th, td {
+  border: 1px solid black;
+}
+</style>
+
+<!-- Collapsed Border: To avoid having double borders, set the CSS border-collapse property to collapse -->
+<style>
+    table {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+</style> 
+
+<!-- 
+Style table border: If you set a background color of each cell, and give the border a 
+                         white color (the same as the document background), you get the impression 
+                         of an invisible border 
+-->
+<style>
+table, th, td {
+  border: 1px solid white;
+  border-collapse: collapse;
+}
+th, td {
+  background-color: #96D4D4;
+}
+</style>
+
+<!-- Round table border: border-radius is property used -->
+
+<style>
+    table, th, td {
+        border: 1px solid black;
+        border-radius: 10px;
+    }
+</style>
+
+<!-- 
+different border styles of table: use border-style property 
+with values: dotted, dashed, solid, double, groove, ridge, inset, outset, none, hidden
+-->
+<style> 
+th, td {
+  border-style: dotted;
+}
+</style>
+
+<!-- border-color property used for giving colour to border -->
+
+<style>
+    th,td {
+        border-color: rgba(255, 0, 0, 0.267);
+    }
+</style>
+
+<!--------
+    HTML Table sizes
+----------->
+
+<!-- 
+use style attribute with width and height property 
+use percentage to tell how much it compared to its parent 
+-->
+
+<!-- Table width: use style attribute in table element -->
+
+<hr>
+<table style="width:100%">
+  <tr>
+    <th>Firstname</th>
+    <th>Lastname</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>Jill</td>
+    <td>Smith</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Eve</td>
+    <td>Jackson</td>
+    <td>94</td>
+  </tr>
+</table>
+
+<!-- column width: use style attribute in th or td element -->
+
+<hr>
+<table style="width:100%">
+  <tr>
+    <th style="width:70%">Firstname</th>
+    <th>Lastname</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>Jill</td>
+    <td>Smith</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Eve</td>
+    <td>Jackson</td>
+    <td>94</td>
+  </tr>
+</table>
+
+<!-- Row Height: use style attribute in tr element -->
+
+<hr>
+<table style="width:100%">
+  <tr>
+    <th>Firstname</th>
+    <th>Lastname</th>
+    <th>Age</th>
+  </tr>
+  <tr style="height:200px">
+    <td>Jill</td>
+    <td>Smith</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Eve</td>
+    <td>Jackson</td>
+    <td>94</td>
+  </tr>
+</table>
+
+<!--------
+    HTML Tables headers
+----------->
+
+<!--
+<th></th> used to define table header
+it is by defualt bold and centered
+-->
+
+<!-- Vertical Table Header how to ? -->
+
+<hr>
+<table style="width:50%">
+    <tr>
+        <th></th>
+        <th>Hii</th>
+        <th>Hello</th>
+    </tr>
+    <tr>
+        <th>1.</th>
+        <td>byy</td>
+    </tr>
+    <tr>
+        <th>2.</th>
+    </tr>
+</table>
+
+<!-- if it is by default center then let's align it -->
+
+<style>
+    th{
+        text-align:right;
+    }
+</style>
+
+<!--------
+    HTML Tables Caption 
+----------->
+
+<!-- it is heading that you can give to table -->
+<!-- use immediately after table opening tag -->
+
+<hr>
+<table style="width:100%">
+  <caption>Monthly savings</caption>
+  <tr>
+    <th>Month</th>
+    <th>Savings</th>
+  </tr>
+  <tr>
+    <td>January</td>
+    <td>$100</td>
+  </tr>
+</table>
+
+<!--------
+    HTML Tables Padding & Spacing 
+----------->
+
+<!-- HTML tables can adjust the padding inside the cells, and also the space between the cells -->
+
+<!-- use this link to understand what upper line convey, https://www.w3schools.com/html/html_table_padding_spacing.asp -->
+
+<!--
+Cell Padding: space b/w cell edges & cell content, 
+              by default it is 0,
+              padding property can be used, or use padding-top,padding,bottom,padding-left,padding-right 
+-->
+
+<style>
+    th {
+        padding: 10px;
+        padding-right:20px;
+    }
+</style>
+
+<!--
+Cell Spacing: space b/w each cell 
+              by default it is 2px,
+              border-spacing property can be used on table element 
+-->
+
+<style>
+    table {
+        border-spacing: 10%;
+    }
+</style>
+
+<!--------
+    HTML Tables colspan and rowspan
+----------->
+
+<!-- 
+span means combines cells 
+colspan combines multiple column into 1 
+rowspan combines multiple row into 1
+you have to give value to attribute like how many column/row you want to combines
+-->
+
+<table>
+  <tr>
+    <th colspan="2">Name</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>B</td>
+    <td>35</td>
+  </tr>
+  <tr>
+    <td rowspan="2">hii</td>
+    <td>smith</td>
+    <td>25</td>
+  </tr>
+    <tr>
+    <td>sm</td>
+    <td>25</td>
+  </tr>
+</table>
+
+
+<!--------
+    HTML Tables Styling
+----------->
+
+<!-- HTML zebra-striped Table -->
+
+<!-- We use nth-child(odd/even) selector on tr for style with background-color property -->
+
+<style>
+tr:nth-child(even) {
+  background-color: #D6EEEE;
+}
+</style>
+
+<!-- 
+Vertical zebra-striped Table
+To make a vertical zebra-striped table, style every other column, instead of every other row. 
+
+we use nth-child(odd/even) selector on td & th (as we used both in table) for style with background-color property
+-->
+
+<style>
+td:nth-child(even), th:nth-child(even) {
+  background-color: #D6EEEE;
+}
+</style>
+
+<!--
+Combine Vertical and Horizontal Zebra Stripes
+You can combine the styling from the two examples above and you will have stripes on every other row and every other column.
+
+If you use a transparent color you will get an overlapping effect. 	 	 	 	 	 
+Use an rgba() color to specify the transparency of the color:
+-->
+
+<style>
+tr:nth-child(even) {
+  background-color: rgba(150, 212, 212, 0.4);
+}
+
+th:nth-child(even),td:nth-child(even) {
+  background-color: rgba(150, 212, 212, 0.4);
+}
+</style>
+
+<!--
+Horizontal Dividers
+If you specify borders only at the bottom of each table row, you will have a table with horizontal dividers.
+Add the border-bottom property to all tr elements to get horizontal dividers:
+-->
+
+<style>
+tr {
+  border-bottom: 1px solid #ff0000;
+}
+</style>
+
+<!--
+Hoverable Table
+Use the :hover selector on tr to highlight table rows on mouse over:
+-->
+
+<style>
+tr:hover {
+    background-color: #FFF800;
+    }
+</style>
+
+<!--------
+    HTML Table Colgroup 
+----------->
+
+<!-- colgroup element used to give styling to column rather than repeating for th and td -->
+<!-- The <colgroup> and the <col> elements are used to style specific columns of a table. -->
+
+<!--
+The <colgroup> element should be used as a container for the column specifications.
+Each group is specified with a <col> element.
+The span attribute specifies how many columns get the style.
+The style attribute specifies the style to give the columns.
+The <colgroup> tag must be a child of a <table> element and should be placed before any other table elements, 
+like <thead>, <tr>, <td> etc., but after the <caption> element, if present.
+-->
+
+<hr>
+<table width="100%">
+    <colgroup>
+        <col span="2" style="background-color: #326437;">
+    </colgroup>
+    <tr>
+        <th>MON</th>
+        <th>TUE</th>
+        <th>WED</th>
+        <th>THU</th>
+        <th>FRI</th>
+        <th>SAT</th>
+        <th>SUN</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+        <td>7</td>
+    </tr>
+    <tr>
+        <td>hi</td>
+    </tr>
+</table>
+
+<!--
+col can be used width, visibility, background & border property , other have zero effect
+-->
+
+<!--
+Style Multiple Columns 
+To style multiple columns with different styles, use more than one <col> element inside the <colgroup> 
+-->
+
+<table>
+  <colgroup>
+    <col span="5" style="background-color: #D6EEEE">
+    <col span="2" style="background-color: pink">
+  </colgroup>
+</table>
+
+<!--
+Style Last Columns
+To style for example the last two columns, insert an "empty" <col> element (with no styles) for the columns before:
+-->
+
+<table>
+  <colgroup>
+    <col span="5">
+    <col span="2" style="background-color: pink">
+  </colgroup>
+</table>
+
+<!-- Hide Columns -->
+<!-- You can hide columns with the visibility: collapse property: -->
+
+<table>
+  <colgroup>
+    <col span="5">
+    <col span="2" style="visibility: collapse">
+  </colgroup>
+</table>
