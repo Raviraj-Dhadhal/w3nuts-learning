@@ -1,0 +1,49 @@
+<!--------
+    HTML iframes
+----------->
+
+iframe means inline frames, it will allow to embedded another docment into current document 
+
+<hr>
+
+<iframe src="" title=""></iframe>
+
+<hr>
+
+src defines the url while title is necessary for screen readers
+
+<hr>
+
+always use height width as attribute or using style attribute to define iframe height,width of embedded content
+
+<hr>
+
+use border:none for removing border around embedded content or you can style by border:2px solid red
+
+<hr>
+
+<iframe src="https://www.w3schools.com/html/html_iframe.asp" style="border:none;" title="Iframe Example"></iframe>
+<iframe src="https://www.w3schools.com/html/html_iframe.asp" style="border:2px solid red;" title="Iframe Example"></iframe>
+
+<hr>
+
+you can use it to target when clicked something like that
+<br>
+An iframe can be used as the target frame for a link.
+<br>
+The target attribute of the link must refer to the "name" attribute of the iframe
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Iframe - Target for a Link</h2>
+
+<iframe src="" name="iframe_a" height="300px" width="100%" title="Iframe Example"></iframe>
+
+<p><a href="https://www.w3schools.com" target="iframe_a">W3Schools.com</a></p>
+
+<p>When the target attribute of a link matches the name of an iframe, the link will open in the iframe.</p>
+
+</body>
+</html>

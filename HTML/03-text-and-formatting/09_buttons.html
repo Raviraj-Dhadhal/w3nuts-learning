@@ -1,3 +1,42 @@
 <!--------
     HTML Buttons
 ----------->
+
+<!-- <button></button> elements define clickable button -->
+
+<!--
+user can interact with button if you have put triggered action when clicked
+otherwise by own it can't do any thing 
+-->
+
+<button> Button is interactive but can't do anything untill it not hold when clicked event </button>
+
+button can be styled by style attrirbute or style element
+<br>
+
+<button disabled>Disabled Button</button> <!-- it can't be clicked and appear faded -->
+
+<br>
+
+<!-- JS event for button -->
+
+you can use onClick attribute to make it interactive
+
+<button onClick="alert('Hello')" style="background-color: pink;"> Click Me </button>
+
+<!-- Button Types -->
+
+<!--
+type="button"    A normal clickable button (does nothing by default)
+type="submit"    Submits a form
+type="reset"     Resets all form fields
+
+always specify type attribute for button as in form by default button is used for submit
+also browser may behave differently if type is ommitted
+-->
+
+<form action="">
+  First name: <input type="text" name="fname">
+  <button type="submit">Submit</button>
+  <button type="reset">Reset Form</button>
+</form>
