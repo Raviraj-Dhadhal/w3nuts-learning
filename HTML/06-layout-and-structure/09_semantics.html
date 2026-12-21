@@ -1,0 +1,142 @@
+<!--------
+    HTML Semantics Elements
+----------->
+
+<pre>
+A semantic element clearly describes it's meaning to browser and developers
+
+Examples of semantic elements: img, table, and article - Clearly defines its content.
+
+Examples of non-semantic elements: div and span - Tells nothing about its content.
+
+</pre>
+
+<h3>Why use Semantic HTML Elements?</h3>
+
+<pre>
+
+Semantic HTML helps in three main ways:
+
+Accessability       - Screen readers and other helper-tools use semantic tags to find their way around the page. 
+                      This makes your page easier to use for people who cannot see the screen
+SEO                 - Search engines understand well-organized pages better. 
+                      The right tags can help your page show up in search results
+Easier to work with - Clear structure makes your code easier to read, fix, and change, especially in big projects
+</pre>
+
+<hr>
+
+<p> &lt;header&gt; represents container for introductory content</p>
+
+<pre>
+You can have several &lt;header&gt; elements in one HTML document, but notice that &lt;header&gt; 
+cannot be placed within a &lt;footer&gt;, &lt;address&gt; or another &lt;header&gt; element.
+</pre>
+
+<hr>
+
+<p> HTML &lt;nav&gt; Element </p>
+<pre>
+HTML &lt;nav&gt; Element
+The &lt;nav&gt; element defines a set of navigation links, like menus and table of contents.
+Notice that not all links in a document should be inside a &lt;nav&gt; element. 
+The &lt;nav&gt; element is intended for major blocks of navigation links.
+Screen readers can use this element to determine whether to omit the initial rendering of this content.
+</pre>
+
+<nav>
+  <a href="#">HTML</a> |
+  <a href="#">CSS</a> |
+  <a href="#">JavaScript</a> |
+  <a href="#">Python</a> |
+  <a href="#">SQL</a>
+</nav>
+
+<hr>
+
+<pre>
+The &lt;article&gt; element specifies independent, self-contained content.
+
+The &lt;section&gt; element defines a section in a document.
+
+Can we use the definitions to decide how to nest those elements? No, we cannot!
+
+So, you will find HTML pages with &lt;section&gt; elements containing &lt;article&gt; elements, 
+and &lt;article&gt; elements containing &lt;section&gt; elements.
+</pre>
+
+<hr>
+
+<pre>
+The &lt;aside&gt; element defines some content aside from the content it is placed in (like a sidebar).
+The &lt;aside&gt; content should be indirectly related to the surrounding content.
+</pre>
+
+<p>My family and I visited The Epcot center this summer. The weather was nice, and Epcot was amazing! I had a great summer together with my family!</p>
+
+<aside>
+<h4>Epcot Center</h4>
+<p>Epcot is a theme park at Walt Disney World Resort featuring exciting attractions, international pavilions, award-winning fireworks and seasonal special events.</p>
+</aside>
+
+<br>
+<strong>It will look normal, now see</strong>
+<br>
+
+<html>
+<style>
+.aside {
+  width: 30%;
+  padding: 10px;
+  margin: 5px 10px;
+  float: center;
+  font-style: italic;
+  border: 1px solid green;
+  border-radius: 5px;
+}
+</style>
+<p>My family and I visited The Epcot center this summer. The weather was nice, and Epcot was amazing! I had a great summer together with my family!</p>
+
+<aside class="aside">
+<h4>Epcot Center</h4>
+<p>Epcot is a theme park at Walt Disney World Resort featuring exciting attractions, international pavilions, award-winning fireworks and seasonal special events.</p>
+</aside>
+</html>
+<br>
+
+<hr>
+
+<pre>
+The &lt;footer&gt; element defines a footer for a document or section.
+</pre>
+
+<hr>
+
+<pre>
+HTML &lt;figure&gt; and &lt;figcaption&gt; Elements
+
+The &lt;figure&gt; tag specifies self-contained content, like illustrations, diagrams, photos, code listings, etc.
+
+The &lt;figcaption&gt; tag defines a caption for a &lt;figure&gt; element. The &lt;figcaption&gt; element can be placed as the first or as the last child of a &lt;figure&gt; element.
+
+The &lt;img&gt; element defines the actual image/illustration.
+</pre>
+
+<figure>
+  <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Trulli">
+  <figcaption>Fig1. - Trulli, Puglia, Italy.</figcaption>
+</figure>
+
+<hr>
+
+<pre>
+The &lt;details&gt; tag specifies additional details that the user can open and close on demand.
+
+The &lt;summary&gt; tag defines a visible heading for the &lt;details&gt; element.
+The heading can be clicked to open/hide the details.
+</pre>
+
+<details>
+<summary>Epcot Center</summary>
+<p>abc</p>
+</details>

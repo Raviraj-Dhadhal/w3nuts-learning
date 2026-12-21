@@ -1,0 +1,124 @@
+<!--------
+    HTML Responsive Web Design
+----------->
+
+<pre>
+Responsive web design is about to creating web that looks good in all devices
+
+A responsive web design will automatically adjust for different screen sizes and viewport
+
+<hr>
+
+To create a responsive website, add the following &lt;meta&gt; tag to all your web pages
+</pre>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<pre>
+This will set the viewport of your page, 
+which will give the browser instructions on how to control the page's dimensions and scaling.
+</pre>
+
+<hr>
+
+<pre>
+Responsive images : using css width property with 100%
+
+for better solution people use max-width=100%;height:auto;
+</pre>
+
+<img src="https://www.w3schools.com/html/img_girl.jpg" style="width:100%;"> <!-- it will cover full page so obviously scale up from original size -->
+
+<img src="https://www.w3schools.com/html/img_girl.jpg" style="max-width:100%;height:auto;"> <!-- it will never scale up then its original size -->
+
+<hr>
+
+<pre>
+&lt;picture&gt; with &lt;source&gt; allow us to set different image at different size of browser window size
+</pre>
+
+<picture>
+  <source srcset="https://www.w3schools.com/html/img_smallflower.jpg" media="(max-width: 600px)">
+  <source srcset="https://www.w3schools.com/html/img_flowers.jpg" media="(max-width: 1500px)">
+  <source srcset="https://www.w3schools.com/html/flowers.jpg">
+  <img src="https://www.w3schools.com/html/img_smallflower.jpg" alt="Flowers">
+</picture>
+
+<hr>
+
+<pre>
+text size can be set with vw unit, which means viewport width
+That way the text size will follow the size of the browser window
+</pre>
+
+<h1 style="font-size:10vw">Hello</h1>
+
+<pre>Viewport is the browser window size. 1vw = 1% of viewport width. If the viewport is 50cm wide, 1vw is 0.5cm.</pre>
+
+<hr>
+
+<h2>Media queries</h2>
+<pre>
+With media queries you can define completely different styles for different browser sizes.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.left {
+  background-color: #2196F3;
+  padding: 20px;
+  float: left;
+  width: 20%; /* The width is 20%, by default */
+}
+
+.main {
+  background-color: #f1f1f1;
+  padding: 20px;
+  float: left;
+  width: 60%; /* The width is 60%, by default */
+}
+
+.right {
+  background-color: #04AA6D;
+  padding: 20px;
+  float: left;
+  width: 20%; /* The width is 20%, by default */
+}
+
+/* Use a media query to add a break point at 800px: */
+@media screen and (max-width: 800px) {
+  .left, .main, .right {
+    width: 100%; /* The width is 100%, when the viewport is 800px or smaller */
+  }
+}
+</style>
+</head>
+<body>
+
+<h2>Media Queries</h2>
+<p>Resize the browser window.</p>
+
+<p>Make sure you reach the breakpoint at 800px when resizing this frame.</p>
+
+<div class="left">
+  <p>Left Menu</p>
+</div>
+
+<div class="main">
+  <p>Main Content</p>
+</div>
+
+<div class="right">
+  <p>Right Content</p>
+</div>
+
+</body>
+</html>
+
