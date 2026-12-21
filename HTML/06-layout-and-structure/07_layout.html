@@ -1,0 +1,409 @@
+<!--------
+    HTML Layout
+----------->
+
+<pre>
+HTML layout divides web page into parts: header at top, menu(nav), main content, sidebar(aside) and footer
+this make  page easy to scan, helps search engines understand it, keeps your code tidy
+
+HTML have so many semantic elements (an HTML tag that clearly describes its meaning and role to both the browser and the developer)
+that defines different parts of web page 
+
+use this elements to create clear document outline, improve accessibility and boost SEO
+
+<!-- 
+<header>    : Defines header for du=ocument or section
+<nav>       : Defines set of navigation links
+<section>   : Defines section in document
+<article>   : Defines independant, self contained content
+<aside>     : Defines content aside from a content(like sidebar)
+<footer>    : Defines footer for document or section
+<details>   : Defines additional details that user can open and close on demand
+<summary>   : Defines heading for <details> element
+-->
+</pre>
+
+<hr>
+<pre>
+The CSS float property was originally made for letting text wrap around an image.
+For many years, web developers also used it to place boxes side by side and build whole webpage layouts
+</pre>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>HTML Layout - Float</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {box-sizing: border-box;}
+body {font-family: Arial, Helvetica, sans-serif;}
+
+/* header */
+header {
+  background-color: #666;
+  padding: 20px;
+  text-align: center;
+  font-size: 35px;
+  color: white;
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+
+/* Create two columns/boxes that floats next to each other */
+nav {
+  float: left;
+  width: 25%;
+  height: 300px; /* only for demonstration, should be removed */
+  background-color: #ccc;
+  padding: 15px;
+}
+
+/* Style the list inside the menu */
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+article {
+  float: left;
+  padding: 15px;
+  width: 75%;
+  background-color: #f1f1f1;
+  height: 300px; /* only for demonstration, should be removed */
+}
+
+article h2 {
+  font-size: 2rem;
+}
+
+/* Clear floats after the columns */
+section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the footer */
+footer {
+  background-color: #777;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+
+/* Responsive layout - makes the two columns/boxes stack on top of each other instead of next to each other, on small screens */
+@media (max-width: 600px) {
+  nav, article {
+    width: 100%;
+    height: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Layout Float</h2>
+<p>Here, we have created a header, two columns/boxes and a footer. On smaller screens, the columns will stack on top of each other.</p>
+<p>Resize the browser window to see the responsive effect.</p>
+
+<header><h1>Cities</h1></header>
+
+<section>
+  <nav>
+    <ul>
+      <li><a href="#">London</a></li>
+      <li><a href="#">Paris</a></li>
+      <li><a href="#">Tokyo</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    <h2>London</h2>
+    <p>London is the capital city of England. It is the most populous city in the  United Kingdom.</p>
+    <p>Standing on the River Thames, London has been a major settlement for two millennia, its history going back to its founding by the Romans, who named it Londinium.</p>
+  </article>
+</section>
+
+<footer><p>© 2026 W3Schools</p></footer>
+
+</body>
+</html>
+
+
+<hr>
+
+<style> 
+pre{
+    font-size: 21px;
+}
+</style>
+
+<pre>
+CSS Flexbox Layout - Pros and Cons
+
+Pros:
+Made for layout: Unlike float, Flexbox was designed for placing boxes
+Easy centering: Centering an item both horizontally and vertically takes just two lines: justify-content: center; and align-items: center;
+Equal-height columns: Items in a row stretch to the same height by default
+Flexible sizes: Items can grow and shrink to fill the space (you do not have to calculate exact widths)
+Easy spacing: The gap property adds space between items without margin tricks
+No clearing needed: You do not need clear or clearfix, and the container never collapses
+Simple to make responsive: flex-wrap: wrap lets items move to a new line on small screens, and switching flex-direction from row to column stacks them
+Change order easily: The order property can move items visually without changing the HTML
+Supported in all modern browsers
+
+Cons:
+One direction at a time: Flexbox handles a row or a column. For layouts where rows and columns need to line up together, Grid is better
+Wrapped items do not line up like a grid: When items wrap, each line is sized on its own, so items in different lines may not match
+Many properties to learn: flex-grow, flex-shrink, flex-basis, justify-content, and align-items can be confusing at first
+Sizing can surprise you: Items sometimes shrink or grow more than expected, especially with long text or images
+The order property can confuse users: If the visual order differs from the HTML order, keyboard and screen reader users may get lost
+
+Should you use it?
+Yes. Flexbox is great for parts of a page, such as navigation bars, rows of cards, buttons, and centering content. For the overall page layout with rows and columns, many developers combine it with CSS Grid.
+</pre>
+
+<pre>
+Flexbox is a CSS layout method for arranging items in one direction, either in a row or in a column.
+You turn it on by setting "display: flex" on a container, and its children become flexible items.
+</pre>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>HTML Layout - Flexbox</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {box-sizing: border-box;}
+body {font-family: Arial, Helvetica, sans-serif;}
+
+/* header */
+header {
+  background-color: #666;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+
+/* Container for flexboxes */
+section {
+  display: flex;
+}
+
+/* navigation menu */
+nav {
+  flex: 1;
+  background-color: #ccc;
+  padding: 15px;
+}
+
+/* Style list inside nav menu */
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* Style the content */
+article {
+  flex: 4;
+  background-color: #f1f1f1;
+  padding: 15px;
+}
+
+article h2 {
+  font-size: 2rem;
+}
+
+/* Style the footer */
+footer {
+  background-color: #888;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+/* Responsive layout - makes the menu and the content sit on top of each other instead of next to each other */
+@media (max-width: 600px) {
+  section {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Layout Flexbox</h2>
+<p>Here, we have created a header, two columns/boxes and a footer. On smaller screens, the columns will stack on top of each other.</p>
+<p>Resize the browser window to see the responsive effect.</p>
+
+<header><h1>Cities</h1></header>
+
+<section>
+  <nav>
+    <ul>
+      <li><a href="#">London</a></li>
+      <li><a href="#">Paris</a></li>
+      <li><a href="#">Tokyo</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    <h2>London</h2>
+    <p>London is the capital city of England. It is the most populous city in the  United Kingdom.
+    <p>Standing on the River Thames, London has been a major settlement for two millennia, its history going back to its founding by the Romans, who named it Londinium.</p>
+  </article>
+</section>
+
+<footer><p>© 2026 W3Schools</p></footer>
+
+</body>
+</html>
+
+<hr>
+
+<pre>
+CSS Grid Layout - Pros and Cons
+
+Pros:
+Rows and columns together: Grid controls both directions at once, which makes it ideal for full page layouts
+Easy to read: With grid-template-areas, you can almost "draw" the layout in your CSS
+Items line up: Everything snaps to the same columns and rows, so the page looks neat and even
+Simple sizing: The fr unit shares out free space, and repeat() and minmax() make columns easy to set up
+Easy spacing: The gap property adds space between rows and columns
+Easy centering: place-items: center; centers content in one line
+Responsive with little code: You can redraw the whole layout for small screens by changing grid-template-areas, or use repeat(auto-fit, minmax(200px, 1fr)) to make columns that adjust to the screen width, without media queries
+Simpler HTML: You need fewer wrapper <div> elements, because the layout lives in the CSS
+Supported in all modern browsers
+
+Cons:
+More to learn: Grid has many properties and new things, like grid lines, tracks, areas, and the fr unit
+Can be too much for small jobs: For a simple row of buttons or a nav bar, Flexbox is often easier
+Less flexible for content of unknown size: Grid works best when you plan the structure. Flexbox handles items that should size themselves more naturally
+Visual order can confuse users: Placing items in a different order than the HTML can make the page harder for keyboard and screen reader users
+
+Should you use it?
+Yes. Grid is the best choice for the overall page layout, such as header, nav, main, sidebar, and footer, and for galleries or card grids. A common approach is to use Grid for the page and Flexbox for the parts inside it, like menus and buttons
+<pre>
+
+<pre>
+CSS Grid is a layout method for arranging items in two directions at once: rows and columns.
+You turn it on by setting "display: grid" on a container.
+</pre>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>HTML Layout - Grid</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {box-sizing: border-box;}
+body {font-family: Arial, Helvetica, sans-serif;}
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "menu content"
+    "footer footer";
+  grid-template-columns: 1fr 3fr;
+}
+
+/* header */
+.container header {
+  grid-area: header;
+  background-color: #666;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+.container header h1 {
+  font-size: 2.5rem;
+}
+
+/* navigation menu */
+nav {
+  grid-area: menu;
+  background-color: #ccc;
+  padding: 15px;
+}
+
+/* Style list inside nav menu */
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* Style the content */
+article {
+  grid-area: content;
+  background-color: #f1f1f1;
+  padding: 15px;
+}
+
+article h2 {
+  font-size: 2rem;
+}
+
+/* Style the footer */
+footer {
+  grid-area: footer;
+  background-color: #888;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+/* Responsive layout - makes the menu and the content sit on top of each other instead of next to each other */
+@media (max-width: 600px) {
+  .container {
+  grid-template-areas:
+    "header header"
+    "menu menu"
+    "content content"    
+    "footer footer";
+    }
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Layout Grid</h2>
+<p>Here, we have created a header, two columns/boxes and a footer. On smaller screens, the columns will stack on top of each other.</p>
+<p>Resize the browser window to see the responsive effect.</p>
+
+<div class="container">
+
+<header><h1>Cities</h1></header>
+
+<nav>
+  <ul>
+    <li><a href="#">London</a></li>
+    <li><a href="#">Paris</a></li>
+    <li><a href="#">Tokyo</a></li>
+  </ul>
+</nav>
+  
+<article>
+  <h2>London</h2>
+  <p>London is the capital city of England. It is the most populous city in the  United Kingdom.
+  <p>Standing on the River Thames, London has been a major settlement for two millennia, its history going back to its founding by the Romans, who named it Londinium.</p>
+</article>
+
+<footer><p>© 2026 W3Schools</p></footer>
+
+</div>
+
+</body>
+</html>

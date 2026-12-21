@@ -1,0 +1,86 @@
+<!--------
+    HTML <head> element
+----------->
+
+<pre>
+head is used as container of metadata(data of data) and it will placed b/w html and body tag
+
+Metadata is data about the HTML document. Metadata is not displayed on the page.
+Metadata typically define the document title, character set, styles, scripts, and other meta information.
+
+head elements contain following element 
+title, style, link, meta, script, base
+
+title defines the title of HTML document and it will show in browser tab title
+it will also provide title when someone favourite page and search engine use this 
+</pre>
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My first website</title>
+    </head>
+    <body>
+
+    </body>
+</html>
+
+<hr>
+style is used to define the style information of that single HTML page
+
+<style>
+    body {background-color: bisque;}
+</style>
+
+<hr>
+link elements define the relationship between current document and external resource (most often used for link to external resource)
+
+<link rel="stylesheet" src="style.css">
+
+meta element used to specify character set, page description, author of document, and viewport setting
+<pre>The metadata will not be displayed on the page, but is used by browsers (how to display content or reload page), 
+by search engines, and other web services.</pre>
+
+<meta charset="UTF-8" name="description" content="free web page">
+<meta name="author" content="raviraj">
+<meta name="viewport" content="width=device-width,initial scale=1.0"> <!--Setting the viewport to make your website look good on all devices-->
+
+<hr>
+<pre>
+viewport actual setting
+
+the viewport is user visible area of web page. it varies with device, it will be smaller on mobile phone than on computer screen
+
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+This gives the browser instructions on how to control the page's dimensions and scaling.
+The width=device-width part sets the width of the page to follow the screen-width of the device (which will vary depending on the device).
+The initial-scale=1.0 part sets the initial zoom level when the page is first loaded by the browser.
+</pre>
+
+<hr>
+&lt;script&gt; is used to define client side javascripts
+
+<script>
+function myFunction() {
+  document.getElementById("demo").innerHTML = "Hello JavaScript!";
+}
+</script>
+
+<hr>
+<pre>
+&lt;base&gt; element is used to specify base url for all pages and target for all relative URLs in pages
+
+base tag must have either href or target attribute present, or both
+
+there can only be only 1 single base element in whole document 
+</pre>
+
+<head>
+<base href="https://www.w3schools.com/" target="_blank">
+</head>
+
+<body>
+<img src="images/stickman.gif" width="24" height="39" alt="Stickman">
+<a href="tags/tag_base.asp">HTML base Tag</a>
+</body>
