@@ -1,0 +1,125 @@
+<!--------
+    HTML Dialog
+----------->
+
+<pre>
+The HTML &lt;dialog&gt; element creates a box that pops up on top of the page, 
+like a message, a question, or a small form.
+
+The browser does most of the work for you. It keeps the dialog on top, can dim the page behind it,
+closes it when the user presses Esc, and moves keyboard focus into it.
+</pre>
+
+<html>
+<body>
+<button id="openBtn">Open dialog</button>
+
+<dialog id="myDialog">
+    <p>Hello!</p>
+    <button id="closeBtn">Close it</button>
+</dialog>
+
+<script>
+    const dialog = document.getElementById("myDialog");
+
+    document.getElementById("openBtn").addEventListener("click", () => {dialog.showModal();});
+    document.getElementById("closeBtn").addEventListener("click", () => {dialog.close();});
+</script>
+</body>
+</html>
+
+<pre>
+The &lt;dialog&gt; element holds the content. It stays hidden at first
+showModal() opens the dialog on top of the page
+close() closes it again
+</pre>
+
+<hr>
+
+<pre>
+Modal V/S Non-Modal
+
+A modal dialog takes over the page. The user must deal with it before doing anything else. and close with ESC key.
+A non-modal dialog stays open while the user keeps working on the page. can't get close with ESC key
+
+dialog.showModal();  // modal
+dialog.show();  // non-modal
+</pre>
+
+<hr>
+
+<pre>
+<strong>Closing a dialog</strong>
+
+1. using close() of Javascirpt
+
+2. A form with method="dialog" closes the dialog when it is submitted. No JavaScript is needed
+
+3. A modal dialog closes when the user presses Esc. This works by itself
+
+4. using "closedby="any"" attribute,
+</pre>
+
+<dialog id="myDialog" closedby="any">
+  <p>Hello! I am a dialog.</p>
+  <button id="closeBtn">Close</button>
+</dialog>
+
+<hr>
+
+<p>You can style dialog just like any other element</p>
+
+<style>
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+</style>
+
+<p>When dialog uses showModal() we can give style to background using ::backdrop</p>
+
+<style>
+dialog::backdrop {
+  background-color: #1fc8db; /* for browsers that do not support gradients */
+  background-image: linear-gradient(140deg, #EADEDB 0%, #BC70A4 50%, #BFD641 75%);
+  opacity:0.75;
+}
+</style>
+
+<hr>
+
+<p>Open Dialog without JS</p>
+
+<pre>
+Newer browsers let you open and close a dialog with HTML only, using the commandfor and command attributes on the &lt;button&gt; element
+
+commandfor : is the id of the dialog the button controls
+command    : says what to do: show-modal opens it, and close closes it
+
+Note: These attributes are new. Check browser support, and use the JavaScript methods if you need to support older browsers.
+
+</pre>
+
+<button commandfor="myDialog2" command="show-modal">Open dialog</button>
+
+<dialog id="myDialog2">
+<p>Hello! No JavaScript needed.</p>
+<button commandfor="myDialog2" command="close">Close</button>
+</dialog>
+
+<hr>
+
+
+<pre>
+Modal                               &lt;dialog&gt;                              Popover
+Blocks the page                     Yes                                         No
+Closes when you click outside       Only with closedby="any"                    Yes, by default
+Needs JavaScript                    Optional                                    No
+Good for                            Questions the user must answer, forms,      Menus, tooltips, hints, notifications 
+                                    warnings    
+
+A simple rule: If the user must respond before going on, use a modal &lt;dialog&gt;. If the content is just extra help, use a popover.
+</pre>

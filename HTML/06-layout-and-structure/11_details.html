@@ -1,0 +1,136 @@
+<!--------
+    HTML Detail Element
+----------->
+
+<pre>
+The HTML &lt;details&gt; element creates a box that the user can open and close.
+
+The &lt;summary&gt; element is the visible title of the box.
+</pre>
+
+<details>
+  <summary>What is HTML?</summary>
+  <p>HTML is the standard language for creating web pages.</p>
+</details>
+
+<pre>
+The details element holds all the content. Only the title shows at first
+The summary element defines the visible title of the box, and must be the first child of details
+The browser adds a small triangle in front of the title. It points down when the box is open
+
+If you leave out the summary element, the browser shows the word "Details" as the title.
+</p>
+
+<hr>
+
+<pre>
+<strong>Open by Default</strong>
+
+A details box is closed when the page loads.
+
+add "open" attribute to show the content from the start
+</pre>
+
+<details open>
+  <summary>What is HTML?</summary>
+  <p>HTML is the standard language for creating web pages.</p>
+</details>
+
+<hr>
+
+<pre> 
+<strong>Create an Accordian</strong> 
+
+An accordion is a list of boxes where only one box is open at a time
+To create an accordion, give several details elements the same name with the "name" attribute.
+When the user opens one box, the browser automatically closes the others
+it's still new so not work in older browser
+</pre>
+
+<details name="faq">
+  <summary>What is HTML?</summary>
+  <p>HTML is the standard language for creating web pages.</p>
+</details>
+
+<details name="faq">
+  <summary>What is CSS?</summary>
+  <p>CSS describes how HTML elements look on the screen.</p>
+</details>
+
+<details name="faq">
+  <summary>What is JavaScript?</summary>
+  <p>JavaScript makes web pages interactive.</p>
+</details>
+
+<hr>
+
+<pre>
+styling details and summary is same as normal 
+
+details[open] selector styles the box when it is Open
+
+Triangle is marker so can be style with ::marker
+
+To remove the triangle completely, set list-style: none on the &lt;summary&gt; element (and hide the WebKit-specific pseudo-element for Safari support):
+css
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+Once the default triangle is hidden, you can use the ::before or ::after pseudo-elements along with the [open] attribute to create your own toggle icon (like a + and -):
+css
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Closed state */
+summary::before {
+  content: "➕ ";
+}
+
+/* Open state */
+details[open] summary::before {
+  content: "➖ ";
+}
+</pre>
+
+<style>
+
+details {
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  padding: 8px 16px;
+  margin-bottom: 8px;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+details[open] {
+  background-color: #f1f1f1;
+}
+
+summary::marker {
+    color: #04DD6D
+}
+</style>
+
+<hr>
+
+<pre>
+Accessability
+
+A details box works with the keyboard by itself - Users can move to the title with Tab, and open or close the box with Enter or Space.
+Screen readers tell the user if the box is open or closed.
+Tip: Keep the title short and clear, so users know what is inside before they open it.
+</pre>
