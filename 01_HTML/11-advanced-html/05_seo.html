@@ -1,0 +1,493 @@
+<!--------
+    HTML SEO
+----------->
+
+<pre>
+SEO (Search Engine Optimization)
+===============================
+
+SEO means making your webpage easy for search engines like Google and Bing to:
+1. Find.
+2. Understand.
+3. Show in search results.
+
+Meta Tags
+=========
+
+Meta tags are HTML tags placed inside the <head> section of a webpage.
+
+They provide information about the webpage to:
+- Search engines
+- Browsers
+- Social media platforms
+
+Visitors do not see meta tags directly on the webpage.
+
+Example:
+<head>
+  <title>Learn HTML</title>
+  <meta name="description" content="Free HTML tutorial with examples.">
+</head>
+
+
+TITLE AND DESCRIPTION
+=====================
+
+These two elements help determine what users see about your webpage in search results.
+
+
+1. TITLE TAG
+------------
+
+The <title> tag defines the title of a webpage.
+
+It appears:
+- As the clickable headline in search results.
+- In the browser tab.
+
+Example:
+<title>HTML Tables Tutorial with Examples</title>
+
+Best Practices:
+- Give every page a unique title.
+- Put the most important keywords first.
+- Keep the title around 50–60 characters.
+- Make the title relevant to the page content.
+
+
+2. META DESCRIPTION
+-------------------
+
+The meta description provides a short summary of a webpage.
+
+It often appears below the title in search engine results.
+
+Example:
+<meta name="description" content="Learn how to create HTML tables with rows, columns, and headers. Try every example yourself in our online editor.">
+
+Best Practices:
+- Describe what the page offers in 1–2 sentences.
+- Keep it around 150–160 characters.
+- Write a unique description for every page.
+- Make it attractive so users want to click.
+
+IMPORTANT:
+- Meta descriptions do not directly affect search rankings.
+- A good description can improve click-through rate (CTR).
+- Search engines may generate their own description instead of using yours.
+
+
+OTHER IMPORTANT HEAD TAGS
+=========================
+
+1. CHARSET
+----------
+
+Specifies the character encoding of the webpage.
+
+Example:
+<meta charset="UTF-8">
+
+Purpose:
+- Ensures characters and symbols display correctly.
+
+
+2. VIEWPORT
+-----------
+
+Controls how the webpage is displayed on different screen sizes.
+
+Example:
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+Purpose:
+- Makes the webpage responsive.
+- Helps the page fit mobile screens.
+- Supports mobile-friendly design.
+
+
+3. HTML LANG ATTRIBUTE
+----------------------
+
+Specifies the language of the webpage.
+
+Example:
+<html lang="en">
+
+Purpose:
+- Helps search engines understand the page language.
+- Helps screen readers pronounce content correctly.
+
+
+4. CANONICAL LINK
+-----------------
+
+Specifies the preferred URL when the same or similar content is accessible through multiple URLs.
+
+Example:
+<link rel="canonical" href="https://example.com/shoes">
+
+Purpose:
+- Helps search engines identify the main URL.
+- Helps manage duplicate or similar pages.
+
+
+5. ROBOTS META TAG
+------------------
+
+Controls how search engines crawl and index a webpage.
+
+Example:
+<meta name="robots" content="noindex">
+
+Purpose:
+- noindex = Do not show the page in search results.
+- nofollow = Do not follow links on the page.
+
+Example:
+<meta name="robots" content="noindex, nofollow">
+
+This means:
+- Do not index the webpage.
+- Do not follow its links.
+
+Useful for:
+- Thank-you pages.
+- Internal search result pages.
+- Pages that should not appear in search results.
+
+
+CANONICAL LINKS
+===============
+
+The same webpage may be accessible through different URLs.
+
+Example:
+https://example.com/shoes
+https://example.com/shoes?color=red
+
+A canonical link tells search engines which URL is the preferred version.
+
+Example:
+<link rel="canonical" href="https://example.com/shoes">
+
+Purpose:
+- Helps prevent duplicate URL confusion.
+- Identifies the preferred URL.
+- Consolidates search engine signals where appropriate.
+
+
+ROBOTS META TAG
+===============
+
+By default, search engines can index pages and follow their links, subject to crawling and indexing rules.
+
+Use the robots meta tag when you want to change these instructions.
+
+Example 1: No Index
+<meta name="robots" content="noindex">
+
+Meaning:
+Do not show this webpage in search results.
+
+Example 2: No Index and No Follow
+<meta name="robots" content="noindex, nofollow">
+
+Meaning:
+- Do not show the page in search results.
+- Do not follow links on the page.
+
+
+OPEN GRAPH (OG)
+===============
+
+Open Graph is a protocol that controls how a webpage appears when shared on social media platforms.
+
+Examples:
+- Facebook
+- LinkedIn
+- Slack
+- Chat applications
+
+When someone shares a webpage, a preview card may display:
+- Image
+- Title
+- Description
+- URL
+
+Open Graph tags help control this preview.
+
+Example:
+<meta property="og:title" content="HTML Tables Tutorial">
+<meta property="og:description" content="Learn how to create HTML tables with examples.">
+<meta property="og:image" content="https://example.com/images/tables.png">
+<meta property="og:url" content="https://example.com/html/tables">
+<meta property="og:type" content="article">
+
+IMPORTANT:
+Open Graph tags use the property attribute instead of the name attribute.
+
+
+IMPORTANT OPEN GRAPH PROPERTIES
+===============================
+
+1. og:title
+   Sets the title displayed on the preview card.
+
+2. og:description
+   Sets the short description displayed below the title.
+
+3. og:image
+   Sets the preview image.
+
+4. og:url
+   Specifies the main URL of the webpage.
+
+5. og:type
+   Specifies the type of content, such as website or article.
+
+6. og:site_name
+   Specifies the name of the website.
+
+Example:
+<meta property="og:site_name" content="Example Tutorials">
+
+
+TIPS FOR og:image
+=================
+
+- Recommended size: 1200 × 630 pixels.
+- Use a complete URL starting with https://.
+- Keep important text and logos away from image edges.
+- Avoid using relative image paths.
+
+Example:
+<meta property="og:image" content="https://example.com/image.png">
+
+
+X (TWITTER) CARDS
+=================
+
+X (formerly Twitter) also reads Open Graph tags.
+
+An additional meta tag can specify a large image preview.
+
+Example:
+<meta name="twitter:card" content="summary_large_image">
+
+Purpose:
+- Displays a large image preview when a webpage is shared on X.
+
+
+TESTING SOCIAL MEDIA PREVIEWS
+=============================
+
+Social media platforms may save cached copies of webpage previews.
+
+If you update your Open Graph tags:
+- Use the platform's link preview or debugging tool.
+- Refresh the cached preview.
+- Check whether the updated image, title and description appear correctly.
+
+
+COMPLETE HTML HEAD EXAMPLE
+==========================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Character encoding -->
+  <meta charset="UTF-8">
+
+  <!-- Responsive viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>HTML Tables Tutorial with Examples</title>
+
+  <meta name="description"
+        content="Learn how to create HTML tables with rows, columns, and headers.">
+
+  <!-- Canonical URL -->
+  <link rel="canonical"
+        href="https://example.com/html/tables">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title"
+        content="HTML Tables Tutorial">
+
+  <meta property="og:description"
+        content="Learn how to create HTML tables with examples.">
+
+  <meta property="og:image"
+        content="https://example.com/images/tables.png">
+
+  <meta property="og:url"
+        content="https://example.com/html/tables">
+
+  <meta property="og:type"
+        content="article">
+
+  <meta property="og:site_name"
+        content="Example Tutorials">
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card"
+        content="summary_large_image">
+
+</head>
+<body>
+
+  <!-- Webpage content -->
+
+</body>
+</html>
+
+
+SEO BEYOND META TAGS
+====================
+
+Meta tags are helpful, but search engines also consider the actual content and quality of a webpage.
+
+Important SEO practices:
+
+1. HEADING STRUCTURE
+--------------------
+
+- Use one clear main <h1> heading for the page.
+- Use <h2> and <h3> headings to organize content logically.
+- Make headings relevant to the content.
+
+
+2. SEMANTIC HTML
+----------------
+
+Use semantic HTML elements to make the page structure meaningful.
+
+Examples:
+- <main>
+- <nav>
+- <article>
+
+Purpose:
+Helps browsers, assistive technologies and search engines understand page structure.
+
+
+3. ALT TEXT
+-----------
+
+Add descriptive alt text to images.
+
+Example:
+<img src="table.png" alt="Example of an HTML table">
+
+Purpose:
+- Helps screen readers describe images.
+- Helps search engines understand image content.
+
+
+4. DESCRIPTIVE LINK TEXT
+------------------------
+
+Use meaningful link text instead of generic text.
+
+Bad Example:
+<a href="tutorial.html">Click here</a>
+
+Good Example:
+<a href="tutorial.html">Read the HTML tutorial</a>
+
+
+5. PAGE SPEED
+-------------
+
+Make webpages load quickly.
+
+Purpose:
+- Improves user experience.
+- Helps support good search performance.
+- Slow pages can negatively affect user experience and search performance.
+
+
+META KEYWORDS TAG
+=================
+
+You may find this tag in older HTML code.
+
+Example:
+<meta name="keywords" content="html, tables, tutorial">
+
+Purpose:
+Originally used to provide search engines with keywords related to a webpage.
+
+IMPORTANT:
+- Google does not use the meta keywords tag for web search ranking.
+- It was heavily misused in the past.
+- You generally do not need to include it in modern HTML.
+
+
+QUICK REVISION
+==============
+
+SEO:
+Making webpages easier for search engines to find, understand and display.
+
+<title>:
+Defines the webpage title.
+
+<meta name="description">:
+Provides a short webpage summary.
+
+<meta charset="UTF-8">:
+Defines character encoding.
+
+<meta name="viewport">:
+Helps webpages display correctly on different screen sizes.
+
+<html lang="en">:
+Defines the webpage language.
+
+<link rel="canonical">:
+Specifies the preferred URL.
+
+<meta name="robots">:
+Controls indexing and link-following instructions.
+
+Open Graph:
+Controls social media link previews.
+
+<meta name="twitter:card">:
+Specifies the X card preview type.
+
+<meta name="keywords">:
+Not used by Google for web search ranking.
+
+ALT:
+Provides alternative text for images.
+
+SEMANTIC HTML:
+Uses meaningful HTML elements to describe webpage structure.
+</pre>
+<hr>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Search engines -->
+  <title>HTML Tables Tutorial with Examples</title>
+  <meta name="description" content="Learn how to create HTML tables with rows, columns, and headers.">
+  <link rel="canonical" href="https://example.com/html/tables">
+
+  <!-- Social media -->
+  <meta property="og:title" content="HTML Tables Tutorial">
+  <meta property="og:description" content="Learn how to create HTML tables with examples.">
+  <meta property="og:image" content="https://example.com/images/tables.png">
+  <meta property="og:url" content="https://example.com/html/tables">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Example Tutorials">
+  <meta name="twitter:card" content="summary_large_image">
+</head>

@@ -1,0 +1,74 @@
+<!--------
+    HTML langauges
+----------->
+
+<pre>
+
+Web pages are written in many languages
+
+when you tell broswer thta in which laguage it is written it helps in many aspects:
+    Screen readers read the text with the right pronunciation
+    Translation tools know which language to translate from
+    Search engines show the page to people who speak that language
+    The browser uses the right quotation marks and fonts
+
+</pre>
+
+<hr>
+
+<pre>
+
+lang attribute sets the language of an element
+
+always sets it in html element so whole page follows it
+
+</pre>
+
+<html lang="en">
+</html>
+
+<pre>
+The value is a language code, like en (English), es (Spanish), fr (French), or ar (Arabic).
+
+You can add a country code after a dash, like en-GB (English in Great Britain) or 
+pt-BR (Portuguese in Brazil).
+</pre>
+
+<hr>
+
+<pre>
+Langauage in parts of Page
+
+like there is text written in different langauge then you can use lang attribute to that element
+
+Here, the browser picks the correct quotation marks for each language
+A screen reader can also switch to a French or German voice for these paragraphs
+</pre>
+
+<p>In English: <q>Hello</q></p>
+
+<p lang="fr">In French: <q>Bonjour</q></p>
+
+<p lang="de">In German: <q>Hallo</q></p>
+
+<hr>
+
+<pre>
+some language, like arabic,hebrew,persian are writtenn RTL
+
+using dir="rtl" attribute we can solve that also
+
+sometimes you don't know direction then, dir="auto" (Now, broswer will decide)
+</pre>
+
+<hr>
+
+<pre>
+If your web page is translated to other languages, the "hreflang" attribute tells search engines about the other versions:
+Search engines can then show the Spanish page to people who search in Spanish.
+</pre>
+
+<head>
+  <link rel="alternate" hreflang="en" href="https://example.com/en/">
+  <link rel="alternate" hreflang="es" href="https://example.com/es/">
+</head>

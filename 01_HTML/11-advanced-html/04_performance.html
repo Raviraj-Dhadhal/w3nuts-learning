@@ -1,0 +1,127 @@
+<!--------
+    HTML Performance
+----------->
+
+<pre>
+    Who not want fast page as if you are visitor of site you also need fast loading page
+
+    Search Engine also prefer fast pages
+
+    you not needed advanced tools for making it possible, instead you can use few HTML attribute
+
+    loading="lazy" waits to load images until they are needed
+    defer and async stop scripts from blocking the page
+    rel="preload" loads important files early
+</pre>
+
+<hr>
+
+<pre>
+<b>Lazy Loading </b>
+
+by default, browser open full page image then it will be not working for the site who has image at bottom that no onw will ever see
+
+using "loading" attribute in style img/iframe element
+</pre>
+
+<img src="photo.jpg" alt="Mountain lake" width="600" height="400" loading="lazy">
+
+<pre>
+The loading attribute has two values:
+
+lazy: wait until the image is near the screen
+eager: load right away (this is the default)
+</pre>
+
+<pre>
+    When not to use?
+
+    Do not lazy-load images that are visible as soon as the page opens, 
+    like a logo or a large banner at the top. They would show up later than they should, and the page would feel slower.
+
+    Rule of thumb: Lazy-load images further down the page. Load images at the top normally.
+
+Tip:Always set width and height on images. The browser can then save the right amount of space, so the page does not jump around when the image appears.
+</pre>
+
+<hr>
+
+<pre>
+When the browser finds a normal &lt;script&gt; tag, it stops building the page. 
+It downloads the script, runs it, and only then continues. A big script in the head section can leave users looking at a blank screen.
+
+The defer and async attributes let the browser download the script while it keeps building the page.
+</pre>
+
+<pre>
+defer
+Use the defer attribute for most of your own scripts, especially ones 
+that work with the page content or depend on each other.
+
+Downloads in the background
+Runs after the whole page is built
+Several deferred scripts run in order, top to bottom
+</pre>
+
+
+<script src="app.js" defer></script>
+
+<pre>
+async
+
+Use the async attribute for scripts that work on their own, like analytics or ads.
+
+Downloads in the background
+Runs as soon as it is downloaded, even if the page is not finished
+Several async scripts can run in any order
+</pre>
+
+<script src="analytics.js" async></script>
+
+<hr>
+
+<pre>
+Preload
+
+Some important files are found late. A font, for example, is found after the browser has downloaded and read the CSS file that uses it.
+
+The crossorigin attribute in an HTML link tag tells the browser to fetch a resource from another domain 
+using Cross-Origin Resource Sharing (CORS) and controls whether user credentials are sen
+
+</pre>
+
+
+<link rel="preload"> tells the browser about a file early, so it can start downloading it right away:
+
+<head>
+  <link rel="preload" href="hero.jpg" as="image">
+  <link rel="preload" href="myfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<pre>
+The as Attribute
+The as attribute tells the browser what kind of file it is. This is required.
+
+Value	File type
+
+image	Images
+font	Fonts (also add crossorigin)
+style	CSS files
+script	JavaScript files
+
+Note: Preload only the few files the page needs right away, like the main image at the top or the main font! 
+      If you preload too much, the files compete with each other, and the page gets slower, not faster.
+
+Tip: The browser warns you in the console if you preload a file and do not use it.
+</pre>
+
+<pre>
+Preconnect
+If your page uses files from another website, like Google Fonts, preconnect sets up the connection early:
+
+</pre>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preload"> downloads a file
+<link rel="preconnect"> only opens the connection to a website, so the files from it arrive faster lat
