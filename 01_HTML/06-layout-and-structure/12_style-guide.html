@@ -1,0 +1,948 @@
+<pre>
+This is AI generated if you want to read without AI can refer to w3schools style guide of HTML
+</pre>
+
+<hr>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Style Guide</title>
+</head>
+
+<body>
+
+  <!--------------------------------
+      HTML STYLE GUIDE
+  ---------------------------------->
+
+  <pre>
+HTML Style Guide
+
+Writing clean, consistent, and well-organized HTML makes your code
+easier to read, understand, maintain, and debug.
+
+Follow these conventions whenever you write HTML code.
+  </pre>
+
+  <hr>
+
+  <pre>
+1. Always Declare Document Type
+
+Always declare the document type as the first line of your HTML document.
+
+It tells the browser that the document uses HTML5.
+
+Syntax:
+  </pre>
+
+  <pre>
+&lt;!DOCTYPE html&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+2. Use Lowercase Element Names
+
+HTML allows both uppercase and lowercase element names.
+
+However, always prefer lowercase because:
+
+- It looks cleaner and more consistent.
+- Developers commonly use lowercase.
+- It is easier to read and type.
+- It makes your code easier to maintain.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;body&gt;
+  &lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;/body&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;BODY&gt;
+  &lt;P&gt;This is a paragraph.&lt;/P&gt;
+&lt;/BODY&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+3. Close All HTML Elements
+
+Some HTML elements do not require closing tags.
+
+However, always close elements that require closing tags.
+
+Why?
+
+- Prevents unexpected HTML structure.
+- Makes code easier to understand.
+- Helps avoid nesting mistakes.
+- Improves code readability.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;section&gt;
+  &lt;p&gt;This is a paragraph.&lt;/p&gt;
+  &lt;p&gt;This is another paragraph.&lt;/p&gt;
+&lt;/section&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;section&gt;
+  &lt;p&gt;This is a paragraph.
+  &lt;p&gt;This is another paragraph.
+&lt;/section&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+4. Use Lowercase Attribute Names
+
+Always write HTML attribute names in lowercase.
+
+Why?
+
+- Makes attributes consistent.
+- Improves readability.
+- Follows common HTML coding conventions.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;a href="https://www.w3schools.com/html/"&gt;
+  Visit our HTML tutorial
+&lt;/a&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;a HREF="https://www.w3schools.com/html/"&gt;
+  Visit our HTML tutorial
+&lt;/a&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+5. Always Quote Attribute Values
+
+Always put quotation marks around attribute values.
+
+Why?
+
+- Makes HTML easier to read.
+- Keeps attribute values consistent.
+- Required when values contain spaces.
+- Prevents incorrect attribute interpretation.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;table class="striped"&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;table class=striped&gt;
+  </pre>
+
+  <pre>
+Very Bad:
+
+The following example does not work as intended because the value
+contains a space but is not quoted.
+  </pre>
+
+  <pre>
+&lt;table class=table striped&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+6. Always Specify alt, width, and height for Images
+
+Always include the alt, width, and height attributes when using images.
+
+- alt describes the image for screen readers.
+- alt is displayed if the image cannot load.
+- width defines the image width.
+- height defines the image height.
+- Width and height help the browser reserve space before loading.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;img
+  src="html5.gif"
+  alt="HTML5 Logo"
+  width="128"
+  height="128"
+&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;img src="html5.gif"&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+7. Avoid Spaces Around Equal Signs
+
+Avoid unnecessary spaces around the equal sign in HTML attributes.
+
+Why?
+
+- Keeps attributes compact.
+- Makes code easier to read.
+- Groups attribute names and values together.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;link rel="stylesheet" href="styles.css"&gt;
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+&lt;link rel = "stylesheet" href = "styles.css"&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+8. Avoid Long Code Lines
+
+Try to avoid writing very long lines of HTML code.
+
+Why?
+
+- Long lines are difficult to read.
+- You may need to scroll horizontally.
+- Breaking code into multiple lines improves readability.
+
+Tip:
+
+Break long elements and attributes into multiple lines when needed.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;img
+  src="images/html5.gif"
+  alt="HTML5 Logo"
+  width="128"
+  height="128"
+&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+9. Use Blank Lines and Proper Indentation
+
+Keep your HTML code organized using blank lines and indentation.
+
+Rules:
+
+- Use two spaces for indentation.
+- Do not use the Tab key if your project follows two-space indentation.
+- Add blank lines between major sections.
+- Do not add unnecessary spaces or blank lines.
+- Keep child elements indented inside their parent elements.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;body&gt;
+
+  &lt;h1&gt;Famous Cities&lt;/h1&gt;
+
+  &lt;h2&gt;Tokyo&lt;/h2&gt;
+  &lt;p&gt;Tokyo is the capital of Japan.&lt;/p&gt;
+
+  &lt;h2&gt;London&lt;/h2&gt;
+  &lt;p&gt;London is the capital of England.&lt;/p&gt;
+
+  &lt;h2&gt;Paris&lt;/h2&gt;
+  &lt;p&gt;Paris is the capital of France.&lt;/p&gt;
+
+&lt;/body&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+10. Write Tables Properly
+
+When creating HTML tables:
+
+- Put each table row inside &lt;tr&gt;.
+- Use &lt;th&gt; for table headings.
+- Use &lt;td&gt; for table data.
+- Indent table elements properly.
+- Keep each cell on a separate line for readability.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Description&lt;/th&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;A&lt;/td&gt;
+    &lt;td&gt;Description of A&lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;B&lt;/td&gt;
+    &lt;td&gt;Description of B&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+11. Write Lists Properly
+
+When creating HTML lists:
+
+- Use &lt;ul&gt; for unordered lists.
+- Use &lt;ol&gt; for ordered lists.
+- Put every list item inside &lt;li&gt;.
+- Indent list items properly.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;ul&gt;
+  &lt;li&gt;London&lt;/li&gt;
+  &lt;li&gt;Paris&lt;/li&gt;
+  &lt;li&gt;Tokyo&lt;/li&gt;
+&lt;/ul&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+12. Never Skip the &lt;title&gt; Element
+
+Always include the &lt;title&gt; element inside the &lt;head&gt;.
+
+The title is important because:
+
+- It appears in the browser tab.
+- It provides a title when the page is bookmarked.
+- Search engines may use it in search results.
+- It helps users understand what the page is about.
+
+Tip:
+
+Use a meaningful and accurate page title.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;head&gt;
+  &lt;title&gt;HTML Style Guide and Coding Conventions&lt;/title&gt;
+&lt;/head&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+13. Always Include &lt;html&gt; and &lt;body&gt;
+
+Some HTML documents can work without the &lt;html&gt; and &lt;body&gt; tags.
+
+Browsers automatically create missing document elements in certain cases.
+
+However, always include them because:
+
+- They provide a proper document structure.
+- They improve readability.
+- They help avoid compatibility issues.
+- Some older browsers and software may behave unexpectedly without them.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;This is a heading&lt;/h1&gt;
+  &lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+14. Always Include the &lt;head&gt; Element
+
+Browsers can sometimes handle HTML documents without an explicit
+&lt;head&gt; element.
+
+However, always use &lt;head&gt; because it contains important
+information about the document.
+
+For example:
+
+- Page title.
+- Character encoding.
+- Viewport settings.
+- CSS file links.
+- Other metadata.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+15. Close Empty HTML Elements?
+
+Some HTML elements are called void elements.
+
+They do not have closing tags.
+
+Examples:
+
+- &lt;br&gt;
+- &lt;hr&gt;
+- &lt;img&gt;
+- &lt;input&gt;
+- &lt;meta&gt;
+- &lt;link&gt;
+
+HTML allows an optional trailing slash, but it is not required.
+
+Both are valid in HTML:
+
+  </pre>
+
+  <pre>
+&lt;meta charset="UTF-8"&gt;
+
+&lt;meta charset="UTF-8" /&gt;
+  </pre>
+
+  <pre>
+Important:
+
+If you are writing XHTML or XML, the closing slash is required
+for empty elements.
+  </pre>
+
+  <hr>
+
+  <pre>
+16. Always Add the lang Attribute
+
+Always include the lang attribute inside the &lt;html&gt; element.
+
+It declares the language of the webpage.
+
+Why?
+
+- Helps search engines understand the page language.
+- Helps browsers process the document correctly.
+- Helps screen readers pronounce content correctly.
+- Improves accessibility.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en-US"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+  </pre>
+
+  <pre>
+Common language codes:
+
+- en     English
+- en-US  English (United States)
+- en-GB  English (United Kingdom)
+- hi     Hindi
+- fr     French
+- de     German
+  </pre>
+
+  <hr>
+
+  <pre>
+17. Always Define Meta Charset
+
+Add the charset metadata inside the &lt;head&gt; element.
+
+It tells the browser which character encoding to use.
+
+Recommended encoding:
+
+UTF-8
+
+Why?
+
+- Supports most languages.
+- Supports special characters.
+- Prevents many character display problems.
+- Helps browsers interpret text correctly.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+18. Always Set the Viewport
+
+Add the viewport meta tag to your HTML document.
+
+It helps your webpage display correctly on different screen sizes.
+
+Why?
+
+- Makes webpages responsive.
+- Helps mobile browsers use the device width.
+- Controls the initial zoom level.
+- Improves mobile viewing.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+&gt;
+  </pre>
+
+  <pre>
+Understanding the values:
+
+- width=device-width
+  Sets the page width according to the device screen width.
+
+- initial-scale=1.0
+  Sets the initial zoom level to 100%.
+
+Always include this tag in modern responsive webpages.
+  </pre>
+
+  <hr>
+
+  <pre>
+19. Write HTML Comments Properly
+
+Comments help explain your code.
+
+The browser does not display HTML comments on the webpage.
+
+Rules:
+
+- Use single-line comments for short explanations.
+- Use multiline comments for longer explanations.
+- Indent multiline comments properly.
+- Avoid unnecessary comments.
+
+Single-line comment:
+  </pre>
+
+  <pre>
+&lt;!-- This is a comment --&gt;
+  </pre>
+
+  <pre>
+Multiline comment:
+  </pre>
+
+  <pre>
+&lt;!--
+  This is a long comment example.
+  This is another line of the comment.
+  Comments help explain important code sections.
+--&gt;
+  </pre>
+
+  <hr>
+
+  <pre>
+20. Use External Style Sheets Properly
+
+Use the &lt;link&gt; element to connect an external CSS file.
+
+Keep CSS in a separate .css file whenever possible.
+
+Why?
+
+- Separates HTML structure from CSS styling.
+- Makes code easier to maintain.
+- Allows multiple pages to share the same stylesheet.
+- Keeps HTML cleaner.
+
+Good:
+  </pre>
+
+  <pre>
+&lt;link rel="stylesheet" href="styles.css"&gt;
+  </pre>
+
+  <pre>
+Note:
+
+The type attribute is not necessary when linking a normal CSS file.
+  </pre>
+
+  <hr>
+
+  <pre>
+21. Write Short CSS Rules Properly
+
+Short CSS rules can be written on one line.
+
+Example:
+  </pre>
+
+  <pre>
+p.intro { font-family: Verdana; font-size: 16px; }
+  </pre>
+
+  <pre>
+For longer CSS rules, use multiple lines.
+
+Good:
+  </pre>
+
+  <pre>
+body {
+  background-color: lightgrey;
+  font-family: "Arial Black", Helvetica, sans-serif;
+  font-size: 16px;
+  color: black;
+}
+  </pre>
+
+  <pre>
+CSS Formatting Rules:
+
+- Place the opening curly bracket on the same line as the selector.
+- Add one space before the opening curly bracket.
+- Use two spaces for indentation.
+- Write one property-value pair per line.
+- Add a semicolon after every declaration.
+- Place the closing curly bracket on a new line.
+- Do not add indentation before the closing curly bracket.
+- Use quotation marks around font names containing spaces.
+  </pre>
+
+  <hr>
+
+  <pre>
+22. Load JavaScript Properly
+
+Use the &lt;script&gt; element to connect an external JavaScript file.
+
+Keep JavaScript in a separate .js file whenever possible.
+
+Why?
+
+- Separates HTML structure from JavaScript functionality.
+- Makes code easier to maintain.
+- Allows JavaScript to be reused.
+- Keeps HTML cleaner.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;script src="myscript.js"&gt;&lt;/script&gt;
+  </pre>
+
+  <pre>
+Note:
+
+The type attribute is not necessary for normal JavaScript files.
+  </pre>
+
+  <hr>
+
+  <pre>
+23. Keep HTML IDs Consistent When Using JavaScript
+
+HTML IDs are case-sensitive when accessed through JavaScript.
+
+For example:
+
+getElementById("Demo") and getElementById("demo")
+refer to different IDs.
+
+Always make sure the ID used in JavaScript matches
+the ID written in HTML.
+
+Example:
+  </pre>
+
+  <pre>
+&lt;p id="demo"&gt;Hello World&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("demo").innerHTML = "Hello";
+&lt;/script&gt;
+  </pre>
+
+  <pre>
+Important:
+
+- Keep IDs consistent.
+- Avoid unnecessary uppercase and lowercase mixing.
+- Use meaningful ID names.
+- Remember that IDs should be unique within a page.
+
+Also follow the JavaScript Style Guide when writing JavaScript.
+  </pre>
+
+  <hr>
+
+  <pre>
+24. Always Use Lowercase File Names
+
+Use lowercase letters when naming your HTML, CSS, JavaScript,
+and image files.
+
+Why?
+
+- Some web servers are case-sensitive.
+- london.jpg and London.jpg may be treated as different files.
+- Incorrect capitalization can break file paths.
+- Makes project structure consistent.
+
+Good:
+  </pre>
+
+  <pre>
+index.html
+about.html
+styles.css
+script.js
+london.jpg
+  </pre>
+
+  <pre>
+Bad:
+  </pre>
+
+  <pre>
+Index.HTML
+About.HTML
+Styles.CSS
+Script.JS
+London.JPG
+  </pre>
+
+  <hr>
+
+  <pre>
+25. Use Correct File Extensions
+
+Use the appropriate file extension for each type of file.
+
+Common extensions:
+
+- .html  HTML files
+- .htm   HTML files
+- .css   CSS files
+- .js    JavaScript files
+
+Examples:
+
+index.html
+about.html
+styles.css
+script.js
+
+Note:
+
+Both .htm and .html are treated as HTML files.
+
+There is no difference in how browsers interpret these extensions.
+  </pre>
+
+  <hr>
+
+  <pre>
+26. Understand Default Filenames
+
+When a URL does not specify a filename, the web server
+automatically looks for a configured default file.
+
+Example:
+
+https://example.com/
+
+The server may load a file such as:
+
+- index.html
+- index.htm
+- default.html
+- default.htm
+
+Important:
+
+The default filename depends on the server configuration.
+
+For example:
+
+If your server is configured to use index.html,
+your homepage should use that filename unless you change
+the server configuration.
+
+You can configure more than one default filename on many servers.
+  </pre>
+
+  <hr>
+
+  <pre>
+FINAL HTML STYLE GUIDE CHECKLIST
+
+Before writing or submitting HTML code, remember these rules:
+
+DOCUMENT STRUCTURE
+
+1. Declare &lt;!DOCTYPE html&gt; as the first line.
+2. Always include the &lt;html&gt; element.
+3. Add the lang attribute to the &lt;html&gt; element.
+4. Always include the &lt;head&gt; element.
+5. Always include the &lt;body&gt; element.
+6. Never skip the &lt;title&gt; element.
+7. Add the UTF-8 charset metadata.
+8. Add the viewport meta tag.
+
+HTML FORMATTING
+
+9. Use lowercase element names.
+10. Use lowercase attribute names.
+11. Close all elements that require closing tags.
+12. Always quote attribute values.
+13. Avoid spaces around equal signs.
+14. Avoid unnecessarily long code lines.
+15. Use two spaces for indentation.
+16. Add blank lines between logical sections.
+17. Format tables and lists properly.
+18. Write comments properly.
+
+IMAGES AND ATTRIBUTES
+
+19. Always provide meaningful alt text.
+20. Specify image width and height.
+
+CSS AND JAVASCRIPT
+
+21. Use external CSS files when appropriate.
+22. Follow consistent CSS formatting.
+23. Use external JavaScript files when appropriate.
+24. Keep HTML IDs consistent with JavaScript.
+
+FILES AND NAMING
+
+25. Use lowercase filenames.
+26. Use correct file extensions.
+27. Understand the server's default filename configuration.
+
+Remember:
+
+Clean code is not just about making HTML work.
+It is also about making your code readable, consistent,
+accessible, and easy to maintain.
+  </pre>
+
+</body>
+</html>
