@@ -1,0 +1,168 @@
+<!--------
+    HTML Media Elements : video & audio
+----------->
+
+<pre>
+HTML media elements are HTML tags that let you add video and sound to a web page. The browser plays them on its own, so no extra plugins are needed.
+
+Multimedia on the web is sound, music, videos, movies, and animations.
+
+Multimedia elements (like audio or video) are stored in media files.
+
+Web pages often contain multimedia elements of different types and formats.
+
+The most common way to discover the type of a file, is to look at the file extension.
+</pre>
+
+<hr>
+
+<pre>
+mp3 and mp4 developed by MPEG (moving pictures expert group)
+</pre>
+
+<hr>
+
+<pre>
+The HTML &lt;video&gt; element is used to show a video on a web page.
+
+It supports playback controls like play, pause, volume, and fullscreen.
+</pre>
+<hr>
+<pre>
+The "controls" attribute adds video controls, like play, pause, volume and full screen.
+
+It is also a good idea to include width and height attributes. 
+If height and width are not set, the page might flicker while the video loads.
+
+The &lt;source&gt; element allows you to specify alternative video files the browser may choose from.
+The browser will use the first recognized format.
+
+The text between the &lt;video&gt; and &lt;/video&gt; tags will only be displayed 
+in browsers that do not support the &lt;video&gt; element.
+
+</pre>
+
+<video controls width="320" height="240" autoplay>
+  <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+  <source src="https://www.w3schools.com/html/movie.ogg" type="video/ogg">
+Your browser does not support the video tag. <!-- it is called fallback text -->
+</video>
+
+<hr>
+
+<pre>
+autoplay starts video automatically
+muted starts mute
+loop will start over again when it finish
+</pre>
+
+<video controls width="320" height="240" autoplay muted loop>
+  <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+  <source src="https://www.w3schools.com/html/movie.ogg" type="video/ogg">
+Your browser does not support the video tag.
+</video>
+
+<hr>
+
+<pre>
+Video captions are lines of text that show on top of a video while it plays.
+
+In HTML, you add video captions with the &lt;track&gt; element and a text file in the WebVTT format.
+</pre>
+
+people who do not speak the language of the video well
+<ul>
+    <li>people who are deaf or hard of hearing</li>
+    <li>people who watch without sound, like on a bus or in a library</li>
+    <li>people who do not speak the language of the video well</li>
+</ul>
+
+<hr>
+
+<pre>
+WebVTT (Web Video Text Tracks) is a plain text file with the extension .vtt.
+It lists each caption, and the time when it should show
+
+How it Works
+The file must start with the word WEBVTT
+Each caption starts with a start time and an end time, written as hours:minutes:seconds.milliseconds
+The text of the caption comes on the next line
+An empty line separates the captions
+</pre>
+<hr>
+
+<pre>
+The &lt;track&gt; Element
+Put a &lt;track&gt; element inside the &lt;video&gt; element, after the &lt;source&gt; elements:
+</pre>
+
+<video width="400" controls>
+  <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  <track src="https://www.w3schools.com/html/mov_bbb_en.vtt" kind="captions" srclang="en" label="English" default>
+</video>
+
+<pre>
+src	    The address of the .vtt file
+kind	  The kind of text, like captions or subtitles
+srclang	The language of the text, like en or es
+label	  The name the user sees in the captions menu
+default	Turns this track on when the video starts
+
+kind attribute what text is for
+
+captions	    The words that are spoken, and important sounds, like [door closes]. For people who cannot hear the video
+subtitles	    A translation of the words that are spoken. For people who do not understand the language
+descriptions	A text description of what happens on the screen. For people who cannot see the video
+chapters	    Chapter titles, so the user can jump to a part of the video
+</pre>
+
+<pre>
+Caption in several langauges
+
+just use one more &lt;track&gt; element for each language and give it diff attribute according to it
+
+only one track should have default attribute
+
+use <strong>::cue</strong> for styling the caption
+</pre>
+
+<hr>
+<pre>
+The .vtt file must be on the same website as the page, unless the other website allows it
+The web server must send .vtt files with the type text/vtt
+Users can turn captions on and off in the video controls, so add the controls attribute
+</pre>
+<hr>
+<pre>
+The HTML &lt;audio&gt; element is used to play an audio file on a web page.
+
+It supports playback controls like play, pause, and volume.
+</pre>
+
+<audio controls>
+  <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+  <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+
+<hr>
+
+<pre>
+HTML &lt;audio&gt; Attributes
+The controls attribute adds audio controls, like play, pause, and volume.
+
+The &lt;source&gt; element allows you to specify alternative audio files which the browser may choose from. The browser will use the first recognized format.
+
+The text between the &lt;audio&gt; and &lt;/audio&gt; tags will only be displayed in browsers that do not support the &lt;audio&gt; element.
+</pre>
+
+<pre>
+autoplay starts playing iit automatically
+muted allows it to play with mute by default
+</pre>
+
+<audio controls autoplay muted>
+  <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+  <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
