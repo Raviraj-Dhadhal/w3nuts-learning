@@ -1,0 +1,47 @@
+<!-- 
+Keyboard Focus and tabindex
+
+People can navigate a webpage using only a keyboard.
+Tab: Moves to the next element.
+Shift + Tab: Moves to the previous element.
+Links, buttons and form fields can get focus by default. <div> and <span> cannot
+
+tabindex attribute 
+
+tabindex="0" – Element can receive focus using Tab in normal order.
+tabindex="-1" – Element can receive focus only through JavaScript, not Tab.
+tabindex="1" or higher – Changes Tab order. Avoid using it because it can confuse users.
+
+Always Show Focus
+
+Users must always see which element has focus.
+Never remove the focus outline without adding a replacement.
+Use :focus-visible to show an outline during keyboard navigation
+
+Keep a Logical Order
+
+Tab order follows the HTML order.
+Write HTML in the same order people read the page.
+Avoid using CSS to move elements far from their original order.
+
+Tip: If you need tabindex="0" to make an element clickable, use a button instead
+-->
+
+<!-- Can be reached with Tab -->
+<div tabindex="0">Custom widget</div>
+
+<!-- Can be focused by script, for example after an error -->
+<div tabindex="-1" id="errorTitle">Please fix error</div>
+
+<!-- Do NOT do this -->
+<style>
+button:focus {
+  outline: none;
+}
+
+/* Do this */
+button:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+</style>

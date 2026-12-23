@@ -1,0 +1,61 @@
+<!--------
+    HTML Skip Links
+----------->
+
+<!-- 
+Most web pages start with a logo and a menu. A keyboard user would have to press Tab through 
+every menu link on every page before reaching the content
+
+skip link solves this. it's first link on page, and it jumps staright to main content
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+The link is usually hidden until it gets focus, so it does not change the design
+so there is no need to use display: none
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -50px;
+  padding: 8px 16px;
+  background: #000;
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <a href="#">My Site</a>
+</header>
+
+<nav aria-label="Main">
+  <a href="#">Home</a>
+  <a href="#">About</a>
+</nav>
+
+<main id="main">
+  <h1>Welcome</h1>
+  <p>Some text.</p>
+  <p>Try it: be sure to be in the right-hand tryit window, and press Tab once. The link appears at the top. Press Enter, and you jump to the main content.</p>	
+</main>
+
+<aside aria-label="Related articles">...</aside>
+
+<footer>
+  <p>© 2026 My Site</p>
+</footer>
+
+</body>
+</html>

@@ -2,3 +2,68 @@
     HTML ARIA : Accessible Rich Internet Application
 ----------->
 
+<!-- 
+
+it's set of HTML attribute that gives extra information to screen reader
+
+NOTE : ARIA doesn't change how page looks, it only changes what assistive technology hears
+
+RULE OF ARIA : Use HTML semantics tags wherever it can be used (Eg you can use <div> instead of <button> but use <button>)
+
+
+The aria-label attribute gives an element a name when there is no visible text. 
+This is common for icon buttons 
+
+<button aria-label="Close">X</button>
+
+now, screen reader will say close button instead of X
+
+If the name is already visible somewhere else on the page, use aria-labelledby to point to it:
+
+<h2 id="cartTitle">Shopping cart</h2>
+
+<ul aria-labelledby="cartTitle">...</ul>
+
+
+The role attribute tells assistive technology what an element is
+
+most HTML elements have built in role so you only need it when there is no HTML roles fit (like div element)
+
+<div role="alert">Your session will end in 1 minute.</div>
+
+role attribute have following value:
+alert - indicates an important message that is read out right away
+status - indicates a less urgent message, like "Saved"
+tab, tablist, tabpanel - indicates a set of tabs
+img - indicates a group of elements that together form one image
+
+
+When content changes without a page reload, screen readers may not notice!
+
+The aria-live attribute tells them to read the change out loud
+
+aria-live attribute have following values:
+polite - waits until the screen reader is done speaking. Use this most of the time.
+assertive - interrupts right away. Use only for urgent messages, like errors
+
+<p aria-live="polite" id="message"></p>
+
+<script>
+document.getElementById("message").textContent = "3 items added to your cart";
+</script>
+
+Note : The live element must already be on the page before the text changes, or the update may not be read.
+
+
+Common ARIA attributes
+
+Attribute	                    Description
+aria-label	                    Gives an element a name when there is no visible text
+aria-labelledby	                Points to the id of another element to use as the name label
+aria-describedby	            Points to the id of another element that provides extra description
+aria-hidden="true"	            Hides decorative/non-essential elements from assistive technologies
+aria-expanded="true|false"	    Indicates whether a collapsible section, dropdown, or accordion is open or closed
+aria-live="polite|assertive"	Announces dynamic content updates without moving user focus
+aria-current="page|step|..."	Marks the active item in a menu, breadcrumb, or multi-step process
+aria-invalid="true|false"	    Indicates that a form's input value fails validation
+-->

@@ -1,0 +1,40 @@
+<!-- 
+Color Contrast – Summary
+
+- Color contrast is the difference in brightness between text and its background. 
+  Good contrast makes content easier to read.
+- Contrast is measured using a ratio from 1:1 (lowest) to 21:1 (highest).
+
+WCAG AA Minimum Contrast Ratios
+
+- Normal text: 4.5:1
+- Large text (24px or 18.66px bold): 3:1
+- Buttons, icons, form borders and focus outlines: 3:1
+
+Examples on a White Background
+
+- Black (#000000): 21:1 – Pass
+- Gray (#767676): 4.5:1 – Pass
+- Light gray (#999999): 2.8:1 – Fail
+
+Do Not Use Color Alone
+
+- Never use only color to show errors or important information.
+- Combine colors with text or icons.
+- Example: Show a red border and an error message.
+
+// Avoid: only color shows the error //
+<input style="border-color: red">
+
+// Better: color + text //
+<input aria-describedby="emailError" style="border-color: red">
+<p id="emailError">Please enter a valid email address.</p>
+
+How to Check Contrast
+
+- Use browser developer tools to check contrast ratios.
+- Use free online contrast checker tools.
+
+Key Point: Good color contrast improves readability and accessibility, 
+           making websites easier for everyone to use. 
+-->
