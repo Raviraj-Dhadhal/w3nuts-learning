@@ -1,0 +1,95 @@
+<!-- 
+HTML Form-Attributes
+These attributes are used with HTML input elements to control how form data is submitted and processed.
+
+1. Form Attribute
+Specifies which form an input field belongs to.
+Its value must match the id of the corresponding <form> element.
+Allows an input field to be placed outside the form while still belonging to it.
+
+2. Formaction Attribute
+Specifies the URL where the form data will be sent for processing.
+Overrides the action attribute of the form.
+Works with submit and image input types.
+
+3. Formenctype Attribute
+Specifies how form data should be encoded when submitted.
+Mainly used with method="post".
+Overrides the enctype attribute of the form.
+Works with submit and image input types.
+
+4. Formmethod Attribute
+Specifies the HTTP method used to send form data.
+Overrides the method attribute of the form.
+Works with submit and image input types.
+
+Two commonly used methods:
+GET – Sends form data through the URL as name-value pairs. Useful for non-sensitive data and bookmarkable results.
+POST – Sends form data in the HTTP request body. Suitable for larger amounts of data and sensitive submissions when combined with HTTPS.
+
+Important: GET should not be used for passwords or other sensitive information.
+
+5. Formtarget Attribute
+Specifies where to display the response received after submitting the form.
+Overrides the target attribute of the form.
+Works with submit and image input types.
+
+Example: _blank opens the response in a new tab or window.
+
+6. Formnovalidate Attribute
+Specifies that form validation should be skipped when submitting the form.
+Overrides the novalidate attribute of the form.
+Works with the submit input type.
+
+// Important Points to Remember
+
+form – Connects an input field to a form.
+formaction – Changes the form submission URL.
+formenctype – Changes the form data encoding.
+formmethod – Changes the submission method (GET or POST).
+formtarget – Specifies where to display the response.
+formnovalidate – Skips form validation during submission.
+
+Note: All these attributes allow individual input elements (usually submit buttons) to override certain settings of their associated form.
+-->
+
+<form>
+ <!-- Form Attribute -->
+    First Name:
+    <input type="text" name="fname"><br><br>
+
+    Last Name:
+    <input type="text" name="lname"><br><br>
+
+    <!-- Formaction Attribute -->
+    <input type="submit" value="Submit"
+           formaction="/submit.php"><br><br>
+
+    <!-- Formenctype Attribute -->
+    <input type="file" name="myfile"><br><br>
+
+    <input type="submit" value="Upload File"
+           formenctype="multipart/form-data"
+           formmethod="post"><br><br>
+
+    <!-- Formmethod Attribute -->
+    <input type="submit" value="Submit using POST"
+           formmethod="post"><br><br>
+
+    <!-- Formtarget Attribute -->
+    <input type="submit" value="Open in New Tab"
+           formtarget="_blank"><br><br>
+
+    <!-- Formnovalidate Attribute -->
+    Email:
+    <input type="email" name="email" required><br><br>
+
+    <input type="submit" value="Submit without Validation"
+           formnovalidate>
+
+</form>
+
+<!-- Input outside the form using form attribute -->
+<br>
+Phone:
+<input type="tel" name="phone" form="myform">

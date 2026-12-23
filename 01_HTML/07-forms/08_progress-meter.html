@@ -1,0 +1,118 @@
+<!-- 
+
+HTML Progress and Meter Elements
+HTML provides two elements to display values in the form of bars: <progress> and <meter>.
+
+// Two Kinds of Bars
+1. Progress Element (<progress>)
+Shows how much of a task has been completed.
+Used for downloads, uploads and loading processes.
+The value attribute specifies the completed amount.
+The max attribute specifies the total amount.
+
+2. Meter Element (<meter>)
+Shows a measurement within a known range.
+Used for disk usage, battery level and test scores.
+The value attribute specifies the current measurement.
+The min and max attributes define the range.
+
+----------------------------------------------------
+
+i) Progress Bar Without Value
+If the value attribute is omitted, the progress bar displays an indeterminate state.
+It indicates that a task is in progress, but its completion percentage is unknown.
+
+ii) Update a Progress Bar
+JavaScript can be used to change the progress bar's value dynamically.
+The bar updates as the task progresses.
+Example: A progress bar can increase from 0 to 100 as a download completes.
+
+ii) High, Low and Optimum Values
+These attributes are used with the <meter> element.
+low – Specifies the lower range of values
+high – Specifies the upper range of values.
+optimum – Specifies the ideal or best value.
+
+These attributes help indicate whether a measurement is good, average or bad.
+
+// Difference b/w progress and meter
+Progress (<progress>)
+    Shows task completion.
+    Usually changes over time.
+    Used for downloads, uploads and loading tasks.
+    Does not indicate whether a value is good or bad.
+
+Meter (<meter>)
+    Shows a measurement within a fixed range.
+    Usually represents a current measurement.
+    Used for disk usage, battery levels and test scores.
+    Can indicate good, average or bad values using low, high and optimum.
+
+// Important Points to Remember
+<progress> – Shows how much of a task is completed.
+<meter> – Shows a measurement within a known range.
+value – Specifies the current value.
+max – Specifies the maximum value.
+min – Specifies the minimum value.
+low – Defines the lower range.
+high – Defines the upper range.
+optimum – Defines the ideal value.
+Always use a <label> to describe the progress or measurement bar.
+
+// Easy Trick to Remember:
+Progress = Task completion (How much work is done?)
+Meter = Measurement (How much value is there?)
+
+-->
+
+<!-- Progress Bar -->
+<label>Downloading File:</label>
+<progress value="70" max="100">70%</progress>
+
+<br><br>
+
+<!-- Progress Without Value -->
+<label>Loading:</label>
+<progress max="100"></progress>
+
+<br><br>
+
+<!-- Meter Bar -->
+<label>Disk Usage:</label>
+<meter value="0.6">60%</meter>
+
+<br><br>
+
+<!-- Meter with Min and Max -->
+<label>Test Score:</label>
+<meter value="7" min="0" max="10">7 out of 10</meter>
+
+<br><br>
+
+<!-- Meter with Low, High and Optimum -->
+<label>Battery Level:</label>
+<meter value="90" min="0" max="100"
+       low="20" high="80" optimum="100">90%</meter>
+
+<br><br>
+
+<!-- Dynamic Progress Bar -->
+<label>Steps Completed:</label>
+<progress id="steps" value="0" max="5"></progress>
+
+<button onclick="nextStep()">Next Step</button>
+
+<p id="status">0 of 5 steps completed.</p>
+
+<script>
+function nextStep() {
+    let bar = document.getElementById("steps");
+
+    if (bar.value < bar.max) {
+        bar.value++;
+    }
+
+    document.getElementById("status").innerHTML =
+        bar.value + " of 5 steps completed.";
+}
+</script>

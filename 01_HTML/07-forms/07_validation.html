@@ -1,0 +1,116 @@
+<!-- 
+
+1. What is Form Validation?
+Form validation means checking whether the user has entered correct and complete information in a form.
+It ensures that the entered data follows the required rules and format.
+HTML provides built-in validation using input attributes.
+No JavaScript is required for basic HTML form validation.
+If the entered data is incorrect, the browser stops form submission and displays an error message.
+
+2. Required Attribute
+The required attribute makes an input field compulsory.
+The user must fill in the field before submitting the form.
+If the field is empty, the browser displays an error message.
+
+3. Validation by Input Type
+HTML provides automatic validation for certain input types.
+email checks whether the entered value has a valid email format.
+url checks whether the entered value follows a valid URL format.
+number checks whether the entered value is numeric.
+
+4. Min and Max Attributes
+min specifies the minimum allowed value.
+max specifies the maximum allowed value.
+Used to restrict numeric values, dates and times.
+
+5. Minlength and Maxlength Attributes
+minlength specifies the minimum number of characters required.
+maxlength specifies the maximum number of characters allowed.
+Helps control the length of text entered by users.
+
+6. Pattern Attribute
+The pattern attribute validates input using a regular expression.
+It checks whether the entered data follows a specific format.
+The title attribute can provide instructions about the expected format.
+
+7. Styling Valid and Invalid Fields (CSS)
+CSS can be used to highlight valid and invalid input fields.
+:user-valid applies styles to valid fields after user interaction.
+:user-invalid applies styles to invalid fields after user interaction.
+
+Different borders or error messages can help users identify mistakes.
+
+8. Turn Off Validation (novalidate)
+The novalidate attribute disables the browser's built-in form validation.
+It is used when developers want to implement their own validation using JavaScript.
+
+9. Always Check on the Server Too
+HTML validation improves the user experience but does not guarantee security.
+Users can bypass browser validation or modify HTML.
+Therefore, data must always be validated again on the server before processing or storing it.
+
+// Important Points to Remember
+
+required – Makes a field compulsory.
+type="email" – Checks email format.
+type="url" – Checks URL format.
+min – Sets the minimum value.
+max – Sets the maximum value.
+minlength – Sets the minimum character length.
+maxlength – Sets the maximum character length.
+pattern – Checks a specific input format.
+:user-valid – Styles valid fields.
+:user-invalid – Styles invalid fields.
+novalidate – Disables built-in browser validation.
+
+-->
+
+<form action="/submit.php">
+
+    <!-- Required -->
+    Name:
+    <input type="text" name="name" required>
+    <br><br>
+
+    <!-- Email Validation -->
+    Email:
+    <input type="email" name="email" required>
+    <br><br>
+
+    <!-- URL Validation -->
+    Website:
+    <input type="url" name="website">
+    <br><br>
+
+    <!-- Min and Max -->
+    Age:
+    <input type="number" name="age"
+           min="18" max="99" required>
+    <br><br>
+
+    <!-- Minlength and Maxlength -->
+    Username:
+    <input type="text" name="username"
+           minlength="4" maxlength="12" required>
+    <br><br>
+
+    <!-- Pattern Validation -->
+    Product Code:
+    <input type="text" name="code"
+           pattern="[A-Z]{3}[0-9]{3}"
+           title="Enter 3 capital letters and 3 digits"
+           required>
+    <br><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+<style>
+        input:user-invalid {
+            border: 2px solid red;
+        }
+
+        input:user-valid {
+            border: 2px solid green;
+        }
+</style>
