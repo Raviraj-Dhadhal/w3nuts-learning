@@ -1,0 +1,151 @@
+<!--------
+    HTML Form elements
+----------->
+
+<pre>
+HTML form can contain one or more form elements
+</pre>
+
+<hr>
+
+<pre>
+input is most used element in form element
+we can use input in many different way using type attribute
+</pre>
+
+<label for="fname">First Name:</label>
+<input type="text" id="fname" name="fname">
+
+<hr>
+
+<pre>
+The label tag defines a label for form elements like input fields, checkboxes, and radio buttons.
+It improves accessibility because screen readers read the label aloud when users focus on an input.
+Clicking the label text also selects or toggles the associated checkbox or radio button.
+for attribute of label must match the id of the corresponding input to connect them.
+</pre>
+
+<hr>
+
+<pre>
+select element is used for display drop-down lists
+using option element inside it
+</pre>
+
+<label for="cars">Choose a car:</label>
+<select id="cars" name="cars">
+    <option value="volvo">Volvo</option>
+    <option value="fiat">fiat</option>
+</select>
+
+<pre>
+by default first item/option is selected
+
+if you want to change it use selected attribute in option element
+</pre>
+
+<option value="fiat" selected>Fiat</option>
+
+<pre>
+use size attribute to define how much value should be visible (you can scroll after that size)
+</pre>
+
+<label for="cars">Choose a car:</label>
+<select id="cars" name="cars" size="3">
+  <option value="volvo">Volvo</option>
+  <option value="saab">Saab</option>
+  <option value="fiat">Fiat</option>
+  <option value="audi">Audi</option>
+</select>
+
+<pre>
+multiple attribute allow user to select one or more than one value
+</pre>
+
+<label for="cars">Choose a car:</label>
+<select id="cars" name="cars" size="3" multiple>
+  <option value="volvo">Volvo</option>
+  <option value="saab">Saab</option>
+  <option value="fiat">Fiat</option>
+  <option value="audi">Audi</option>
+</select>
+
+<hr>
+
+<pre>
+textarea allows multi-line input field
+</pre>
+
+<textarea rows="10" cols="20">
+The cat is playing in garden
+</textarea>
+
+<pre>
+The rows attribute specifies the visible number of lines in a text area.
+The cols attribute specifies the visible width of a text area.
+
+You can also define the size of the text area by using CSS
+</pre>
+
+<textarea name="message" style="width:200px; height:600px;">
+The cat was playing in the garden.
+</textarea>
+
+<hr>
+
+<pre>
+button elements defines clickable button
+Note: Always specify the type attribute for the button element. 
+      Different browsers may use different default types for the button element
+</pre>
+
+<button type="button" onclick="alert('HELLOO')">Click Me</button>
+
+<hr>
+
+<pre>
+The fieldset element is used to group related data in a form.
+
+The legend element defines a caption for the fieldset element.
+
+fieldset is used to group related data in a form and also, by default, draw a border around it
+</pre>
+
+<fieldset>
+    <legend>Personalia:</legend>
+    <label for="fname">First Name:</label>
+    <input type="text" id="fname" name="fname">
+</fieldset>
+
+<hr>
+
+<pre>
+datalist specifiy list of pre-defined options for an input element
+users will see drop-down list of predefined options as they input data
+
+list attribute of input must match the id attribute of datalist
+</pre>
+
+<input list="broswers">
+<datalist id="broswers">
+    <option value="chrome">
+    <option value="safari">
+</datalist>
+
+<hr>
+
+<pre>
+The output element represents the result of a calculation (like one performed by a script).
+</pre>
+
+<form action="/action_page.php"
+  oninput="x.value=parseInt(a.value)+parseInt(b.value)">
+  0
+  <input type="range"  id="a" name="a" value="50">
+  100 +
+  <input type="number" id="b" name="b" value="50">
+  =
+  <output name="x" for="a b"></output>
+  <br><br>
+  <input type="submit">
+</form>

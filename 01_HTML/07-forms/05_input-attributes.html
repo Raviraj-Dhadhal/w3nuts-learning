@@ -1,0 +1,150 @@
+<!-- 
+
+1. Value Attribute
+Specifies the initial or default value of an input field.
+The user can change this value.
+
+2. Readonly Attribute
+Makes an input field read-only.
+The user can view and copy the value but cannot modify it.
+The value is sent when the form is submitted.
+
+3. Disabled Attribute
+Disables an input field.
+The user cannot click or modify the field.
+The value is NOT sent when the form is submitted.
+
+4. Size Attribute
+Specifies the visible width of an input field in characters.
+The default size is 20.
+Works with text, search, tel, url, email and password input types.
+
+5. Maxlength Attribute
+Specifies the maximum number of characters allowed in an input field.
+The user cannot enter more characters than the specified limit.
+
+6. Min and Max Attributes
+min specifies the minimum allowed value.
+max specifies the maximum allowed value.
+Used to restrict the acceptable range of values.
+Works with number, range, date, datetime-local, month, time and week input types.
+
+7. Multiple Attribute
+Allows the user to enter or select more than one value.
+Works with email and file input types.
+
+8. Pattern Attribute
+Specifies a regular expression used to validate the input value.
+Checks whether the entered data follows a particular format.
+Can be used with text, date, search, url, tel, email and password input types.
+
+9. Placeholder Attribute
+Displays a short hint inside an input field.
+Helps users understand what information they need to enter.
+Disappears when the user starts entering a value.
+
+10. Required Attribute
+Makes an input field compulsory.
+The user must fill in the required field before submitting the form.
+
+11. Step Attribute
+Specifies the allowed intervals between numeric values.
+For example, step="3" allows values like 0, 3, 6, 9, etc.
+Works with number, range, date, datetime-local, month, time and week input types.
+
+12. Autofocus Attribute
+Automatically places the cursor in a particular input field when the webpage loads.
+Only one element should normally have autofocus on a page.
+
+13. Height and Width Attributes
+Specify the height and width of an image input.
+Used with <input type="image">.
+Help the browser reserve the required space for the image while loading.
+
+14. List Attribute
+Connects an input field with a <datalist> element.
+Provides a list of predefined suggestions to the user
+Users can select a suggestion or enter their own value.
+
+15. Autocomplete Attribute
+Specifies whether the browser should automatically suggest previously entered values.
+autocomplete="on" enables autocomplete.
+autocomplete="off" disables autocomplete
+
+// Important Notes
+i) readonly fields can be submitted, but disabled fields cannot.
+ii) placeholder is a hint, whereas value is an actual initial value.
+iii) min and max are used to set value limits.
+iv) maxlength limits the number of characters.
+v) pattern is used for input format validation.
+vi) HTML validation alone is not enough for security. Input data should also be validated on the server.
+
+-->
+
+<form>
+
+    <!-- Value -->
+    First Name:
+    <input type="text" value="John"><br><br>
+
+    <!-- Readonly -->
+    Last Name:
+    <input type="text" value="Doe" readonly><br><br>
+
+    <!-- Disabled -->
+    Username:
+    <input type="text" value="admin" disabled><br><br>
+
+    <!-- Size and Maxlength -->
+    PIN:
+    <input type="text" size="4" maxlength="4"><br><br>
+
+    <!-- Min and Max -->
+    Age:
+    <input type="number" min="18" max="60"><br><br>
+
+    <!-- Multiple -->
+    Upload Files:
+    <input type="file" multiple><br><br>
+
+    <!-- Pattern -->
+    Country Code:
+    <input type="text" pattern="[A-Za-z]{3}"
+           title="Enter 3 letters"><br><br>
+
+    <!-- Placeholder -->
+    Email:
+    <input type="email" placeholder="Enter your email"><br><br>
+
+    <!-- Required -->
+    Phone:
+    <input type="tel" required><br><br>
+
+    <!-- Step -->
+    Points:
+    <input type="number" step="5"><br><br>
+
+    <!-- Autofocus -->
+    City:
+    <input type="text" autofocus><br><br>
+
+    <!-- Height and Width -->
+    <input type="image" src="img_submit.gif"
+           height="30" width="60" alt="Submit"><br><br>
+
+    <!-- List -->
+    Browser:
+    <input list="browsers">
+    <datalist id="browsers">
+        <option value="Chrome">
+        <option value="Firefox">
+        <option value="Edge">
+    </datalist><br><br>
+
+    <!-- Autocomplete -->
+    Address:
+    <input type="text" autocomplete="on"><br><br>
+
+    <input type="submit" value="Submit">
+
+</form>

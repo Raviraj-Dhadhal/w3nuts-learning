@@ -1,0 +1,92 @@
+<!-- 
+
+The HTML <input> element is used to create different types of input fields in a form. 
+The type attribute determines what kind of data the user can enter.
+
+Note: The default input type is text.
+
+// Different Types of HTML Inputs
+HTML INPUT TYPES
+
+text – Accepts single-line text.
+password – Accepts passwords; characters are hidden.
+submit – Creates a button to submit form data.
+reset – Resets all form fields to their default values.
+radio – Allows the user to select only ONE option.
+checkbox – Allows the user to select ZERO or MORE options.
+button – Creates a clickable button.
+color – Allows the user to select a color.
+date – Allows the user to select a date.
+datetime-local – Allows the user to select a date and time without a time zone.
+email – Accepts an email address.
+image – Uses an image as a submit button.
+file – Allows the user to select and upload files.
+hidden – Stores data that is not visible on the webpage.
+month – Allows the user to select a month and year.
+number – Accepts numeric values.
+range – Creates a slider to select a numeric value.
+search – Creates a search input field.
+tel – Accepts telephone numbers.
+time – Allows the user to select a time.
+url – Accepts website addresses.
+week – Allows the user to select a week and year.
+
+NOTE: The default input type is "text".
+
+// Important Input Types Explained
+Text: Used for names, addresses and other normal text.
+Password: Hides the characters entered by the user.
+Submit: Sends form data to the form handler specified in the action attribute.
+Reset: Restores form fields to their original default values.
+Radio: Used when the user must choose only one option.
+Checkbox: Used when the user can choose multiple options.
+Number: Accepts numbers and can have minimum and maximum limits.
+Range: Displays a slider for selecting a value.
+Email: Accepts email addresses and checks their basic format.
+File: Allows users to upload files.
+Hidden: Stores data that is not visible on the webpage, but it is not secure.
+
+// Input Restrictions (Attributes)
+
+Input attributes are used to control what users can enter into input fields.
+
+checked – Pre-selects a radio button or checkbox.
+disabled – Disables the input field.
+max – Sets the maximum allowed value.
+maxlength – Sets the maximum number of characters.
+min – Sets the minimum allowed value.
+pattern – Specifies a regular expression for validation.
+readonly – Makes the input field uneditable.
+required – Makes the field compulsory.
+size – Sets the visible width of the input field.
+step – Specifies the allowed intervals between values.
+value – Sets the default value of the input field.
+
+// Important Points to Remember
+
+1. The default value of the type attribute is text.
+2. Radio buttons allow only one selection when they share the same name.
+3. Checkboxes allow multiple selections.
+4. Password fields hide entered characters.
+5. Submit buttons send form data for processing.
+6. Reset buttons restore default form values.
+7. The min, max and step attributes are commonly used with number and range inputs.
+8. The required attribute makes an input compulsory.
+9. Hidden inputs are not secure because their values can be viewed or modified using browser developer tools.
+10. HTML provides built-in validation for input types such as email and url.
+
+-->
+
+
+<form>
+  <label for="username">Username:</label>
+  <input type="text" id="username" name="username">
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email">
+  
+  <label for="number">Enter a number:</label>
+  <input type="number" id="number" name="number" min="1" max="5">
+
+  <input type="submit" value="Submit">
+</form>
