@@ -1,0 +1,126 @@
+<!-- 
+
+HTML – Better Forms
+Better Forms are used to make HTML forms easier, faster and more user-friendly. 
+HTML provides different attributes and elements to improve form usability.
+
+1. Help the Browser Fill in Forms (Autocomplete)
+The autocomplete attribute helps browsers remember previously entered information.
+It allows browsers to automatically suggest or fill in user details.
+
+Common values include:
+name – Full name.
+email – Email address.
+tel – Phone number.
+street-address – Street address.
+postal-code – Postal code.
+country-name – Country name.
+current-password – Existing password.
+new-password – New password.
+-->
+
+<form action="/action_page.php">
+  <label for="name">Name:</label><br>
+  <input type="text" id="name" name="name" autocomplete="name"><br><br>
+  <label for="email">Email:</label><br>
+  <input type="email" id="email" name="email" autocomplete="email"><br><br>
+  <label for="phone">Phone:</label><br>
+  <input type="tel" id="phone" name="phone" autocomplete="tel"><br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<!--
+2. Show the Right Keyboard on Phones
+HTML provides two attributes to improve typing on mobile devices.
+inputmode – Specifies which type of keyboard should appear on mobile devices.
+enterkeyhint – Specifies the label or purpose of the Enter key on the mobile keyboard.
+
+Examples of input modes:
+numeric – Shows a numeric keyboard.
+text – Shows a normal text keyboard.
+decimal – Shows a decimal number keyboard.
+tel – Shows a telephone keyboard.
+email – Shows an email keyboard.
+search – Shows a search keyboard.
+-->
+<label for="code">Code from the letter:</label><br>
+<input type="text" id="code" name="code" inputmode="numeric"><br><br>
+
+<label for="search">Search:</label><br>
+<input type="text" id="search" name="search" enterkeyhint="search">
+
+<!--
+3. Output Element
+The <output> element displays the result of a calculation.
+It is commonly used with JavaScript to show results dynamically.
+The result automatically changes when the input values change.
+The for attribute specifies which input fields are used in the calculation.
+-->
+
+<form oninput="result.value = Number(a.value) + Number(b.value)">
+  <input type="number" id="a" name="a" value="5"> +
+  <input type="number" id="b" name="b" value="3"> =
+  <output name="result" for="a b">8</output>
+</form>
+
+<!--
+4. Fieldset Element
+The <fieldset> element groups related form fields together.
+It makes forms more organized.
+The <legend> element provides a heading or caption for the fieldset.
+The disabled attribute disables all input fields inside the fieldset.
+-->
+
+<input type="checkbox" id="gift" onchange="document.getElementById('giftFields').disabled = !this.checked">
+<label for="gift">This is a gift</label><br><br>
+
+<fieldset id="giftFields" disabled>
+  <legend>Gift card</legend>
+  <label for="to">To:</label><br>
+  <input type="text" id="to" name="to"><br><br>
+  <label for="message">Message:</label><br>
+  <input type="text" id="message" name="message">
+</fieldset>
+
+<!--
+5. Read Form Data with JavaScript
+JavaScript can read form data without sending it to a server.
+FormData() collects the data entered in a form.
+The get() method retrieves a particular field's value using its name.
+event.preventDefault() prevents the form from submitting normally and reloading the page.
+textContent displays the collected data as text.
+-->
+
+<form id="myForm" onsubmit="showData(event)">
+  <label for="fname">First name:</label><br>
+  <input type="text" id="fname" name="fname" value="Maria"><br><br>
+  <label for="city">City:</label><br>
+  <input type="text" id="city" name="city" value="Oslo"><br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<p id="result"></p>
+
+<script>
+function showData(event) {
+  event.preventDefault();
+  const data = new FormData(document.getElementById("myForm"));
+  document.getElementById("result").textContent =
+    "Hello " + data.get("fname") + " from " + data.get("city") + "!";
+}
+</script>
+
+<!--
+// Important Points to Remember
+autocomplete – Helps the browser remember and fill in user information.
+inputmode – Controls the keyboard displayed on mobile devices.
+enterkeyhint – Changes the purpose or label of the Enter key.
+<output> – Displays calculation results.
+<fieldset> – Groups related form elements.
+<legend> – Gives a title to a fieldset.
+disabled – Disables all fields inside a fieldset.
+FormData() – Collects form data using JavaScript.
+get() – Retrieves a particular form field's value.
+preventDefault() – Prevents the browser's default form submission behaviour.
+textContent – Displays text on a webpage.
+-->
