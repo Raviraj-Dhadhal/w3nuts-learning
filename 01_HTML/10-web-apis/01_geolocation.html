@@ -1,0 +1,149 @@
+<!--------
+    HTML Geo Location API
+----------->
+
+<pre>
+GeoLocation API used to access user's current location
+
+Note: The Geolocation API is only available on secure contexts such as HTTPS.
+
+Tip: The Geolocation API is most accurate for devices with GPS, like smartphones or smartwatches.
+</pre>
+
+<hr>
+
+<pre>
+The Geolocation API is accessed via a call to navigator.geolocation.
+This will cause the browser to ask the user for permission to access their location data.
+If the user accept, the browser will search for the best available functionality on the device to access this information (for example GPS)
+
+getCurrentPosition() method is used to return user's current location
+</pre>
+
+<!DOCTYPE html>
+<html lang="en">
+    <body>
+        <p> hello </p>
+        <pre> let's get you location </pre>
+
+        <button onClick="getLocation()">Try it</button>
+        <p id="demo"></p>
+    </body>
+    <script>
+        const x = document.getElementById("demo");
+
+        function getLocation(){
+            if (navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(success, error);
+            }
+            else{
+                x.innerHTML = "GeoLocation is not supported";
+            }
+        }
+        function success(position){
+            x.innerHTML = "Latitude:" + position.coord.latitude + "<br>Longitude:" + position.coord.longitude;
+        }
+        function error(){
+            alert("sorry no data available to show");
+        }
+    </script>
+</html>
+
+<hr>
+
+<pre>
+Error Handling and Rejections
+
+The second parameter of the getCurrentPosition() method is used to handle errors. 
+It specifies a function to run if it fails to get the user's location.
+</pre>
+
+function error(error){
+    switch(error.code){
+            case error.PERMISSION_DENIED:
+                x.innerHTML = "User denied the request for Geolocation."
+                break;
+            case error.POSITION_UNAVAILABLE:
+                x.innerHTML = "Location information is unavailable."
+                break;
+            case error.TIMEOUT:
+                x.innerHTML = "The request to get user location timed out."
+                break;
+            case error.UNKNOWN_ERROR:
+                x.innerHTML = "An unknown error occurred."
+                break;
+    }
+}
+
+<hr>
+
+<pre>
+Geolocation is also very useful for location-specific information, like:
+
+Up-to-date local information
+Showing Points-of-interest near the user
+Turn-by-turn navigation (GPS)
+</pre>
+
+<hr>
+
+<pre>
+getCurrentPosition() method returns an object on success
+he latitude, longitude and accuracy properties are always returned. 
+
+The other properties are returned if available:
+
+coords.latitude	        The latitude as a decimal number (always returned)
+coords.longitude	    The longitude as a decimal number (always returned)
+coords.accuracy	        The accuracy of position (always returned)
+coords.altitude	        The altitude in meters above the mean sea level (returned if available)
+coords.altitudeAccuracy	The altitude accuracy of position (returned if available)
+coords.heading	        The heading as degrees clockwise from North (returned if available)
+coords.speed	        The speed in meters per second (returned if available)
+timestamp	            The date/time of the response (returned if available)    
+</pre>
+
+<hr>
+
+<pre>
+The Geolocation object also has other interesting methods:
+
+watchPosition() - Returns the current location of the user and continues to return updated location 
+                  as the user moves (like the GPS in a car).
+clearWatch() - Stops the watchPosition() method.
+</pre>
+
+<script>
+const x1 = document.getElementById("demo");
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.watchPosition(success, error);
+  } else {
+    x.innerHTML = "Geolocation is not supported by this browser.";
+  }
+}
+
+function success(position) {
+  x1.innerHTML = "Latitude: " + position.coords.latitude +
+  "<br>Longitude: " + position.coords.longitude;
+}
+
+function error(error) {
+  switch(error.code) {
+    case error.PERMISSION_DENIED:
+      x1.innerHTML = "User denied the request for Geolocation."
+      break;
+    case error.POSITION_UNAVAILABLE:
+      x1.innerHTML = "Location information is unavailable."
+      break;
+    case error.TIMEOUT:
+      x1.innerHTML = "The request to get user location timed out."
+      break;
+    case error.UNKNOWN_ERROR:
+      x1.innerHTML = "An unknown error occurred."
+      break;
+  }
+}
+</script>
+
