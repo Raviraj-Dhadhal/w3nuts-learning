@@ -1,0 +1,90 @@
+<!--------
+    HTML Form
+----------->
+
+<pre>
+HTML forms used to collect user input
+the user is most often sent to server for processing
+</pre>
+<hr>
+<pre>
+&lt;form&gt; element is used create HTML form for user input
+it's container for different types fo input elements like text fields,checkboxes,radio button,..
+</pre>
+
+<!-- 
+<input> element is most used form element
+
+input element can be displayed in many ways uusing "type" attribute
+
+<input type="text">	    Displays a single-line text input field
+<input type="radio">	Displays a radio button (for selecting one of many choices)
+<input type="checkbox">	Displays a checkbox (for selecting zero or more of many choices)
+<input type="submit">	Displays a submit button (for submitting the form)
+<input type="button">	Displays a clickable button
+-->
+
+<!--------
+    HTML Form : Text Field
+----------->
+
+<pre>
+input type="text" defines single line input field for text input 
+
+The form itself is not visible. Also note that the default width of an input field is 20 characters.
+</pre>
+
+<form>
+    <label for="fname">First Name:</label>
+    <input type="text" id="fname" name="fname"><br> <!-- name used to send data with key value pair to server, id connects it with label -->
+</form>
+
+<!--------
+    HTML Form : label
+----------->
+
+<pre>
+label tag defines label for many form elements
+
+label is useful for screen readers, because screen reader will read out the label when user focuses on input element
+
+label element also helps users who have difficulty clicking on very small regions (such as radio buttons or checkboxes) 
+because when the user clicks the text within the label element, it toggles the radio button/checkbox.
+
+for attribute of label should be same as id attribute of input element as it will bind them together
+</pre>
+
+<!--------
+    HTML Form : radio button (only 1 option can be selected)
+----------->
+
+<input type="radio" id="fradio" name="fradio"> 
+
+<!--------
+    HTML Form : checkbox button (zero or more can be selected)
+----------->
+
+<input type="checkbox" id="fchbx" name="fchbx"> 
+
+<!--------
+    HTML Form : submit button
+----------->
+
+<pre>
+The input type="submit" defines a button for submitting the form data to a form-handler.
+The form-handler is typically a file on the server with a script for processing input data.
+The form-handler is specified in the form's "action" attribute.
+</pre>
+
+<form action="/action_page.php">
+    <input type="submit" value="SuBmit">
+</form>
+
+<!--------
+HTML Form : name attribute for input element
+ the name attribute is omitted, the value of the input field will not be sent at all.
+----------->
+
+<form action="/action_page.php">
+  <label for="fname">First name:</label><br>
+</form>
