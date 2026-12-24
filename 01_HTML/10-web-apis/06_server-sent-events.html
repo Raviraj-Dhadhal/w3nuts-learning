@@ -1,0 +1,91 @@
+<pre>
+The Server-Sent Events (SSE) API allows a server to automatically send messages or updates to a webpage through an HTTP connection.
+Normally, a webpage requests data from the server, but with SSE, the server pushes updates automatically.
+SSE is useful for live updates such as news feeds, stock market updates, social media notifications, and sports results.
+SSE sends data in one direction: from server to browser.
+</pre>
+
+<hr>
+
+<p>EventSource Object</p>
+<pre>
+The EventSource object is used to receive server-sent event notifications.
+It connects the webpage to a server URL.
+onmessage runs whenever a new message is received.
+event.data contains the data sent by the server.
+</pre>
+
+<script>
+const x = document.getElementById("result");
+
+// Check browser support
+if (typeof(EventSource) !== "undefined") {
+
+  var source = new EventSource("demo_sse.php");
+
+  source.onmessage = function(event) {
+    x.innerHTML += event.data + "<br>";
+  };
+
+} else {
+  x.innerHTML = "Sorry, no support for SSE.";
+}
+</script>
+
+<pre>
+typeof(EventSource) checks browser support.
+new EventSource("demo_sse.php") creates a connection with the server.
+onmessage executes when a message is received.
+event.data retrieves the received message.
+innerHTML displays the received data on the webpage.
+</pre>
+
+<hr>
+
+<p>Checks Browser Support</p>
+
+<script>
+if (typeof(EventSource) !== "undefined") {
+  // SSE is supported
+} else {
+  // SSE is not supported
+}
+</script>
+
+<hr>
+
+<p>Server-Side Code Example (PHP)</p>
+
+<pre>
+&lt;?php
+header('Content-Type: text/event-stream');
+header('Cache-Control: no-cache');
+
+$time = date('r');
+
+echo "data: The server time is: {$time}\n\n";
+
+flush();
+?&gt;
+</pre>
+
+<pre>
+Content-Type: text/event-stream tells the browser that the server is sending event data.
+Cache-Control: no-cache prevents caching.
+data: specifies the message being sent.
+\n\n indicates the end of an event message.
+flush() sends the output immediately to the browser.
+</pre>
+
+<hr>
+
+<p>EventSource Object</p>
+
+<pre>
+In the examples above we used the onmessage event to get messages. But other events are also available
+
+Events	    Description
+onopen	    When a connection to the server is opened
+onmessage	When a message is received
+onerror	    When an error occurs
+</pre>

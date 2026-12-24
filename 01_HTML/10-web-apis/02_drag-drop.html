@@ -1,0 +1,59 @@
+<pre>
+The HTML Drag and Drop API allows users to drag an element and drop it into another location.
+
+The draggable="true" attribute makes an element draggable.
+Drag and drop uses three main events:
+ondragstart: Occurs when dragging starts.
+ondragover: Occurs when an element is dragged over a drop area.
+ondrop: Occurs when the element is dropped.
+
+Important Methods
+dataTransfer.setData(): Stores the data of the dragged element.
+dataTransfer.getData(): Retrieves the stored data.
+preventDefault(): Prevents the browser's default behavior.
+appendChild(): Moves the dragged element into the drop area.
+</pre>
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<script>
+function dragstartHandler(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function dragoverHandler(ev) {
+  ev.preventDefault();
+}
+
+function dropHandler(ev) {
+  ev.preventDefault();
+  const data = ev.dataTransfer.getData("text");
+  ev.target.appendChild(document.getElementById(data));
+}
+</script>
+</head>
+<body>
+
+<div id="div1" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
+
+<img id="img1" src="img_logo.gif" draggable="true" ondragstart="dragstartHandler(event)" width="336" height="69">
+
+</body>
+</html>
+
+<pre>
+draggable="true" → Makes an element draggable.
+
+ondragstart → Starts dragging.
+ondragover → Allows dropping.
+
+ondrop → Handles the drop operation.
+
+setData() → Stores dragged data.
+getData() → Retrieves dragged data.
+
+preventDefault() → Prevents default browser behavior. (default is open as link on drop)
+
+appendChild() → Adds the dragged element to the drop area.
+</pre>

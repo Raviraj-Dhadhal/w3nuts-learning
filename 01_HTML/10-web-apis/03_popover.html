@@ -1,0 +1,84 @@
+<pre>
+The Popover API is a built-in HTML feature used to create pop-up elements like menus, 
+tooltips, information boxes, and notifications.
+
+It allows us to show and hide pop-ups without writing JavaScript.
+
+The browser automatically handles displaying the popover on top of the page.
+
+Clicking outside the popover or pressing Esc closes it automatically.
+
+<hr>
+
+How It Works
+popover → Makes an element a popover. It remains hidden until opened.
+popovertarget → Connects a button to a popover using its ID.
+popovertargetaction → Specifies the action to perform on the popover.
+
+Tip: 
+popover (same as popover="auto") closes when you click outside it, and opening one closes any other open auto popover.
+popover="manual" stays open until you close it yourself. This suits things like toast notifications.
+</pre>
+
+<button popovertarget="tip1">Show Tip</button>
+
+<div id="tip1" popover>
+  Here we can show a helpful tip.
+</div>
+
+<hr>
+
+<pre>
+popovertargetaction="show" → Opens the popover.
+popovertargetaction="hide" → Closes the popover.
+popovertargetaction="toggle" → Opens or closes the popover.
+</pre>
+
+<button popovertarget="tip1" popovertargetaction="show">Show</button>
+<button popovertarget="tip1" popovertargetaction="hide">Hide</button>
+
+<div id="tip1" popover>
+Here we can show a helpful tip.
+</div>
+
+<hr>
+
+<pre>
+[popover] selector allows us to style it
+We also style the viewbox behind the popover with the CSS ::backdrop pseudo-element:
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+[popover] {
+  padding: 1rem;
+  border: 8px solid red;
+}
+[popover]::backdrop {
+  background: rgb(0 0 0 / 0.3); /* dims the page behind it */
+}
+</style>
+</head>
+<body>
+
+<button popovertarget="tip1" popovertargetaction="show">Show</button>
+<button popovertarget="tip1" popovertargetaction="hide">Hide</button>
+
+<div id="tip1" popover>
+  Here we can show a helpful tip.
+</div>
+
+</body>
+</html>
+
+<hr>
+
+<pre>
+popover V/S dialog
+
+Popover: Used for non-blocking elements like menus, tooltips, and hints. Users can continue using the page while it is open.
+Dialog: Used for modal boxes that require user attention before continuing, such as confirmation messages.
+</pre>
+

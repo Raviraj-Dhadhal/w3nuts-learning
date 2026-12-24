@@ -1,0 +1,136 @@
+<pre>
+A Web Worker is an external JavaScript file that runs scripts in the background.
+It runs independently of the main webpage without making the page unresponsive.
+Users can continue clicking, selecting, and interacting with the webpage while the worker runs.
+Web Workers are useful for performing heavy or CPU-intensive tasks in the background.
+</pre>
+
+<hr>
+
+<p>Check your browser supports Web Worker API</p>
+
+<script>
+if (typeof(Worker) !== "undefined") {
+  document.getElementById("result").innerHTML =
+    "Your browser supports Web Workers!";
+} else {
+  document.getElementById("result").innerHTML =
+    "Sorry, your browser does not support Web Workers.";
+}
+</script>
+
+<hr>
+
+<pre>
+Create an External JavaScript Worker File named demo_workers.js
+</pre>
+
+<script>
+var i = 0;
+
+function timedCount() {
+  i = i + 1;
+
+  postMessage(i);
+
+  setTimeout(timedCount, 500);
+}
+
+timedCount();
+</script>
+
+<pre>
+i stores the counter value.
+timedCount() increases the counter by 1.
+postMessage(i) sends the counter value to the HTML page.
+setTimeout() calls the function again after 500 milliseconds.
+</pre>
+
+<hr>
+
+<pre>To use the external JavaScript file, create a Web Worker object.</pre>
+
+<script>
+if (typeof(w) == "undefined") {
+  w = new Worker("demo_workers.js");
+}
+</script>
+
+<pre>
+new Worker() creates a new Web Worker.
+"demo_workers.js" specifies the external JavaScript file.
+The worker runs independently in the background.
+</pre>
+
+<hr>
+
+<p>The onmessage event is used to receive messages from the worker.</p>
+
+<script>
+w.onmessage = function(event) {
+  document.getElementById("result").innerHTML = event.data;
+};
+</script>
+
+<pre>
+onmessage executes when the worker sends a message.
+event.data contains the data received from the worker.
+innerHTML displays the received data on the webpage.
+</pre>
+
+<hr>
+
+<pre>
+terminate web worker 
+The terminate() method is used to stop a Web Worker and free browser resources.
+w.terminate();
+</pre>
+
+<hr>
+
+<pre>
+Reuse the Web Worker
+After terminating a worker, set its variable to undefined so that a new worker can be created.
+w = undefined;
+</pre>
+
+<hr>
+
+<p>Full code</p>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Web Worker API</h1>
+
+<p>Count numbers: <output id="result"></output></p>
+<button onclick="startWorker()">Start Worker</button> 
+<button onclick="stopWorker()">Stop Worker</button>
+
+<script>
+let w;
+
+function startWorker() {
+  const x = document.getElementById("result");
+  if(typeof(Worker) !== "undefined") {
+    if(typeof(w) == "undefined") {
+      w = new Worker("demo_workers.js");
+    }
+    w.onmessage = function(event) {
+      x.innerHTML = event.data;
+    };
+  } else {
+    x.innerHTML = "Sorry! No Web Worker support.";
+  }
+}
+
+function stopWorker() { 
+  w.terminate();
+  w = undefined;
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,125 @@
+<pre>
+The Web Storage API allows applications to store data locally in the user's browser.
+It stores large amounts of data without sending it to the server with every request.
+Web storage data is stored per origin (domain and protocol).
+All pages from the same origin can access the same stored data.
+</pre>
+
+<hr>
+
+<pre>
+Web Storage API Objects
+Web Storage provides two objects:
+
+i) localStorage
+Stores data without an expiration date.
+Data remains stored even after closing the browser.
+Useful for storing data that needs to be available later.
+
+ii) sessionStorage
+Stores data for one browser tab session.
+Data is deleted when the specific tab is closed.
+</pre>
+
+<p> Check Browser Support </p>
+<script>
+const x = document.getElementById("result");
+if (typeof(Storage) !== "undefined") {
+  x.innerHTML = "Your browser supports Web storage!";
+} else {
+  x.innerHTML = "Sorry, no Web storage support!";
+}
+</script>
+
+<pre>
+typeof(Storage) checks browser support.
+!== "undefined" checks whether Web Storage is available.
+</pre>
+
+<hr>
+
+<pre>
+localStorage Methods
+localStorage.setItem() → Stores data.
+localStorage.getItem() → Retrieves stored data.
+localStorage.removeItem() → Removes a specific item.
+localStorage.clear() → Removes all stored data.
+</pre>
+
+<script>
+// Store data
+localStorage.setItem("lastname", "Smith");
+localStorage.setItem("bgcolor", "yellow");
+
+// Retrieve data
+let name = localStorage.getItem("lastname");
+
+// Remove data
+localStorage.removeItem("lastname");
+</script>
+
+<hr>
+
+<p>Counting Clicks with localStorage</p>
+
+<script>
+function clickCounter() {
+  if (localStorage.clickcount) {
+    localStorage.clickcount =
+      Number(localStorage.clickcount) + 1;
+  } else {
+    localStorage.clickcount = 1;
+  }
+
+  document.getElementById("result").innerHTML =
+    "You have clicked the button " +
+    localStorage.clickcount + " time(s)!";
+}
+</script>
+
+<button onclick="clickCounter()">Click Me</button>
+
+<p id="result"></p>
+
+<hr>
+
+<pre>
+sessionStorage
+sessionStorage works similarly to localStorage.
+The main difference is that data is stored only for the current tab session.
+Data is deleted when the specific browser tab is closed.
+</pre>
+
+<script>
+sessionStorage.setItem("name1", "Smith");
+
+// Retrieve data
+let name1 = sessionStorage.getItem("name1");
+
+// Remove data
+sessionStorage.removeItem("name1");
+</script>
+
+<hr>
+
+<p>Counting Clicks with sessionStorage</p>
+
+<script>
+function clickCounter() {
+  if (sessionStorage.clickcount) {
+    sessionStorage.clickcount =
+      Number(sessionStorage.clickcount) + 1;
+  } else {
+    sessionStorage.clickcount = 1;
+  }
+
+  document.getElementById("result").innerHTML =
+    "You have clicked the button " +
+    sessionStorage.clickcount + " time(s) in this session!";
+}
+</script>
+
+<button onclick="clickCounter()">Click Me</button>
+
+<p id="result"></p>
+
