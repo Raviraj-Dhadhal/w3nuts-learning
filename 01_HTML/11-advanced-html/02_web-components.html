@@ -1,0 +1,100 @@
+<!--
+Web Components
+-->
+
+<pre>
+Web components allows you to create reusable or custtome elements
+
+Web components needs little javascript
+
+Web components consist three main technologies
+</pre>
+
+<hr>
+
+<pre>
+Temmplate Element
+
+The HTML template element is used to store HTML content that remains hidden when the page loads.
+The stored content can be displayed later using JavaScript.
+template.content holds the HTML content inside the template.
+cloneNode(true) creates a copy of the template content.
+appendChild() adds the copied content to the page.
+The same template can be copied and reused multiple 
+</pre>
+
+<template id="fruitTemplate">
+  <li class="fruit">New fruit</li>
+</template>
+
+<ul id="fruits">
+  <li>Apple</li>
+</ul>
+
+<button onclick="addFruit()">Add a fruit</button>
+
+<script>
+function addFruit() {
+  const template = document.getElementById("fruitTemplate");
+  const copy = template.content.cloneNode(true);
+  document.getElementById("fruits").appendChild(copy);
+}
+</script>
+
+<hr>
+
+<pre>
+Custom Elements 
+
+Custom elements are HTML elements that you create yourself.
+The name of a custom element must start with a lowercase letter and contain a hyphen (-).
+class HelloBox extends HTMLElement creates a new custom element.
+connectedCallback() is called whenever the element is added to the page.
+this refers to the custom element itself.
+getAttribute() is used to get the value of an element's attribute.
+customElements.define() registers the custom element so it can be used in the page.
+</pre>
+
+<hello-box name="Maria"></hello-box>
+<hello-box name="Ali"></hello-box>
+
+<script>
+class HelloBox extends HTMLElement {
+  connectedCallback() {
+    const name = this.getAttribute("name");
+    this.innerHTML = "<p>Hello, " + name + "!</p>";
+  }
+}
+
+customElements.define("hello-box", HelloBox);
+</script>
+
+<hr>
+
+<pre>
+Shadow DOM
+
+Shadow DOM is a hidden part inside a custom element.
+It allows an element to have its own HTML and CSS.
+CSS inside the Shadow DOM only affects elements inside it.
+attachShadow() is used to create a Shadow DOM.
+{mode: "open"} allows JavaScript to access the Shadow DOM.
+CSS inside the Shadow DOM does not affect elements outside it.
+</pre>
+
+<p>This paragraph is outside the shadow DOM.</p>
+
+<red-box></red-box>
+
+<script>
+class RedBox extends HTMLElement {
+  connectedCallback() {
+    const shadow = this.attachShadow({mode: "open"});
+    shadow.innerHTML =
+      "<style>p { color: red; }</style>" +
+      "<p>This paragraph is inside the shadow DOM.</p>";
+  }
+}
+
+customElements.define("red-box", RedBox);
+</script>

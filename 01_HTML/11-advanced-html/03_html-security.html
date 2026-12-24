@@ -1,0 +1,87 @@
+<!-- 
+
+HTML and Security – Theory Summary
+- Most website security is handled on the server, but HTML also provides tools to make websites safer.
+
+1. Use HTTPS
+HTTPS encrypts the data sent between the server and browser.
+HTTP sends data as plain text.
+Always use HTTPS in links, images, and scripts.
+Loading HTTP files on an HTTPS page may cause browser warnings or blocking.
+
+2. Show User Text Safely
+Never trust text entered by users.
+innerHTML reads user input as HTML, which can allow unwanted HTML or scripts.
+textContent displays user input as plain text.
+Always use textContent when displaying text entered by users.
+-->
+
+<input type="text" id="name" value="<b>Maria</b>">
+<button onclick="show()">Show</button>
+
+<p>With innerHTML:</p>
+<p id="html"></p>
+
+<p>With textContent:</p>
+<p id="text"></p>
+
+<script>
+function show() {
+  const name = document.getElementById("name").value;
+  document.getElementById("html").innerHTML = name;
+  document.getElementById("text").textContent = name;
+}
+</script>
+
+<!--
+3. Links to Other Sites
+target="_blank" opens a link in a new tab.
+Add rel="noopener" to prevent the new page from controlling the original page.
+
+4. Sandbox Iframes
+An iframe displays another webpage inside your webpage.
+The sandbox attribute adds security restrictions to an iframe.
+It can prevent scripts, form submissions, and popups.
+Use sandbox when displaying pages you do not control.
+-->
+
+<p>A normal iframe:</p>
+<iframe srcdoc="<p id='msg'>No script</p>
+<script>document.getElementById('msg').innerHTML = 'The script ran';</script>">
+</iframe>
+
+<p>An iframe with sandbox:</p>
+<iframe sandbox srcdoc="<p id='msg'>No script</p>
+<script>document.getElementById('msg').innerHTML = 'The script ran';</script>">
+</iframe>
+
+<!--
+5. Content Security Policy (CSP)
+Content Security Policy controls which scripts are allowed to run on a webpage.
+It can be added using a <meta> tag inside the <head> section.
+script-src 'self' allows scripts from your own website.
+It blocks inline scripts.
+-->
+
+<head>
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+</head>
+<body>
+
+<p id="msg">The script did not run.</p>
+
+<script>
+document.getElementById("msg").innerHTML = "The script ran.";
+</script>
+
+</body>
+
+<!--
+6. Forms and Passwords
+Always use type="password" for password fields.
+Use method="post" so passwords are not displayed in the URL.
+Only send forms to HTTPS pages.
+HTML validation, such as required, helps users but does not provide complete security.
+The server must always validate form data again.
+-->
+

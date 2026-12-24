@@ -1,0 +1,113 @@
+<!-- 
+HTML DOM 
+-->
+
+<pre>
+DOM is document object model
+
+when you load page, broswer reads HTML an build model that model is called DOM
+
+DOM is live and can change (with JS) but it will not do any change in HTML code
+
+DOM is not a copy of your HTML code - It is a structured, programmable representation of the document
+</pre>
+
+<hr>
+
+<pre>
+DOM tree is like family tree where html element stay top of that and any other below it
+
+Each box in tree called node
+bright box called elemental nodes while light box called text nodes
+ul is parent of li while li li are siblings
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+  <h1>Fruits</h1>
+  <ul>
+    <li>Apple</li>
+    <li>Banana</li>
+  </ul>
+</body>
+</html>
+
+<hr>
+
+<pre>
+Before changing element first you have to find it 
+
+easiest method is by finding id, so we use document.getElementById
+
+id must be unique
+</pre>
+
+<hr>
+
+<pre>
+You can find all same named tag simultanously using getElementsByTagName()
+</pre>
+
+<ul>
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Orange</li>
+</ul>
+
+<button onclick="makeRed()">Make all red</button>
+
+<script>
+function makeRed() {
+  const items =document.getElementsByTagName("li");
+  for (let i = 0; i < items.length; i++) {
+    items[i].style.color = "red";
+  }
+}
+</script>
+
+<hr>
+
+<pre>
+You can use createElement() to craete new element and appendChild() adds it to page
+</pre>
+
+<ul id="fruits">
+  <li>Apple</li>
+  <li>Banana</li>
+</ul>
+
+<button onclick="addFruit()">Add a fruit</button>
+
+<script>
+function addFruit() {
+  const item = document.createElement("li");
+  item.textContent = "Orange";
+  document.getElementById("fruits").appendChild(item);
+}
+</script>
+
+<hr>
+
+<pre>
+DOM is not same as your HTML code
+
+If something is missing in your HTML code, the browser adds it to the DOM.
+
+For example, the browser always adds a &lt;tbody&gt; element to a table, even if you did not write one
+</pre>
+
+<table>
+  <tr><td>Apple</td><td>Red</td></tr>
+  <tr><td>Banana</td><td>Yellow</td></tr>
+</table>
+
+<p id="result"></p>
+
+<script>
+const count = document.getElementsByTagName("tbody").length;
+document.getElementById("result").innerHTML = "Number of tbody elements: " + count;
+</script>
