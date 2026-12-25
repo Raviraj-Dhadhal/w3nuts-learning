@@ -1,0 +1,36 @@
+<!-- 
+CSS add by 3 ways
+
+External CSS  : using link element in HTML we can connect it, useful for same css in multiple page
+Internal CSS  : using style element in HTML page, useful for giving different style to single page 
+Inline CSS    : using style attribute in HTML element, useful for giving special/unique style to particular element
+-->
+
+<pre>External CSS</pre>
+<link rel="stylesheet" href="mystyle.css"> 
+
+<pre>Internal CSS</pre>
+<html>
+    <style>
+        body{
+            background-color: rgb(201, 184, 184);
+        }
+    </style>
+    <body></body>
+</html>
+
+<pre style="background-color: rgb(255, 0, 60);">Inline CSS</pre>
+
+<!-- 
+Cascading Order
+
+If some properties have been defined for the same selector (element) in different style sheets, 
+the value written in last will be considered (as it override all above things)
+
+1. Inline style (inside an HTML element)
+2. External and internal style sheets (in the head section)
+3. Browser default
+
+an inline style has the highest priority
+-->
+
