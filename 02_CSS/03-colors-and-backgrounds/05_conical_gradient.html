@@ -1,0 +1,112 @@
+<pre>
+    The CSS conic-gradient() function creates a conic gradient.
+    A conic gradient is a gradient with color transitions rotated around a center point.
+    To create a conic gradient you must define at least two colors.
+</pre>
+
+<pre>
+    Syntax
+    background-image: conic-gradient([from angle] [at position,] color [degree], color [degree], ...);
+
+    By default, angle is 0deg and position is center.
+    If no degree is specified, the colors will be spread equally around the center point.
+
+    #grad {
+        background-image: conic-gradient(red, yellow, green);
+    }
+</pre>
+
+<pre>
+    conic colour with degrees
+
+    #grad {
+        background-image: conic-gradient(red 45deg, yellow 90deg, green 210deg);
+    }
+</pre>
+
+<hr>
+
+<pre>
+    for pie chart creation just add border-radius: 50%
+
+    #grad {
+        background-image: conic-gradient(red, yellow, green, blue, black);
+        border-radius: 50%;
+    }
+</pre>
+
+<pre>
+    pie chart but equally distributed
+</pre>
+
+<html>
+    <style>
+        #grad{
+            height:200px;
+            width: 200px;
+            background-image: conic-gradient(red 0deg, red 90deg, yellow 90deg, yellow 180deg,
+                                                green 180deg, green 270deg, blue 270deg );
+            border-radius: 50%;
+        }
+    </style>
+    <body>
+        <div id="grad"></div>
+    </body>
+</html>
+
+<hr>
+
+<pre>
+    Conic Gradient With Specified From Angle
+    The [from angle] specifies an angle that the entire conic gradient is rotated by.
+
+    #grad {
+        background-image: conic-gradient(from 90deg, red, yellow, green);
+    }
+</pre>
+
+<pre>
+    The [at position] specifies the center of the conic gradient.
+    The following example shows a conic gradient with a center position of 60% 45%:
+</pre>
+
+<html>
+    <style>
+        #grad1{
+            height:200px;
+            width: 200px;
+            background-image: conic-gradient(at 60% 45%, red, yellow, green);
+            border-radius: 50%;
+        }
+    </style>
+    <body>
+        <div id="grad1"></div>
+    </body>
+</html>
+
+<hr>
+
+<pre>
+    repeating-conic-gradient() function is used to repeat conic gradients
+
+    #grad {
+        background-image: repeating-conic-gradient(red 10%, yellow 20%);
+        border-radius: 50%;
+    }
+</pre>
+
+<pre>A repeating conic gradient with defined color-starts and color-stops</pre>
+
+<html>
+    <style>
+        #grad2{
+            height:200px;
+            width: 200px;
+            background-image: repeating-conic-gradient(red 0deg 10deg, yellow 10deg 20deg, blue 20deg 30deg);
+            border-radius: 50%;
+        }
+    </style>
+    <body>
+        <div id="grad2"></div>
+    </body>
+</html>

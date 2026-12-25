@@ -1,0 +1,122 @@
+<pre>
+    The CSS radial-gradient() function creates a radial gradient.
+    A radial gradient is either an ellipse or a circle, and has a color transition that is spread out from the center point.
+    A radial gradient requires at least two color stops. Color stops are the colors you want to render smooth transitions among.
+</pre>
+
+<pre>
+    syntax:
+    background-image: radial-gradient(shape size at position, start-color, ..., last-color);
+    By default, shape is ellipse, size is farthest-corner, and position is center.
+</pre>
+
+<pre>
+    by default, evenly spaced color stops
+
+    #grad {
+        background-image: radial-gradient(red, yellow, green);
+    }
+
+    for differently spaced color stops 
+
+    #grad{
+        background-image: radial-gradient(red 5%, yellow 15%, green);
+    }
+</pre>
+
+<hr>
+
+<pre>
+    The shape parameter defines the shape of the gradient. It can take one of the following values:
+
+    ellipse (this is default)
+    circle
+
+    #grad {
+        background-image: radial-gradient(circle, red, yellow, green);
+    }
+</pre>
+
+<hr>
+
+<pre>
+    The size parameter defines the size of the gradient'ending shape. It can take one of the following values:
+
+    closest-side
+    farthest-side
+    closest-corner
+    farthest-corner (this is default)
+
+    #grad1 {
+        background-image: radial-gradient(closest-side at 70% 60%, red, yellow, black);
+    }
+
+    #grad2 {
+        background-image: radial-gradient(farthest-side at 70% 60%, red, yellow, black);
+    }
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#grad1 {
+  height: 150px;
+  width: 350px;
+  background-color: red; /* For browsers that do not support gradients */
+  background-image: radial-gradient(closest-side at 70% 60%, red, yellow, black);
+}
+
+#grad2 {
+  height: 150px;
+  width: 350px;
+  background-color: red; /* For browsers that do not support gradients */
+  background-image: radial-gradient(farthest-side at 70% 60%, red, yellow, black);
+}
+
+#grad3 {
+  height: 150px;
+  width: 350px;
+  background-color: red; /* For browsers that do not support gradients */
+  background-image: radial-gradient(closest-corner at 70% 60%, red, yellow, black);
+}
+
+#grad4 {
+  height: 150px;
+  width: 350px;
+  background-color: red; /* For browsers that do not support gradients */
+  background-image: radial-gradient(farthest-corner at 70% 60%, red, yellow, black);
+}
+</style>
+</head>
+<body>
+
+<h1>Radial Gradients - Different size keywords</h1>
+
+<h2>closest-side:</h2>
+<div id="grad1"></div>
+
+<h2>farthest-side:</h2>
+<div id="grad2"></div>
+
+<h2>closest-corner:</h2>
+<div id="grad3"></div>
+
+<h2>farthest-corner (default):</h2>
+<div id="grad4"></div>
+
+</body>
+</html>
+
+
+<hr>
+
+<pre>
+    repeating-radial-gradient() function is used to repeat radial gradients
+
+    #grad {
+        background-image: repeating-radial-gradient(red, yellow 10%, green 15%);
+    }
+</pre>
+
+
