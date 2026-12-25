@@ -1,0 +1,381 @@
+<pre>
+CSS background properties are used to add backgeound effect to element
+</pre>
+
+<hr>
+
+<pre>
+background-color used to give color to background of element
+</pre>
+
+<pre>
+opacity property specifies the opacity/transparency of an element.
+it can take value from 0.0 to 1.0
+The lower the value the less it visible/more transparent
+
+opacity property works for all of its child elements inherit the same transparency
+This can make the text inside a fully transparent element hard to read.
+</pre>
+
+<style>
+div {
+  background-color: green;
+  opacity: 0.3;
+}
+</style>
+
+<pre> We can add transparency using rgbA as it will be better than opacity, here child not inherit from parent like opacity</pre>
+
+<hr>
+
+<pre>
+The background-image property specifies an image to use as the background of an element.
+By default, the image is repeated so it covers the entire element.
+it also Specifies one or more background images for an element
+</pre>
+
+<style>
+    body{
+        background-image: url("https://www.w3schools.com/css/image.gif");
+    }
+</style>
+
+<hr>
+
+<pre>
+The background-repeat property sets if/how a background image will be repeated.
+By default, a background-image is repeated both vertically and horizontally.
+Some images should be repeated only horizontally or vertically, or they will look strange, like thi
+</pre>
+
+<style>
+    body {
+        background-image: url("https://www.w3schools.com/css/gradient_bg.png");
+    }
+</style>
+
+<pre>
+    if you want only repeat horizontally then use
+    background-repeat: repeat-x;
+
+    if you want only repeat verticalluy then use
+    background-repeat: repeat-y;
+
+    if you want only 1 time then use
+    background-repeat: no-repeat; // by default one time image will be shown
+
+    background-position property is used to set the starting position of the background image
+    By default, a background-image is placed at the top-left corner of an element
+</pre>
+
+<style>
+    body{
+        background-image: url("img_tree.png");
+        background-repeat: no-repeat;
+        background-position: right top;
+}
+
+</style>
+
+<pre>
+    You can add multiple background using background-image
+    The different background images are separated by commas, and the images are stacked on top of each other, 
+    where the first image is closest to the viewer.
+</pre>
+
+<style>
+#example1 {
+  background-image: url("https://www.w3schools.com/css/img_flwr.gif"), url("https://www.w3schools.com/css/paper.gif");
+  background-position: right bottom, left top;
+  background-repeat: no-repeat, repeat;
+}
+</style>
+
+<pre>
+    Multiple background images can be specified using either the individual background properties (as above) 
+    or with the background shorthand property.
+    The following example uses the background shorthand property (same result as example above):
+
+</pre>
+
+<style>
+#example1 {
+  background: url(img_flwr.gif) right bottom no-repeat, url(paper.gif) left top repeat;
+}
+</style>
+
+<hr>
+
+<pre>
+    background-attachment property will tell us whether image is scrollable with rest of page or fixed
+</pre>
+
+<style>
+body {
+  background-attachment: fixed;
+}
+</style>
+
+<style>
+body {
+  background-attachment: scroll;
+}
+</style>
+
+<hr>
+
+<pre>
+    background: is short hand property which contains:
+    background-color
+    background-image
+    background-position
+    background-size
+    background-repeat
+    background-attachment
+    background-origin
+    background-clip
+
+    background: Sets all the background properties in one declaration
+</pre>
+
+<style>
+    body{
+        background: #fff url("https://www.w3schools.com/css/img_tree.png") no-repeat right top;
+    }
+</style>
+
+<hr>
+
+<pre>
+    background-size property allows you to size the background images 
+    background size can be written in px,% or auto,contain,cover type keywords
+
+    auto is by default value and it's shows image in original size
+    contain value scales image up and down, to fit inside content area
+    cover value scales image to be as large as possible so that content area is 
+      completely covered by bg img (its width and height will be equal to, or larger than content area)
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#div1 {
+  border: 1px solid black;
+  background-image: url("https://www.w3schools.com/css/img_flwr.gif");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#div2 {
+  border: 1px solid black;
+  background-image: url("https://www.w3schools.com/css/img_flwr.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#div3 {
+  border: 1px solid black;
+  background-image: url("https://www.w3schools.com/css/img_flwr.gif");
+  background-repeat: no-repeat;
+  background-size: auto;  
+}
+</style>
+</head>
+<body>
+
+<h1>The background-size Property</h1>
+
+<p>Resize the browser window to see what happens.</p>
+
+<h2>background-size: contain</h2>
+<div id="div1">
+  <h2>Lorem Ipsum Dolor</h2>
+  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
+  <p>Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+</div>
+
+<h2>background-size: cover</h2>
+<div id="div2">
+  <h2>Lorem Ipsum Dolor</h2>
+  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
+  <p>Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+</div>
+
+<h2>background-size: auto (default)</h2>
+<div id="div3">
+  <h2>Lorem Ipsum Dolor</h2>
+  <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
+  <p>Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+</div>
+</body>
+</html>
+
+<pre>
+    background-size property also accepts multiple values (using a comma-separated list), 
+    when working with multiple backgrounds.
+
+
+<style>
+#div1 {
+  background-image: url(img_tree.gif), url(img_flwr.gif), url(paper.gif);
+  background-position: left top, right bottom, left top;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: contain, 150px, auto;
+}
+</style>
+</pre>
+
+<pre>
+CSS Full Size Background Image
+Now we want to have a background image that covers the entire browser window at all times.
+
+The requirements are as follows:
+
+Fill the entire page with the image (no white space)
+Scale image as needed
+Center image on page
+Do not cause scrollbars
+
+Here, we define the styles in the html element (the html element is always at least the height of the browser window). 
+Then we set a fixed and centered background on it. 
+Then adjust its size with the background-size property
+</pre>
+
+<style>
+html {
+  background: url(img_man.jpg) no-repeat center fixed;
+  background-size: cover;
+}
+</style>
+
+<pre>
+CSS Hero Image
+You could also use different background properties on a div to create a hero image (a large image with text),
+and place it where you want.
+</pre>
+
+<pre>
+.hero-image {
+  background: url(img_man.jpg) no-repeat center;
+  background-size: cover;
+  height: 500px;
+  position: relative;
+}
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero-image {
+  background: url(https://www.w3schools.com/css/img_man.jpg) no-repeat center; 
+  background-size: cover;
+  height: 500px;
+  position: relative;
+}
+
+.hero-text {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="hero-image">
+  <div class="hero-text">
+    <h1 style="font-size:50px">I am John Doe</h1>
+    <h3>And I'm a Photographer</h3>
+    <button>Hire me</button>
+  </div>
+</div>
+
+<p>Page content..</p>
+<p>Note that this technique will also make the image responsive: Resize the browser window to see the effect.</p>
+
+</body>
+</html>
+
+<hr>
+
+<pre>
+  The CSS background-origin property specifies where the background image is positioned.
+
+    padding-box - The background image starts from the top-left corner of the padding edge. This is default
+    border-box - The background image starts from the top-left corner of the border edge
+    content-box - The background image starts from the top-left corner of the content edge
+
+  Note: This property has no effect if the background-attachment property is set to "fixed".
+</pre>
+
+<style>
+#div1 {
+  border: 2px solid black;
+  padding: 35px;
+  background-image: url(img_flwr.gif);
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+}
+
+#div2 {
+  border: 2px solid black;
+  padding: 35px;
+  background-image: url(img_flwr.gif);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+
+#div3 {
+  border: 2px solid black;
+  padding: 35px;
+  background-image: url(img_flwr.gif);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+}
+</style>
+
+<hr>
+
+<pre>
+The CSS background-clip property defines how far the background (color, image, or gradient) should extend within an element.
+background-clip Specifies the painting area of the background
+
+This property can have one of the following values:
+border-box - The background extends behind the border. This is default
+padding-box - The background extends to the inside edge of the border
+content-box - The background extends to the edge of the content box
+</pre>
+
+<style>
+#div1 {
+  border: 5px dotted black;
+  padding: 35px;
+  background-image: url(paper.gif);
+  background-clip: border-box;
+}
+
+#div2 {
+  border: 5px dotted black;
+  padding: 35px;
+  background-image: url(paper.gif);
+  background-clip: padding-box;
+}
+
+#div3 {
+  border: 5px dotted black;
+  padding: 35px;
+  background-image: url(paper.gif);
+  background-clip: content-box;
+}
+</style>
