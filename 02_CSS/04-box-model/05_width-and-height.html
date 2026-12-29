@@ -1,0 +1,79 @@
+<pre>
+The height and width properties can have the following values:
+
+auto - This is default. The browser calculates the height and width
+length - Defines the height or width in px, cm, em, etc.
+% - Defines the height or width in percent of the containing block
+initial - Sets the height or width to its default value
+inherit - The height or width will be inherited from its parent value
+</pre>
+
+<pre>
+Note: Remember that the height and width properties do not include padding, borders, or margins! 
+They set the height/width of the area inside the padding, border, and margin of the element!
+</pre>
+
+<style>
+h2 {
+  height: 100px;
+  width: 500px;
+  background-color: powderblue;
+}
+</style>
+
+
+<h2>Set the height and width of an element</h2>
+
+<hr>
+
+<pre>
+The min-width and max-width properties are used to set the minimum and maximum width of an element.
+The min-height and max-height properties are used to set the minimum and maximum height of an element.
+</pre>
+
+<pre>
+The max-width property sets the maximum allowed width of an element.
+This prevents the width of an element to be larger than the max-width property value.
+
+One problem with the width property can occur when the browser window is smaller than the width of the element
+browser then adds a horizontal scrollbar to the page. So, using max-width will improve the browser's handling on small windows
+
+it uses with box-sizing:border-box;
+</pre>
+
+<pre>
+The max-width property can have the following values:
+
+length - Defines the maximum width in px, cm, etc.
+% - Defines the maximum width in percent of the containing block
+none - This is default. Means that there is no maximum width
+</pre>
+
+
+<pre>
+If you use both the width property and the max-width property on the same element, and the value of 
+width property is larger than the max-width property; the max-width property value will be used
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.div1 {
+  width: 100%; /* The element will try to be 100% of its parent's width */
+  max-width: 900px; /* But it will never exceed 900px in width */
+  padding:10px;
+  background-color: powderblue;
+}
+</style>
+</head>
+<body>
+
+<h2>Using both max-width and width</h2>
+
+<div class="div1">This div element has a width of 100% and a max-width of 900px.</div>
+
+<p>Resize the browser window to larger than 900 px wide to see the effect!</p>
+
+</body>
+</html>

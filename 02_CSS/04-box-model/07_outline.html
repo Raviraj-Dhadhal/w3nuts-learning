@@ -1,0 +1,141 @@
+<pre>
+Outline is a line that is drawn around elements, OUTSIDE the borders, to make the element "stand out"
+</pre>
+
+<style>
+p {
+  border: 2px solid black;
+  outline: #4CAF50 solid 10px;
+  margin: auto;  
+  padding: 20px;
+  text-align: center;
+}
+</style>
+<h2>CSS Outline</h2>
+<p>This element has a 2px black border and a green outline with a width of 10px.</p>
+
+<pre>
+Outline differs from borders! The outline is drawn outside the element's border, and may overlap other content
+Also, the outline is NOT a part of the element's dimensions
+the element's total width and height is not affected by the width of the outline
+</pre>
+
+<pre>
+outline-style - Specifies the style of the outline
+outline-color - Specifies the color of the outline
+outline-width - Specifies the width of the outline
+outline-offset - Adds space between the outline and the edge/border of an element
+outline - A shorthand property
+</pre>
+
+<hr>
+
+<pre>
+The outline-style property specifies the style of the outline, and can have one of the following values:
+
+dotted - Defines a dotted outline
+dashed - Defines a dashed outline
+solid - Defines a solid outline
+double - Defines a double outline
+groove - Defines a 3D grooved outline
+ridge - Defines a 3D ridged outline
+inset - Defines a 3D inset outline
+outset - Defines a 3D outset outline
+none - Defines no outline
+hidden - Defines a hidden outline
+</pre>
+
+<p class="dotted">A dotted outline</p>
+<style>p.dotted{outline-style:dotted}</style>
+
+<pre>
+None of the other outline properties will have ANY effect unless the outline-style property is set!
+</pre>
+
+<hr>
+
+<pre>
+The outline-width property specifies the width of the outline, and can have one of the following values:
+thin (typically 1px)
+medium (typically 3px)
+thick (typically 5px)
+A specific size (in px, pt, cm, em, etc)
+
+p {
+  padding: 5px;
+  outline-style: solid;
+  outline-color: green;
+  outline-width: thin;
+}
+
+</pre>
+
+<hr>
+
+<pre>
+outline-color property is used to set the color of the outline.
+
+p.ex1 {
+  outline-style: solid;
+  outline-color: red;
+}
+</pre>
+
+<hr>
+
+<pre>
+outlline is short hand for,
+outline : outline-width outline-style(mandatory) outline-color
+
+p.ex2 {outline: dotted red;}
+p.ex3 {outline: 7px solid yellow;}
+
+</pre>
+
+<hr>
+
+<pre>
+outline can also have rounded corners using border-radius
+
+p{
+    outline: thick ridge red;
+    border-radius: 25px;   
+}
+</pre>
+
+<hr>
+
+<pre>
+The outline-offset property adds a space between an outline and the edge/border of an element. 
+The space between an element and its outline is transparent.
+</pre>
+
+<style>
+p.ex5 {
+  margin: 30px;
+  padding: 5px;
+  background:yellow;
+  border: 1px solid black;
+  outline: 3px solid red;
+  outline-offset: 15px;
+}
+</style>
+<p class="ex5">Here, you can see the transparent thing</p>
+
+<pre>
+CSS Outline Offset with Negative Value
+The following example shows the use of an outline-offset with a negative value, 
+now the outline will be placed inside the border edg
+</pre>
+
+<style>
+p.ex6 {
+  margin: 30px;
+  padding: 5px;
+  background:yellow;
+  border: 1px solid black;
+  outline: 3px solid red;
+  outline-offset: -15px;
+}
+</style>
+<p class="ex6">Here, you can see the transparent thing</p>

@@ -1,0 +1,50 @@
+<pre>
+The max-width property defines the maximum width of an element.
+This property prevents the element's width from being larger than the specified value (it can be smaller, but not larger).
+This property is useful for creating responsive layouts and to ensure content readability across various screen sizes.
+
+it uses with border-sizing: border-box;
+</pre>
+
+<pre>
+Problem with width:
+Here we have a horizontally centered div element with a specific width (500px):
+
+using max-width instead:
+Now, we use the max-width property instead. This will improve the browser's handling of small windows:
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+div.ex1 {
+  width: 500px;
+  margin: auto;
+  border: 3px solid #73AD21;
+}
+
+div.ex2 {
+  max-width: 500px;
+  margin: auto;
+  border: 3px solid #73AD21;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Max-width</h2>
+
+<div class="ex1">This div element has width: 500px;</div>
+<br>
+
+<div class="ex2">This div element has max-width: 500px;</div>
+
+<p><strong>Tip:</strong> Drag the browser window to smaller than 500px wide, to see the difference between 
+the two divs!</p>
+
+</body>
+</html>
+
+
