@@ -1,0 +1,148 @@
+
+<h1>CSS Accessibility Styling</h1>
+
+<pre>
+CSS Accessibility Styling means using CSS to make a website
+easy to read, navigate, and use for everyone, including
+people with disabilities.
+
+It improves the visual clarity and user experience of a website.
+</pre>
+
+<hr>
+
+<h1>CSS Accessibility Styling Techniques</h1>
+
+<pre>
+Here are 6 important techniques to improve website accessibility:
+</pre>
+
+<hr>
+
+<h2>1. Provide High Color Contrast</h2>
+
+<pre>
+Always use clear contrast between text and background
+so users can easily read the content.
+
+Good Contrast
+body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+Bad Contrast
+body {
+  background-color: #eeeeee;
+  color: #cccccc;
+}
+</pre>
+
+<hr>
+
+<h2>2. Use Readable Fonts, Font Size and Line Height</h2>
+
+<pre>
+Use simple fonts, proper font sizes, and enough space
+between lines to make text easy to read.
+
+Use rem instead of px for font size because it allows
+users to resize text through browser settings.
+
+Good Example
+body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+Bad Example
+body {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  font-variant: small-caps;
+  line-height: 90%;
+}
+</pre>
+
+<hr>
+
+<h2>3. Provide Visible Focus Indicators</h2>
+
+<pre>
+Always provide a visible focus style for links, buttons,
+and input fields.
+
+It helps keyboard users identify which element is active.
+
+Example
+a:focus, button:focus, input:focus {
+  outline: 2px solid orange;
+}
+</pre>
+
+<hr>
+
+<h2>4. Never Hide Focus Outlines</h2>
+
+<pre>
+Never remove the default focus outline without providing
+another visible focus style.
+
+Bad Example
+button:focus {
+  outline: none;
+}
+
+Good Example
+button:focus {
+  outline: 2px solid orange;
+}
+</pre>
+
+<hr>
+
+<h2>5. Use CSS with Semantic HTML</h2>
+
+<pre>
+Use semantic HTML elements to give content proper meaning
+instead of using div for everything.
+
+CSS is used for styling, while HTML provides the structure.
+
+Example
+<nav>
+  Navigation links
+</nav>
+
+<aside>
+  Additional information
+</aside>
+
+nav, aside {
+  background-color: #333333;
+  color: white;
+}
+</pre>
+
+<hr>
+
+<h2>6. Respect User Preferences</h2>
+
+<pre>
+Some users prefer less animation because of motion sensitivity.
+
+Use prefers-reduced-motion to reduce or disable animations
+when users have enabled this setting on their device.
+
+Example
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</pre>
+
+<hr>
