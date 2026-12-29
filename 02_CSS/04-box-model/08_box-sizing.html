@@ -1,0 +1,85 @@
+<pre>
+width property specifies width of element's content area 
+Content area is portion inside padding, border, and margin of an element
+</pre>
+
+<pre>
+So, if an element has a specified width, the padding added to that element will be added to 
+the total width of the element, This is often an undesirable result.
+
+example: if width is 300px and padding is 25px then as you know webpage loads top to bottom
+         so 25 top 25 ottom so total occupied space by box is 350px instead of 300px
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+div.ex1 {
+  width: 300px;
+  background-color: yellow;
+}
+
+div.ex2 {
+  width: 300px;
+  padding: 25px;
+  background-color: lightblue;
+}
+</style>
+</head>
+<body>
+
+<h2>Padding and element width</h2>
+
+<div class="ex1">This div is 300px wide.</div>
+<br>
+
+<div class="ex2">The width of this div is 350px, even though it is defined as 300px in the CSS.</div>
+
+</body>
+</html>
+
+<hr>
+
+<pre>
+by default, width and height calculate like below:
+width + padding + border = actual width of an element
+height + padding + border = actual height of an element
+</pre>
+
+<pre>
+This means: When you set the width/height of an element, the element often appears bigger than you 
+have set (because the element's border and padding are added to the element's specified width/height).
+</pre>
+
+<pre>
+Solution: box-sizing
+
+box-sizing property defines how the width and height of an element are calculated: 
+should they include padding and borders, or not
+
+The box-sizing property can have the following values:
+
+content-box - This is default. The width and height properties includes only the content (border and padding are not included)
+border-box - The width and height properties includes content, padding and border
+</pre>
+
+<pre>
+So, to keep the width at 300px, no matter the amount of padding, you can use the box-sizing: border-box;
+This causes the element to maintain its actual width; if you increase the padding, the available content space will decrease.
+</pre>
+
+<style>
+div.ex4 {
+  width: 300px;
+  padding: 25px;
+  box-sizing: border-box;
+  background-color: lightblue;
+}
+</style>
+<div class="ex4">The width of this div remains at 300px, in spite of the 50px of total left and right padding, because of the box-sizing: border-box property.
+</div>
+
+<pre> You can see the difference in actual page with one without border-box and with border-box (see above)</pre>
+
+<pre>Many browsers already use box-sizing: border-box; for many form elements (but not all - which is why inputs and text areas look different at width: 100%;)</pre>

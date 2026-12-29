@@ -1,0 +1,97 @@
+<h3>
+    Margin
+</h3>
+
+<pre>
+CSS margin property is used to create space around elements, outside of any defined borders
+Margins define the distance between an element's border and the surrounding elements
+</pre>
+
+<pre>
+margin-top - sets the top margin of an element
+margin-right - sets the right margin of an element
+margin-bottom - sets the bottom margin of an element
+margin-left - sets the left margin of an element
+</pre>
+
+<pre>
+in four ways values can be assigned
+
+auto - broswer calculates the margin
+length - specifies a margin in px, pt, cm, etc.
+% - specifies a margin in % of the width of the containing element
+inherit - specifies that the margin should be inherited from the parent element
+</pre>
+
+<p>if you use margin shorthand then it will work as same as borders four value treating</p>
+
+<style>
+    p {
+    margin-right: 50px; 
+    margin: 25px 50px 75px 100px;
+    }
+</style>
+
+<pre> we can use margin as shorthand property also </pre>
+
+<hr>
+
+<h3> margin: auto; </h3>
+
+<pre> if you want horizontally center in its container then it will help </pre>
+
+<style>
+    p {
+        margin: auto;
+        width: 300px;
+        border: 1px solid red
+    }
+</style>
+
+<hr>
+
+<pre>
+You can set the margin property to inherit to let the margin be inherited 
+from the parent element.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+div {
+  border: 1px solid red;
+  margin-left: 100px;
+}
+
+p.ex1 {
+  margin-left: inherit;
+}
+</style>
+</head>
+<body>
+
+<h2>Use of the inherit value</h2>
+<p>Let the left margin be inherited from the parent element:</p>
+
+<div>
+<p class="ex1">This paragraph has an inherited left margin (from the div element).</p>
+</div>
+
+</body>
+</html>
+
+<hr>
+
+<h3> margin collapse concept </h3>
+
+<pre>
+margin collapse happens onlly for vertical (not for horizontal as webpages always designed toop to bottom)
+margin collapse happen and big margin wins
+
+example bottom is 50px for box1 and top is 30px for box2 then when they are put one below one
+ideally space should between them should be 50+30= 80px but it will be 50px due to bigger margin wins
+
+for 30px bottom for box1 and 3-px top for box2 then ideally 60px but 30px will be space between margin
+</pre>
+
