@@ -1,0 +1,50 @@
+<pre>
+CSS provides properties to control text overflow,
+word wrapping, line breaking and writing direction.
+
+1. text-overflow:
+   Specifies how hidden overflowed text is displayed.
+
+   - clip: Cuts off extra text.
+   - ellipsis: Shows three dots (...).
+
+   Example:
+   p {
+     width: 200px;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+   }
+
+2. word-wrap:
+   Allows long words to break and wrap onto
+   the next line.
+
+   Example:
+   p {
+     word-wrap: break-word;
+   }
+
+3. word-break:
+   Specifies how words should break.
+
+   - normal: Default line-breaking rules.
+   - break-all: Breaks words at any character.
+   - keep-all: Prevents words from breaking.
+
+4. writing-mode:
+   Specifies horizontal or vertical text direction.
+
+   - horizontal-tb: Horizontal text (default).
+   - vertical-rl: Vertical text, right to left.
+   - vertical-lr: Vertical text, left to right.
+
+IMPORTANT:
+- text-justify = Controls alignment and spacing of justified text.
+- text-overflow = Handles extra text.
+- word-wrap = Breaks long words.
+- word-break = Controls word-breaking rules.
+- writing-mode = Controls text direction.
+</pre>
+
+

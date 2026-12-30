@@ -1,0 +1,49 @@
+<pre>
+
+1. @font-face allows us to use custom fonts
+   on a webpage without installing them
+   on the user's computer.
+
+2. Upload the font file to your web server.
+   The browser downloads it when needed.
+
+3. COMMON FONT FORMATS:
+   - WOFF / WOFF2: Best for websites (smaller size).
+   - TTF: TrueType Font.
+   - OTF: OpenType Font.
+
+4. HOW TO USE CUSTOM FONTS:
+
+@font-face {
+  font-family: myFont;
+  src: url("myfont.woff");
+}
+
+p {
+  font-family: myFont;
+}
+
+5. BOLD CUSTOM FONT:
+   Use another @font-face rule with
+   font-weight: bold and a bold font file.
+
+@font-face {
+  font-family: myFont;
+  src: url("myfont-bold.woff");
+  font-weight: bold;
+}
+
+IMPORTANT DESCRIPTORS:
+- font-family: Defines the font name. (required)
+- src: Specifies the font file location. (required)
+- font-weight: Defines font thickness.
+- font-style: Defines normal or italic style.
+- font-stretch: Controls font width.
+- font-display: Controls font loading display.
+- unicode-range: Defines supported characters.
+
+REMEMBER:
+@font-face = Loads custom fonts.
+font-family = Applies custom fonts.
+WOFF/WOFF2 = Preferred web font formats.
+</pre>
