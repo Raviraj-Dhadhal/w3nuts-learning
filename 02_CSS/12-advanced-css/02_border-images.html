@@ -1,0 +1,99 @@
+<pre>
+The border-image property allows you to define an image to be used as the border around an element, 
+instead of the normal border.
+
+This property takes an image and slices it into nine sections, like a tic-tac-toe board. It then 
+places the corners at the corners, and the middle sections are repeated or stretched as you specify.
+
+The border-image property is a shorthand property for the following properties:
+border-image-source - defines the path to the image
+border-image-slice - defines how to slice the image
+border-image-width - defines the width of the image
+border-image-outset defines the amount by which the border image area extends beyond the border box
+border-image-repeat - defines how to repeat the image
+
+Note: For border-image to work, the element also needs the border property set!
+</pre>
+
+<hr>
+
+<pre>
+Syntax:
+border-image: url(border.png) 30 round; // you can use % also
+
+Explanation:
+- url(border.png): Specifies the image used as the border.
+- 30: Slices the image 30 pixels from each edge.
+- round: Repeats the middle section of the image to fill the border area and adjusts it to fit if needed.
+- stretch: Stretches the image to fill the border area.
+
+Important:
+- border: 10px solid transparent is required to create space for the image border.
+- padding adds space between the content and the border.
+- Different slice values change the appearance of the image border.
+</pre>
+
+<hr>
+
+<pre>
+Example 1 - Round:
+#borderimg {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url(border.png) 30 round;
+}
+
+Example 2 - Stretch:
+#borderimg {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url(border.png) 30 stretch;
+}
+
+Different Slice Values:
+- 50: Slices the image by 50 pixels.
+- 20%: Slices the image by 20 percent.
+- 30%: Slices the image by 30 percent.
+
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#borderimg1 {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url(https://www.w3schools.com/css/border.png) 50 round;
+  margin-bottom: 15px;
+}
+
+#borderimg2 {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url(https://www.w3schools.com/css/border.png) 20% round;
+  margin-bottom: 15px;  
+}
+
+#borderimg3 {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url(https://www.w3schools.com/css/border.png) 30% round;
+  margin-bottom: 15px;  
+}
+</style>
+</head>
+<body>
+
+<h1>The border-image Property</h1>
+
+<p>Different slice values completely changes the look of the border image:</p>
+
+<div id="borderimg1">border-image: url(border.png) 50 round;</div>
+<div id="borderimg2">border-image: url(border.png) 20% round;</div>
+<div id="borderimg3">border-image: url(border.png) 30% round;</div>
+
+</body>
+</html>
+
+

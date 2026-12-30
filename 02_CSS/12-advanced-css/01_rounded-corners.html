@@ -1,0 +1,77 @@
+<pre>
+border-radius is shorthand property of 
+
+border-top-left-radius, border-top-right-radius, border-bottom-left-radius, border-bottom-right-radius
+</pre>
+
+<pre>
+This property can be applied to all elements with a background-color, a border, or a background-image.
+</pre>
+
+<pre>
+Four values - border-radius: 15px 50px 30px 5px; (first value applies to top-left corner, second value applies to top-right corner, third value applies to bottom-right corner, and fourth value applies to bottom-left corner): 
+Three values - border-radius: 15px 50px 30px; (first value applies to top-left corner, second value applies to top-right and bottom-left corners, and third value applies to bottom-right corner):
+Two values - border-radius: 15px 50px; (first value applies to top-left and bottom-right corners, and the second value applies to top-right and bottom-left corners):
+One value - border-radius: 15px; (the value applies to all four corners, which are rounded equally)
+</pre>
+
+<pre>
+To create elliptical corners, you must specify two values for each radius, separated by a slash /. 
+The first value defines the horizontal radius, and the second value defines the vertical radius.
+
+To create a oval shape (for a rectangular element), or to create a circular shape (for a square element) set border-radius to 50%. 
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style> 
+#div1 {
+  border-radius: 70px / 30px;
+  background: #04AA6D;
+  width: 200px;
+  height: 150px; 
+}
+
+#div2 {
+  border-radius: 15px / 50px;
+  background: #04AA6D;
+  width: 200px;
+  height: 150px; 
+}
+
+#div3 {
+  border-radius: 50%;
+  background: #04AA6D;
+  width: 200px;
+  height: 150px;
+} 
+
+#div4 {
+  border-radius: 50%;
+  background: #04AA6D;
+  width: 200px;
+  height: 200px;
+} 
+</style>
+</head>
+<body>
+
+<h1>The border-radius Property</h1>
+
+<p>Elliptical shape - border-radius: 70px / 30px:</p>
+<div id="div1"></div>
+
+<p>Elliptical shape - border-radius: 15px / 50px:</p>
+<div id="div2"></div>
+
+<p>Oval shape - border-radius: 50%:</p>
+<div id="div3"></div>
+
+<p>Circular shape - border-radius: 50%:</p>
+<div id="div4"></div>
+
+</body>
+</html>
+
+

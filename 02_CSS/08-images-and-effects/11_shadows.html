@@ -1,0 +1,148 @@
+<pre>
+CSS Text Shadow
+
+The CSS text-shadow property is used to add shadows to text.
+
+Syntax:
+text-shadow: horizontal vertical blur color;
+
+Examples:
+
+1. Basic Shadow:
+h1 {
+  text-shadow: 2px 2px;
+}
+
+2. Shadow with Color:
+h1 {
+  text-shadow: 2px 2px red;
+}
+
+3. Shadow with Blur:
+h1 {
+  text-shadow: 2px 2px 5px red;
+}
+
+4. White Text with Black Shadow:
+h1 {
+  color: white;
+  text-shadow: 2px 2px 4px #000000;
+}
+
+5. Neon Glow Effect:
+h1 {
+  text-shadow: 0 0 3px #ff0000;
+}
+
+6. Multiple Shadows:
+h1 {
+  text-shadow: 0 0 3px red, 0 0 5px blue;
+}
+
+7. Border Around Text:
+h1 {
+  color: coral;
+  text-shadow: -1px 0 black, 0 1px black,
+               1px 0 black, 0 -1px black;
+}
+
+Important:
+- Horizontal value: Moves shadow left or right.
+- Vertical value: Moves shadow up or down.
+- Blur value: Controls shadow softness.
+- Color: Sets the shadow color.
+- Multiple shadows can be added using commas.
+</pre>
+
+<hr>
+
+<pre>
+CSS Box-Shadow Property
+
+The CSS box-shadow property is used to apply one or more shadows to an element.
+
+Syntax:
+box-shadow: horizontal vertical blur spread color inset;
+
+Examples:
+
+1. Basic Shadow:
+div {
+  box-shadow: 10px 10px;
+}
+
+2. Shadow with Color:
+div {
+  box-shadow: 10px 10px lightblue;
+}
+
+3. Shadow with Blur:
+div {
+  box-shadow: 10px 10px 5px lightblue;
+}
+
+4. Shadow with Spread Radius:
+div {
+  box-shadow: 10px 10px 5px 12px lightblue;
+}
+
+5. Inner Shadow (Inset):
+div {
+  box-shadow: 10px 10px 5px lightblue inset;
+}
+
+6. Multiple Shadows:
+div {
+  box-shadow: 5px 5px 8px blue,
+              10px 10px 8px red,
+              15px 15px 8px green;
+}
+
+7. Creating Shadow Cards:
+div.card {
+  width: 250px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2),
+              0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  text-align: center;
+}
+
+Important:
+- Horizontal: Moves shadow left or right.
+- Vertical: Moves shadow up or down.
+- Blur: Controls shadow softness.
+- Spread: Increases or decreases shadow size.
+- Color: Sets shadow color.
+- Inset: Creates an inner shadow.
+- Multiple shadows are separated by commas.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+div.polaroid {
+  width: 250px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  text-align: center;
+}
+
+div.container {
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Create Polaroid Images</h1>
+
+<p>The box-shadow property can be used to create polaroid images:</p>
+
+<div class="polaroid">
+  <img src="rock600x400.jpg" alt="Norway" style="width:100%">
+  <div class="container">
+    <p>Hardanger, Norway</p>
+  </div>
+</div>
+
+</body>
+</html>
