@@ -1,0 +1,388 @@
+<pre>
+Font Selection is Important
+Choosing the right font has a huge impact on how the readers experience a website.
+The right font can create a strong identity for your brand.
+Choosing a font that is easy to read is important. It is also important to choose a good color and size for your font.
+</pre>
+
+<pre>
+The CSS font-family property specifies the font for an element.
+Tip: The font-family property should hold several font names as a "fallback" system. 
+If the browser does not support the first font, it tries the next font. 
+The font names should be separated with a comma.
+
+Always start with the font you want, and always end with a generic family, to let the browser pick a 
+similar font in the generic family, if no other fonts are available.
+
+Note: If the font name is more than one word, it must be in quotation marks, like: "Times New Roman".
+</pre>
+
+<pre>
+In CSS, there are five generic font families:
+
+Serif fonts - have a small stroke at the edges of each letter. They create a sense of formality and elegance.
+Sans-serif fonts - have clean lines (no small strokes attached). They create a modern and minimalistic look.
+Monospace fonts - here all the letters have the same fixed width. They create a mechanical look.
+Cursive fonts - imitate human handwriting.
+Fantasy fonts - are decorative/playful fonts.
+</pre>
+
+<hr>
+
+<pre>
+What are Web Safe Fonts?
+Web safe fonts are fonts that are universally installed across all browsers and devices.
+</pre>
+
+<pre>
+Fallback Fonts
+However, there are no 100% completely web safe fonts. There is always a chance that a font is not found or is not installed properly.
+
+Therefore, it is very important to always use fallback fonts.
+
+This means that you should add a list of similar "backup fonts" in the font-family property. If the first font does not work, 
+the browser will try the next one, and the next one, and so on. Always end the list with a generic font family name.
+</pre>
+
+<pre>
+Web Safe Fonts for HTML and CSS
+The following list are the best web safe fonts for HTML and CSS:
+
+Arial (sans-serif)
+Verdana (sans-serif)
+Tahoma (sans-serif)
+Trebuchet MS (sans-serif)
+Times New Roman (serif)
+Georgia (serif)
+Garamond (serif)
+Courier New (monospace)
+Brush Script MT (cursive)
+
+Note: Before you publish your website, always check how your fonts appear on different browsers 
+and devices, and always use fallback fonts!
+</pre>
+
+<hr>
+
+<pre>
+Commonly Used Font Fallbacks
+Below are some commonly used font fallbacks, organized by the 5 generic font families:
+
+Serif
+Sans-serif
+Monospace
+Cursive
+Fantasy
+</pre>
+
+<style>
+.p1 {
+  font-family: "Times New Roman", Times, serif;
+}
+</style>
+<p class="p1">Hello jiiii</p>
+
+<hr>
+<hr>
+
+<pre>
+The CSS font-style property specifies the font style for a text..
+
+normal - The text is shown normally
+italic - The text is shown in italics
+oblique - The text is "leaning" (oblique is very similar to italic)
+
+p.oblique {
+  font-style: oblique;
+}
+</pre>
+
+<pre>
+The CSS font-weight property specifies how thick or thin characters in text should be displayed.
+
+normal - This is default. Defines normal characters
+bold - Defines thick characters
+bolder - Defines thicker characters
+lighter - Defines lighter characters
+100-900 - Defines from thin to thick characters. 400 is the same as normal, and 700 is the same as bold
+
+p.thicker {
+  font-weight: 900;
+}
+</pre>
+
+<pre>
+The CSS font-variant property specifies whether or not a text should be displayed in a small-caps font.
+In a small-caps font, all lowercase letters are converted to uppercase letters. However, the converted
+uppercase letters appears in a smaller font size than the original uppercase letters in the text.
+
+p.small {
+  font-variant: small-caps;
+}
+</pre>
+
+<hr>
+
+<pre>
+CSS FONT SIZE 
+
+The CSS font-size property is used to control
+the size of text on a webpage.
+
+1. ABSOLUTE SIZE
+Used to set a fixed text size.
+
+- px: Pixels (fixed and precise size).
+- xx-small, x-small, small, medium, large,
+  x-large, xx-large: Predefined font sizes.
+
+Example:
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+p {
+  font-size: 16px;
+}
+
+
+2. RELATIVE SIZE
+Font size changes according to the parent,
+root element, or screen size.
+
+- em: Relative to parent element's font size.
+- rem: Relative to root HTML element's font size.
+- %: Relative to parent element's font size.
+- smaller: Smaller than parent font size.
+- larger: Larger than parent font size.
+- vw: Relative to viewport width.
+
+
+3. IMPORTANT UNITS EXPLAINED
+
+A) PX (PIXELS)
+- Fixed and precise font size.
+- Does not automatically adjust according
+  to screen size or user font-size preferences.
+
+Example:
+p {
+  font-size: 16px;
+}
+
+
+B) EM
+- Relative to parent element's font size.
+- If parent font size is 16px:
+  2em = 32px
+  2.5em = 40px
+
+Example:
+h1 {
+  font-size: 2.5em;
+}
+
+
+C) REM
+- Relative to root (html) element's font size.
+- Default root font size is generally 16px.
+- 1rem = 16px by default.
+
+Example:
+html {
+  font-size: 16px;
+}
+
+h1 {
+  font-size: 2.5rem; /* 40px */
+}
+
+
+D) VW (VIEWPORT WIDTH)
+- 1vw = 1% of browser viewport width.
+- Font size changes when browser window width changes.
+
+Example:
+h1 {
+  font-size: 10vw;
+}
+
+p {
+  font-size: 5vw;
+}
+
+
+4. DIFFERENCE BETWEEN EM AND REM
+
+em:
+- Relative to parent element.
+- Can be affected by parent nesting.
+
+rem:
+- Relative to root HTML element.
+- Not affected by parent nesting.
+
+
+5. WHICH UNIT SHOULD YOU USE?
+
+- px  = Fixed and precise sizing.
+- em  = Depends on parent element.
+- rem = Consistent and scalable sizing.
+- %   = Depends on parent font size.
+- vw  = Depends on viewport width.
+
+
+IMPORTANT POINTS FOR EXAMS:
+
+1. font-size controls the size of text.
+2. px is an absolute unit.
+3. em depends on the parent element.
+4. rem depends on the root HTML element.
+5. vw depends on the viewport width.
+6. 1rem = 16px by default.
+7. 1vw = 1% of viewport width.
+
+NOTE:
+rem is generally recommended for consistent
+and scalable website font sizing.
+</pre>
+<hr>
+<pre>
+GOOGLE FONTS 
+
+1. Google Fonts are free fonts provided by Google.
+   They offer more than 1000 different fonts.
+
+2. HOW TO USE GOOGLE FONTS:
+   - Add the Google Fonts link inside the head tag.
+   - Apply the font using the font-family property.
+
+
+3. FALLBACK FONT:
+   Always specify a fallback font (serif or sans-serif)
+   in case the main font is unavailable.
+
+4. MULTIPLE GOOGLE FONTS:
+   Use the pipe (|) symbol to load multiple fonts.
+   Example: Audiowide|Sofia|Trirong
+
+5. STYLING:
+   Google Fonts can be styled using CSS properties
+   like font-size, color, font-weight and text-shadow.
+
+6. FONT EFFECTS:
+   Add &effect=effectname in the Google Fonts URL
+   and use the class font-effect-effectname in HTML.
+
+   Examples: fire, neon, outline, emboss.
+
+IMPORTANT POINTS:
+- Google Fonts are free.
+- Always use a fallback font.
+- Too many fonts can slow down webpage loading.
+- font-family applies the selected font.
+- font-effect adds special font effects.
+</pre>
+
+<head>
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css?family=Audiowide|Sofia|Trirong">
+
+<style>
+h1.a {
+  font-family: "Audiowide", sans-serif;
+}
+
+h1.b {
+  font-family: "Sofia", sans-serif;
+}
+
+h1.c {
+  font-family: "Trirong", serif;
+}
+</style>
+</head>
+
+<body>
+<h1 class="a">Audiowide Font</h1>
+<h1 class="b">Sofia Font</h1>
+<h1 class="c">Trirong Font</h1>
+</body>
+
+<hr>
+
+<pre>
+FONT PAIRING RULES 
+
+Font pairing means combining two fonts to make
+a website look attractive and readable.
+
+1. COMPLEMENT:
+   Choose fonts that look good together.
+
+2. FONT SUPERFAMILIES:
+   Use fonts from the same font family because
+   they are designed to work well together.
+
+3. CONTRAST IS KING:
+   Combine different font styles, like serif
+   and sans-serif, for better appearance.
+
+4. CHOOSE ONLY ONE BOSS:
+   One font should be more prominent than the other.
+   Create hierarchy using size, weight and color.
+
+POPULAR FONT PAIRINGS:
+
+- Georgia + Verdana
+- Helvetica + Garamond
+- Merriweather + Open Sans
+- Ubuntu + Lora
+- Abril Fatface + Poppins
+
+EXAMPLE:
+Use Georgia for headings and Verdana for paragraphs.
+
+IMPORTANT:
+Use complementary fonts, maintain contrast,
+and make one font more prominent than the other.
+</pre>
+
+<hr>
+
+<pre>
+font shorthand property is for 
+font-style
+font-variant
+font-weight
+font-stretch
+font-size
+line-height
+font-family
+</pre>
+
+<pre>
+Rules for the CSS Font Shorthand Property
+
+The font-size and font-family values are required. If one of the other values is missing, their default value are used.
+If defined, font-style, font-variant and font-weight must precede font-size.
+If defined, line-height must immediately follow font-size, preceded by "/", like this: 15px/30px.
+font-family must be the last value specified.
+
+p.a {
+  font: 20px Arial, sans-serif;
+}
+
+p.b {
+  font: italic bold 16px Arial, sans-serif;
+}
+
+p.c {
+  font: italic small-caps bold 15px/30px Georgia, serif;
+}
+</pre>
+
