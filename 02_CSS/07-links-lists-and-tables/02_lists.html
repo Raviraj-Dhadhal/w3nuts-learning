@@ -1,0 +1,119 @@
+<pre>
+CSS Styling Lists
+
+HTML has two main types of lists:
+1. ul - Unordered list (bullets).
+2. ol - Ordered list (numbers or letters).
+
+CSS List Properties:
+
+1. list-style-type:
+   Specifies the type of list marker.
+
+   Examples:
+   ul { list-style-type: circle; }
+   ul { list-style-type: disc; }
+   ul { list-style-type: square; }
+
+   ol { list-style-type: upper-roman; }
+   ol { list-style-type: lower-roman; }
+   ol { list-style-type: lower-alpha; }
+   ol { list-style-type: decimal; }
+
+2. list-style-image:
+   Replaces list markers with an image.
+
+   ul {
+     list-style-image: url('sqpurple.gif');
+     list-style-type: square;
+   }
+
+3. list-style-position:
+   Specifies the position of list markers.
+
+   outside: Markers appear outside the list item (default).
+   inside: Markers appear inside the list item.
+
+   ul { list-style-position: outside; }
+   ul { list-style-position: inside; }
+
+4. Remove List Markers:
+   Use list-style-type: none to remove bullets and numbers.
+
+   ul {
+     list-style-type: none;
+     margin: 0;
+     padding: 0;
+   }
+
+5. list-style Shorthand:
+   Sets all list properties in one declaration.
+
+   Order:
+   - list-style-type
+   - list-style-position
+   - list-style-image
+
+   Example:
+   ul {
+     list-style: square inside url("sqpurple.gif");
+   }
+
+6. Styling Lists with Colors:
+   You can use background, color, margin and padding
+   to style lists.
+
+   ol {
+     background: salmon;
+     padding: 20px;
+   }
+
+   ol li {
+     background: mistyrose;
+     color: darkred;
+     padding: 10px;
+     margin-left: 20px;
+   }
+
+Important:
+- ul creates an unordered list.
+- ol creates an ordered list.
+- li defines a list item.
+- list-style-type changes marker style.
+- list-style-image adds an image marker.
+- list-style-position changes marker position.
+- list-style is the shorthand property.
+
+All CSS List Properties:
+1. list-style
+2. list-style-image
+3. list-style-position
+4. list-style-type
+</pre>
+
+<hr>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+ul {
+  list-style-image: url('https://www.w3schools.com/css/sqpurple.gif');
+  list-style-type: square;  
+}
+</style>
+</head>
+<body>
+
+<h2>The list-style-image Property</h2>
+
+<p>The list-style-image property specifies an image as the list item marker:</p>
+
+<ul>
+  <li>Coffee</li>
+  <li>Tea</li>
+  <li>Coca Cola</li>
+</ul>
+
+</body>
+</html>
