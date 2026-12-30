@@ -1,0 +1,308 @@
+<h1>CSS has lot of properties for styling and formatting text</h1>
+
+<pre> color property used to color the text </pre>
+
+<hr>
+
+<pre>
+The text-align property is used to set the horizontal alignment of a text.
+
+This property can have one of the following values:
+left - Aligns the text to the left
+right - Aligns the text to the right
+center - Centers the text
+justify - Stretches the lines so that each line has equal width, & left and right margins are straight (like in magazines and newspapers)
+</pre>
+
+<style>
+div{border: 1px solid black; padding: 10px; width: 200px; height: 200px;}
+
+div.left{text-align:left;}
+div.right{text-align:right;}
+div.justify{text-align:justify;}
+</style>
+<div class="left">
+In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven't had the advantages that you've had.'
+</div>
+<div class="right">
+In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven't had the advantages that you've had.'
+</div>
+<div class="justify">
+In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven't had the advantages that you've had.'
+</div>
+
+<hr>
+
+<pre>The text-align-last property specifies how to align the last line of a text</pre>
+
+<pre>
+auto - Default value. The last line is justified and aligned left
+left - The last line is aligned to the left
+right - The last line is aligned to the right
+center - The last line is center-aligned
+justify - The last line is justified as the rest of the lines
+start - The last line is aligned at the start of the line
+end - The last line is aligned at the end of the line
+</pre>
+
+<hr>
+
+<pre>
+The vertical-align property sets the vertical alignment of an element.
+
+baseline - Default value. The element is aligned with the baseline of the parent
+length/% - Raises or lower an element by the specified length or percent
+sub - The element is aligned with the subscript baseline of the parent
+super - The element is aligned with the superscript baseline of the parent
+top - The element is aligned with the top of the tallest element on the line
+text-top - The element is aligned with the top of the parent element's font
+middle - The element is placed in the middle of the parent element
+bottom - The element is aligned with the lowest element on the line
+text-bottom - The element is aligned with the bottom of the parent element's font
+</pre>
+
+<style>
+img.a {
+  vertical-align: text-top;
+}
+</style>
+<h2>vertical-align: text-top:</h2>
+<p>Align the orange square to text-top: <img class="a" src="https://www.w3schools.com/css/sqorange.gif" width="9" height="9"></p> 
+
+<hr>
+
+<pre>
+The direction property specifies the text direction/writing direction within a block-level element
+
+Use this property together with the unicode-bidi property to set or return whether the text should 
+be overridden to support multiple languages in the same document.
+</pre>
+<style>
+p.ex1 {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}
+</style>
+<p class="ex1">This is right-to-left text direction.</p>
+
+<hr>
+<hr>
+
+<pre>
+The CSS text-decoration property is used to control the appearance of decorative lines on text.
+
+It is a shorthand property for the following individual properties:
+
+text-decoration-line
+text-decoration-color
+text-decoration-style
+text-decoration-thickness
+</pre>
+
+<hr>
+
+<pre>
+The CSS text-decoration-line property sets the type of decoration line added to the text.
+
+none - Default value. Displays no decoration line
+underline - The decoration line is displayed under the text
+overline - The decoration line is displayed over the text
+line-through - The decoration line is displayed through the text
+Tip: You can combine multiple values, like overline and underline to display lines both over and under a text
+</pre>
+
+<style>
+    p.ex {
+  text-decoration-line: overline underline;
+}
+</style>
+<p class="ex">Overline and underline text decoration.</p>
+
+<pre>
+The CSS text-decoration-color property is used to set the color of the decoration line.
+</pre>
+
+<style>
+    p.ex{
+        text-decoration-color : red
+    }
+</style>
+
+<pre>
+The CSS text-decoration-thickness property is used to set the thickness of the decoration line.
+
+It can have auto or % or px type value 
+</pre>
+
+<style>
+    p.ex{
+        text-decoration-thickness: 5px;
+    }
+</style>
+
+<hr>
+
+<pre>
+The CSS text-decoration property is a shorthand property for:
+
+text-decoration-line (required)
+text-decoration-color (optional)
+text-decoration-style (optional)
+text-decoration-thickness (optional)
+
+p {
+  text-decoration: underline red double 5px;
+}
+</pre>
+
+<pre>
+All links in HTML are underlined by default. Sometimes you see that links are styled with no underline 
+The text-decoration: none; is used to remove the underline from links, like this:
+</pre>
+
+<hr>
+<hr>
+
+<pre>
+The CSS text-transform property is used to control the capitalization of text in an element.
+
+It can be used to transform a text into uppercase or lowercase letters, or 
+capitalize the first letter of each word, without changing the original content in HTML
+
+This property can have one of the following values:
+
+none - No transformation. Text renders as it is
+capitalize - Transforms the first character of each word to uppercase
+uppercase - Transforms all characters to uppercase
+lowercase - Transforms all characters to lowercase
+</pre>
+
+<style>
+    p.exe{text-transform:capitalize}
+</style>
+<p class="exe">hello</p>
+
+<hr>
+<hr>
+
+<pre>
+The CSS text-indent property is used to specify the indentation of the first line in a text-block.
+
+Tip: Negative values are allowed. The first line will be indented to the left if the value is negative.
+
+p {
+  text-indent: 50px;
+}
+</pre>
+<pre>-------------------------------------------------</pre>
+<pre>
+The CSS letter-spacing property is used to specify the space between the characters in a text.
+
+Tip: Negative values are allowed.
+
+h1 {
+  letter-spacing: 5px;
+}
+
+h2 {
+  letter-spacing: -2px;
+}
+</pre>
+<pre>-------------------------------------------------</pre>
+<pre>
+CSS Line Height
+The CSS line-height property is used to specify the space between lines.
+
+Note: Negative values are not allowed.
+
+Example
+Specify the space between lines:
+
+p.small {
+  line-height: 0.8;
+}
+
+p.big {
+  line-height: 1.8;
+}
+</pre>
+<pre>-------------------------------------------------</pre>
+<pre>
+CSS Word Spacing
+The CSS word-spacing property is used to specify the space between the words in a text.
+
+Tip: Negative values are allowed.
+
+p.one {
+  word-spacing: 10px;
+}
+
+p.two {
+  word-spacing: -2px;
+}
+</pre>
+<pre>-------------------------------------------------</pre>
+<pre>
+The CSS white-space property specifies how white-space inside an element is handled.
+
+This property can have one of the following values:
+
+normal
+nowrap
+pre
+pre-line
+pre-wrap
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+p {
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<h1>Using white-space</h1>
+
+<p>
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+This is some text that will not wrap.
+</p>
+
+<p>Try to remove the white-space property to see the difference!</p>
+
+</body>
+</html>
+
+<hr>
+<hr>
+
+<pre>
+text-shadow property add shadow to text
+</pre>
+
+<pre>
+In its simplest use, you only specify the horizontal and the vertical shadow.
+In addition, you can add a shadow color and blur effect.
+
+syntax: text-shadow: 2px(horizontal) 5px(vertical) 4px(blur) #ff0000 (color of shadow)
+</pre>
+
+<pre>
+Multiple shadow effect
+
+h1 {
+  color: white;
+  text-shadow: 1px 1px 2px black, 0 0 25px blue, 0 0 5px red;
+}
+</pre>
