@@ -1,0 +1,147 @@
+<pre>
+A CSS pseudo-element is a keyword that can be added to a selector, to style a specific part of an element.
+
+Some common use for pseudo-elements:
+Style the first letter or first line, of an element
+Insert content before or after an element
+Style the markers of list items
+Style the user-selected portion of an element
+Style the viewbox behind a dialog box
+
+
+Pseudo-elements are denoted by a double colon (::) followed by the pseudo-element name
+
+Syntax
+selector::pseudo-element-name {
+  CSS properties
+}
+</pre>
+
+<hr>
+
+<pre>
+Pseudo-elements for Text
+
+Pseudo-elements style specific parts of text, such as the first line or first letter.
+
+1. ::first-line
+   Styles the first line of text.
+   Can only be applied to block-level elements.
+   Example:
+   p::first-line {
+     color: red;
+     font-size: 19px;
+   }
+
+2. ::first-letter
+   Styles the first letter of text.
+   Can only be applied to block-level elements.
+   Example:
+   p::first-letter {
+     color: red;
+     font-size: xx-large;
+   }
+
+3. Pseudo-elements with HTML Classes
+   Pseudo-elements can be combined with classes.
+   Example:
+   p.intro::first-letter {
+     color: red;
+     font-size: 200%;
+   }
+
+4. Multiple Pseudo-elements
+   Multiple pseudo-elements can be used together
+   to style different parts of the same paragraph.
+
+   Example:
+   p::first-letter {
+     color: red;
+     font-size: xx-large;
+   }
+
+   p::first-line {
+     color: blue;
+     font-variant: small-caps;
+   }
+
+Important:
+- ::first-line styles the first line.
+- ::first-letter styles the first letter.
+- Both work only on block-level elements.
+</pre>
+
+<hr>
+
+<pre>
+Pseudo-elements for Content
+
+Pseudo-elements for content are used to insert content and style specific parts of elements.
+
+1. ::before
+   Inserts content before an element's content.
+   Uses the content property.
+   Example:
+   h3::before {
+     content: url(smiley.gif);
+   }
+
+2. ::after
+   Inserts content after an element's content.
+   Uses the content property.
+   Example:
+   h3::after {
+     content: url(smiley.gif);
+   }
+
+3. ::marker
+   Styles list item markers (bullets and numbers).
+   Example:
+   ::marker {
+     color: red;
+     font-size: 23px;
+   }
+
+4. ::selection
+   Styles the text selected by the user.
+   Example:
+   ::selection {
+     color: red;
+     background: yellow;
+   }
+
+5. ::backdrop
+   Styles the background behind a dialog or popover.
+   Example:
+   dialog::backdrop {
+     background-color: lightgreen;
+   }
+
+Important:
+- ::before = Inserts content before.
+- ::after = Inserts content after.
+- ::marker = Styles list bullets/numbers.
+- ::selection = Styles selected text.
+- ::backdrop = Styles the area behind a dialog/popover.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+h3::before {
+  content: url(https://www.w3schools.com/css/smiley.gif);
+}
+</style>
+</head>
+<body>
+
+<h2>Using ::before</h2>
+
+<h3>This is a heading</h3>
+<p>The ::before pseudo-element inserts content before the content of an element.</p>
+
+</body>
+</html>
+
+

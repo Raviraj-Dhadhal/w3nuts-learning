@@ -81,3 +81,26 @@ Note: The value has to be a whole word, either alone, like class="top", or follo
 </body>
 </html>
 
+<hr>
+
+<pre>
+Advanced CSS Attribute Selectors
+
+1. [attribute^="value"]
+   Selects elements whose attribute value STARTS WITH the given value.
+   Example: [class^="top"]
+
+2. [attribute$="value"]
+   Selects elements whose attribute value ENDS WITH the given value.
+   Example: [class$="test"]
+
+3. [attribute*="value"]
+   Selects elements whose attribute value CONTAINS the given value.
+   Example: [class*="te"]
+
+4. Styling Form Elements:
+   Attribute selectors can style inputs based on their type.
+   Example:
+   input[type="text"] { background-color: pink; }
+   input[type="button"] { background-color: lightgreen; }
+</pre>
