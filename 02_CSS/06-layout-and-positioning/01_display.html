@@ -1,0 +1,132 @@
+<pre>
+The display property is an important CSS property for controlling layout. 
+It specifies whether an HTML element is treated as a block or an inline element.
+
+display property is used to override default behaviour of element from block and inline
+
+like, div is default block level element but using diplay: inline you can override it's behaviour
+
+More values of display:
+
+inline	        Displays an element as an inline element
+block	        Displays an element as a block element
+contents	    Makes the container disappear, making its child elements children of the element 
+                the next level up in the DOM
+flex	        Displays an element as a block-level flex container
+grid	        Displays an element as a block-level grid container
+inline-block	Displays an element as an inline-level block container. The element itself is 
+                formatted as an inline element, but you can apply height, width, padding, and margin values
+none	        The element is completely hidden from the document flow (does not take up any space).
+</pre>
+
+<hr>
+
+<pre>
+When using display: none; the element is completely hidden from the document flow and does not take up any space.
+
+It is commonly used with JavaScript to hide or show elements without deleting and recreating them.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#panel, .flip {
+  padding: 10px;
+  text-align: center;
+  background-color: #04AA6D;
+  color: white;
+  border: solid 1px #a6d8a8;
+  margin: auto;
+  cursor:pointer;
+}
+
+#panel {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<p class="flip" onclick="myFunction()">Click to show panel</p>
+
+<div id="panel">
+  <p>This panel contains a div element, which is hidden by default (display: none).</p>
+</div>
+
+<script>
+function myFunction() {
+  document.getElementById("panel").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
+<hr>
+
+<pre>
+Now, there are two option for hiding, display:none & visibility: hidden
+
+both hide the element but display: none; will erase the space element needed 
+while on visibility:hidden element is still taking space when it is hide 
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.imgbox {
+  float: left;
+  text-align: center;
+  width: 120px;
+  border: 1px solid gray;
+  margin: 4px;
+  padding: 6px;
+}
+
+button {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<h2>Difference between display:none and visiblity: hidden</h2>
+<p><strong>visibility:hidden</strong> hides the element, but it still takes up space in the layout.</p>
+<p><strong>display:none</strong> removes the element from the document. It does not take up any space.</p>
+
+<div class="imgbox" id="imgbox1">Box 1<br>
+  <img src="https://www.w3schools.com/css/img_5terre.jpg" alt="Italy" style="width:100%">
+  <button onclick="removeElement()">Remove</button>
+</div>
+
+<div class="imgbox" id="imgbox2">Box 2<br>
+  <img src="https://www.w3schools.com/css/img_lights.jpg" alt="Lights" style="width:100%">
+  <button onclick="changeVisibility()">Hide</button>
+</div>
+
+<div class="imgbox">Box 3<br>
+  <img src="https://www.w3schools.com/css/img_forest.jpg" alt="Forest" style="width:100%">
+  <button onclick="resetElement()">Reset All</button>
+</div>
+
+<script>
+function removeElement() {
+  document.getElementById("imgbox1").style.display = "none";
+}
+
+function changeVisibility() {
+  document.getElementById("imgbox2").style.visibility = "hidden";
+}
+
+function resetElement() {
+  document.getElementById("imgbox1").style.display = "block";
+  document.getElementById("imgbox2").style.visibility = "visible";
+}
+</script>
+
+</body>
+</html>
+
+
