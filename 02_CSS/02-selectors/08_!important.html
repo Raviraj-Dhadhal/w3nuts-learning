@@ -1,0 +1,58 @@
+<pre>
+The !important rule is used to give the value of a specific property the highest priority.
+The !important rule will override ALL previous styling rules for that specific property on that element!
+The !important keyword is added to the end of a CSS declaration, before the semicolon.
+
+Syntax
+selector {
+  property: value !important;
+}
+</pre>
+
+<hr>
+
+<pre>
+Important Points:
+
+1. !important overrides normal CSS rules for that property,
+   including inline styles, ID selectors and class selectors.
+
+2. Use !important sparingly because it can make CSS
+   difficult to maintain and debug.
+
+3. To override an !important rule, another !important
+   declaration must have higher priority in the CSS cascade.
+
+Uses of !important:
+
+1. Overriding CMS Styles
+   Useful when you cannot directly edit existing CSS.
+
+2. Respecting User Preferences
+   Used to disable animations for users who prefer
+   reduced motion.
+
+   Example:
+   @media (prefers-reduced-motion: reduce) {
+     * {
+       animation: none !important;
+       transition: none !important;
+     }
+   }
+
+3. Maintaining Consistent Styles
+   Useful for forcing specific styles on elements
+   such as buttons and links.
+
+   Example:
+   a.button {
+     background-color: gray !important;
+     color: white !important;
+   }
+
+Remember:
+- !important overrides normal declarations.
+- It applies only to the specific property.
+- When multiple !important rules conflict, CSS specificity and source order determine the winner.
+- Avoid using !important unnecessarily.
+</pre>

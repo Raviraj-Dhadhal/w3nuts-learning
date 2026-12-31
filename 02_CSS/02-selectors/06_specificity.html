@@ -1,0 +1,80 @@
+<pre>
+CSS specificity is an algorithm that determines which style declaration is ultimately applied to an element.
+
+If two or more CSS rules point to the same element, the declaration with the highest specificity will "win", 
+and that style will be applied to the HTML element.
+</pre>
+
+<hr>
+
+<pre>
+Specificity Hierarchy
+
+Specificity determines which CSS rule gets applied when multiple
+selectors target the same element.
+
+1. Inline Styles
+   Example: &lt;h1 style="color: pink;">
+   Highest priority.
+
+2. ID Selectors
+   Example: #navbar
+   Weight: 1-0-0
+
+3. Classes, Attribute Selectors and Pseudo-classes
+   Examples: .test, [type="text"], :hover
+   Weight: 0-1-0
+
+4. Elements and Pseudo-elements
+   Examples: h1, p, ::before, ::after
+   Weight: 0-0-1
+
+5. Universal Selector and :where()
+   Examples: *, :where()
+   Weight: 0-0-0
+
+Specificity Weight Notation (X-Y-Z):
+
+X = Number of ID selectors.
+Y = Number of class selectors, attribute selectors and pseudo-classes.
+Z = Number of element selectors and pseudo-elements.
+
+Rule:
+- Compare X first, then Y, then Z.
+- The higher value wins.
+- If specificity is equal, the latest CSS rule wins.
+
+Examples:
+
+1. #demo        = 1-0-0
+   p#demo       = 1-0-1 (WINS)
+
+2. #myDiv       = 1-0-0 (WINS)
+   div[id=myDiv]= 0-1-1
+
+3. .intro       = 0-1-0 (WINS)
+   h1           = 0-0-1
+
+4. Universal selector (*) has no specificity.
+   *            = 0-0-0
+
+5. Inline styles have higher priority than normal
+   ID, class and element selectors.
+
+Important Rules:
+
+- Inline style > ID > Class > Element > Universal.
+- ID selectors beat class selectors.
+- Class selectors beat element selectors.
+- Attribute selectors have the same weight as classes.
+- Pseudo-classes have the same weight as classes.
+- Pseudo-elements have the same weight as elements.
+- If specificity is equal, the last rule wins.
+- :where() always has 0-0-0 specificity.
+
+Example:
+#demo { color: blue; }
+#demo { color: orange; }
+
+Result: Orange (both same so last written win specificity).
+</pre>

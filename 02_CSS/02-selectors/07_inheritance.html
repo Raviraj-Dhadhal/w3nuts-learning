@@ -1,0 +1,58 @@
+<pre>
+Inheritance in css
+
+css inheritance is about what will ahppen if no value is given to property
+it will then either take value from parent element or default value
+
+There is two category for property in css inheritance
+
+i) inherited properties
+
+- Inherited properties are, by default, set to the computed value of the parent element.
+
+- Properties related to text, such as color, font-family, font-size, line-height, and text-align, 
+are typically inherited. This ensures consistent text styling throughout a document
+
+ii) non-inherited properties
+
+- If there is not set a value for a non-inherited property, the value is set to the initial (default) value of that property.
+
+- Properties related to the box model or layout, like border, background, margin, padding, width,
+and height, are typically not inherited.
+</pre>
+
+<hr>
+
+<pre>
+The inherit keyword is used to explicitly specify inheritance. 
+It works on both inherited and non-inherited properties.
+
+The initial keyword is used to explicitly specify default value. 
+It works on both inherited and non-inherited properties.
+</pre>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+p {
+  border: 1px solid red;
+}
+
+strong {
+  border: inherit;
+}
+
+.card p {
+border: inital; /*border reset to default*/
+}
+</style>
+</head>
+<body>
+
+<h1>The inherit Keyword</h1>
+
+<p>This is a paragraph with some <strong>important</strong> text.</p>
+
+</body>
+</html>
