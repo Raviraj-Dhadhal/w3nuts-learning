@@ -1,0 +1,245 @@
+<pre>
+CSS Table Borders
+
+The CSS border property is used to set the width, style, and color of table borders.
+
+1. Border Property:
+   Adds borders to tables, rows, and cells.
+
+   table, th, td {
+     border: 1px solid;
+   }
+
+2. Border Color:
+   Specifies the border color.
+
+   table, th, td {
+     border: 1px solid green;
+   }
+
+You will see two border after using 2nd example style file. To solve it,
+
+3. Border Collapse:
+   Removes double borders by combining borders into
+   a single border.
+
+   table {
+     border-collapse: collapse;
+   }
+
+   Values:
+   - collapse: Combines borders into one.
+   - separate: Displays separate borders (default).
+
+4. Table Padding:
+   Adds space between the border and cell content.
+
+   th, td {
+     padding: 10px;
+   }
+
+5. Border Spacing:
+   Sets the distance between adjacent cell borders.
+   Works only with border-collapse: separate.
+
+   table {
+     border-collapse: separate;
+     border-spacing: 15px;
+   }
+
+6. Outside Table Border:
+   Adds a border only around the entire table.
+
+   table {
+     border: 1px solid;
+   }
+
+</pre>
+
+<hr>
+
+<pre>
+CSS Table Width and Height
+
+CSS width and height properties are used to control the size of HTML tables.
+
+1. CSS Table Width in Percentage:
+   - Sets the table width according to the screen size.
+
+   Full-width table:
+   table {
+     width: 100%;
+   }
+
+   Half-width table:
+   table {
+     width: 50%;
+   }
+
+2. CSS Table Width in Fixed Length:
+   Sets a fixed width for the table.
+
+   table {
+     width: 500px;
+   }
+
+3. CSS Table Width Using Auto:
+   Allows the browser to calculate the table width.
+
+   table {
+     width: auto;
+   }
+
+4. CSS Table Height:
+   Sets the height of a table or its elements.
+
+   Example:
+   th {
+     height: 70px;
+   }
+
+</pre>
+
+<hr>
+
+<pre>
+CSS Table Alignment
+
+CSS provides two properties to align content inside
+table cells: text-align and vertical-align.
+
+1. Horizontal Alignment:
+   The text-align property sets the horizontal position
+   of content inside <th> and <td> elements.
+
+   Values:
+   - left: Aligns text to the left.
+   - right: Aligns text to the right.
+   - center: Aligns text to the center.
+
+   Example 1 - Center Alignment:
+   td {
+     text-align: center;
+   }
+
+   Example 2 - Left Alignment:
+   th {
+     text-align: left;
+   }
+
+   Note:
+   - <th> content is center-aligned by default.
+   - <td> content is left-aligned by default.
+
+2. Vertical Alignment:
+   The vertical-align property sets the vertical position
+   of content inside <th> and <td> elements.
+
+   Values:
+   - top: Aligns content to the top.
+   - middle: Aligns content to the middle (default).
+   - bottom: Aligns content to the bottom.
+
+   Example:
+   td {
+     height: 50px;
+     vertical-align: bottom;
+   }
+
+Important:
+- text-align: Controls horizontal alignment.
+- vertical-align: Controls vertical alignment.
+- Default horizontal alignment of th is center.
+- Default horizontal alignment of td is left.
+- Default vertical alignment is middle.
+</pre>
+
+<hr>
+
+<pre>
+CSS Table Styling
+
+1. CSS Table Padding:
+   The padding property adds space between the cell
+   content and its borders.
+
+   Example:
+   th, td {
+     padding: 10px;
+     text-align: left;
+   }
+
+2. CSS Horizontal Dividers:
+   The border-bottom property adds horizontal lines
+   between table rows.
+
+   Example:
+   th, td {
+     border-bottom: 1px solid #ddd;
+   }
+
+3. CSS Hoverable Table:
+   The :hover selector highlights a table row when
+   the mouse moves over it.
+
+   Example:
+   tr:hover {
+     background-color: coral;
+   }
+
+4. CSS Zebra-Striped Table:
+   The nth-child() selector adds different background
+   colors to alternate table rows.
+
+   Example:
+   tr:nth-child(even) {
+     background-color: #f2f2f2;
+   }
+
+5. CSS Table Color:
+   Sets background and text colors for table headers.
+
+   Example:
+   th {
+     background-color: #04AA6D;
+     color: white;
+   }
+
+Important:
+- padding: Adds space inside table cells.
+- border-bottom: Creates horizontal dividers.
+- :hover: Highlights rows when the mouse moves over them.
+- nth-child(even): Selects even-numbered rows.
+- background-color: Sets the background color.
+- color: Sets the text color.
+</pre>
+
+<hr>
+
+<pre>
+CSS Responsive Tables
+A responsive table will display a horizontal scrollbar if the screen is too small to display the full content.
+
+How to do it:
+Wrap the table element in a div container. so you will get horizontal scrollbar
+
+- Set the overflow-x property to auto for the div element: 
+
+
+div.tablecontainer {
+  overflow-x: auto;
+}
+</pre>
+
+<hr>
+
+<pre>
+Property	      Description
+
+border	        Sets all the border properties in one declaration
+border-collapse	Specifies whether or not table borders should be collapsed
+border-spacing	Specifies the distance between the borders of adjacent cells
+caption-side	  Specifies the placement of a table caption
+empty-cells	    Specifies whether or not to display borders and background on empty cells in a table
+table-layout	  Sets the layout algorithm to be used for a table
+</pre>
