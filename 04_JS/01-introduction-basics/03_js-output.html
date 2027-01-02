@@ -1,0 +1,88 @@
+<pre>
+JavaScript can "display" data in different ways:
+
+- Writing into an HTML element, using innerHTML or innerText.
+- Writing into the HTML output using document.write().
+- Writing into an alert box, using window.alert().
+- Writing into the browser console, using console.log().
+</pre>
+
+<pre>
+
+<!-- JAVASCRIPT OUTPUT METHODS -->
+
+1. Using innerHTML
+- Access an HTML element using document.getElementById("id").
+- Use innerHTML to change the HTML content of an element.
+- It allows you to insert HTML tags along with content.
+
+Example:
+document.getElementById("demo").innerHTML = "<h2>Hello World</h2>";
+
+2. Using innerText
+- Access an HTML element using document.getElementById("id").
+- Use innerText to change only the plain text inside an element.
+- HTML tags are displayed as text, not interpreted as HTML.
+
+Example:
+document.getElementById("demo").innerText = "Hello World";
+
+Difference:
+- innerHTML → Changes HTML content.
+- innerText → Changes only visible text.
+
+3. Using document.write()
+- Used to display output directly in the HTML document.
+- Mainly useful for testing purposes.
+- Using document.write() after the page has loaded will delete the existing HTML content.
+
+Example:
+document.write(5 + 6);  // Output: 11
+
+Important:
+- Avoid using document.write() in normal applications.
+- Use it mainly for testing.
+
+4. Using window.alert()
+- Displays data in a popup alert box.
+- The window keyword is optional because alert() belongs to the window object.
+
+Example:
+window.alert(5 + 6);
+
+OR
+
+alert(5 + 6);
+
+Output: A popup displaying 11.
+
+- As in javascript we can avoid using window keyword as it is global scope object.
+means variables, properties and methods by default belongs to window object. 
+So using window keywoord is optional
+
+5. Using console.log()
+- Displays output in the browser's developer console.
+- Mainly used for debugging and checking values.
+- The output is not displayed directly on the webpage.
+
+Example:
+console.log(5 + 6);
+
+Output: 11 (in browser console).
+
+6. JavaScript Print
+- JavaScript does not have its own print object or print method.
+- It can use window.print() to print the current webpage.
+- Opens the browser's print dialog.
+
+Example:
+<button onclick="window.print()">Print this page</button>
+
+QUICK REVISION:
+- innerHTML     → Displays or changes HTML content.
+- innerText     → Displays or changes plain text.
+- document.write() → Writes directly into the HTML document.
+- alert()       → Displays output in a popup box.
+- console.log() → Displays output in the browser console.
+- window.print() → Opens the print dialog.
+</pre>
