@@ -1,0 +1,297 @@
+<pre>
+
+JAVASCRIPT VARIABLES 
+
+1. What are Variables?
+- Variables are containers used to store data.
+- Variables are labels for data values.
+- Each variable has a name (identifier) and a value.
+
+Example:
+let x = 5;
+let y = 6;
+let z = x + y;
+
+Output:
+x = 5
+y = 6
+z = 11
+
+2. Ways to Declare Variables
+
+JavaScript provides 3 main keywords:
+
+1. let   → Value can be changed.
+2. const → Value cannot be reassigned.
+3. var   → Older way of declaring variables (not recommended).
+
+Example:
+let x = 5;
+const y = 10;
+var z = 15;
+
+Modern JavaScript:
+- Use let and const.
+- Avoid var.
+
+3. JavaScript Identifiers (Variable Names)
+
+- Identifiers are names given to variables.
+- Examples: age, sum, carName, x, y.
+
+Rules for naming variables:
+- Can contain letters, numbers, _ and $.
+- Must start with a letter, _ or $.
+- Cannot start with a number.
+- Names are case-sensitive (age and Age are different).
+- Reserved keywords cannot be used as variable names.
+- Spaces are not allowed in variable names.
+
+Valid names:
+let age = 20;
+let carName = "BMW";
+let _lastName = "John";
+let $price = 100;
+let _100 = 5;
+
+Invalid names:
+let 1name = "John";  // Starts with a number
+let my name = "John"; // Contains space
+let let = 10;        // Reserved keyword
+
+4. Underscore (_) in JavaScript
+
+- JavaScript treats underscore as a letter.
+- Variable names can start with or contain _.
+- Programmers sometimes use _ at the beginning to indicate private/internal variables by convention.
+
+Example:
+let _lastName = "Johnson";
+let _x = 2;
+let _100 = 5;
+
+5. Dollar Sign ($) in JavaScript
+
+- JavaScript treats $ as a letter.
+- Variable names can start with or contain $.
+- Sometimes used in JavaScript libraries and frameworks.
+
+Example:
+let $ = "Hello World";
+let $$$ = 2;
+let $myMoney = 5;
+
+6. Declaring Variables Using let
+
+- Declaring means creating a variable.
+- Use let when the variable's value needs to change.
+- A variable declared without a value contains undefined.
+
+Example:
+let carName;
+carName = "Volvo";
+
+OR
+
+let carName = "Volvo";
+
+7. Declaring Variables Using const
+
+- Use const when a variable should not be reassigned.
+- A const variable must be initialized when declared.
+- Its value cannot be reassigned later.
+
+Example:
+const carName = "Volvo";
+
+Invalid:
+const carName = "BMW"; // Error if already declared
+
+IMPORTANT:
+- const prevents reassignment.
+- For objects and arrays, const does not prevent changing their contents.
+
+8. Difference Between let and const
+
+let:
+- Value can be reassigned.
+- Declaration can be made without an initial value.
+
+Example:
+let age = 20;
+age = 25;  // Allowed
+
+const:
+- Value cannot be reassigned.
+- Must be initialized during declaration.
+
+Example:
+const age = 20;
+age = 25;  // Error
+
+9. Mixed Example (let and const)
+
+Example:
+const price1 = 5;
+const price2 = 6;
+let total = price1 + price2;
+
+Output:
+total = 11
+
+- price1 and price2 cannot be reassigned.
+- total can be reassigned because it uses let.
+
+10. Declaring Variables Automatically
+
+- JavaScript can create a global variable when an undeclared
+  identifier is assigned in non-strict mode.
+- This is not recommended.
+- In strict mode, it causes an error.
+
+Example:
+x = 5;
+y = 6;
+z = x + y;
+
+Best Practice:
+Always declare variables using let or const.
+
+11. Declaring Variables Using var
+
+- var is the older way of declaring variables.
+- It was commonly used before ES6 (2015).
+- let and const were introduced in ES6.
+- Avoid using var in modern JavaScript.
+
+Example:
+var x = 5;
+var y = 6;
+var z = x + y;
+
+12. When to Use var, let or const?
+
+Best practices:
+1. Always declare variables.
+2. Use const when reassignment is not needed.
+3. Use let when the value needs to change.
+4. Avoid var in modern JavaScript.
+5. Remember that const does not make object or array contents immutable.
+
+14. Declaring Multiple Variables in One Statement
+
+- Multiple variables can be declared in one statement.
+- Separate variables using commas.
+
+Example:
+let person = "John Doe", carName = "Volvo", price = 200;
+
+Multiple lines:
+let person = "John Doe",
+    carName = "Volvo",
+    price = 200;
+
+15. Assignment Operator (=)
+
+- The = symbol is called the assignment operator.
+- It assigns a value to a variable.
+- It is NOT the equality comparison operator.
+
+Example:
+let x = 10;
+
+x = x + 5;
+
+Output:
+x = 15
+
+Explanation:
+- Takes the current value of x.
+- Adds 5 to it.
+- Stores the result back in x.
+
+IMPORTANT:
+=  → Assignment operator.
+== → Equality comparison operator.
+=== → Strict equality comparison operator.
+
+16. JavaScript Arithmetic with Variables
+
+- JavaScript supports arithmetic operations using variables.
+- Common arithmetic operators include:
+
++ → Addition
+- → Subtraction
+* → Multiplication
+/ → Division
+% → Modulus (remainder)
+** → Exponentiation
+
+Example:
+let x = 5 + 2 + 3;
+
+Output:
+10
+
+17. Adding Strings (String Concatenation)
+
+- The + operator can join strings.
+- Joining strings is called concatenation.
+
+Example:
+let x = "John" + " " + "Doe";
+
+Output:
+John Doe
+
+18. Adding Numbers and Strings Together
+
+IMPORTANT:
+When using +, JavaScript can perform either addition
+or string concatenation.
+
+Example 1:
+let x = "5" + 2 + 3;
+
+Output:
+523
+
+Explanation:
+- "5" is a string.
+- The following values are converted to strings.
+- All values are concatenated.
+
+Example 2:
+let x = 2 + 3 + "5";
+
+Output:
+55
+
+Explanation:
+- 2 + 3 = 5 (Number addition).
+- 5 + "5" = "55" (String concatenation).
+
+--------------------------------------------------
+QUICK REVISION
+--------------------------------------------------
+
+let       → Variable can be reassigned.
+const     → Variable cannot be reassigned.
+var       → Older variable declaration keyword.
+=         → Assignment operator.
+==        → Equality comparison.
+===       → Strict equality comparison.
+String    → Text inside quotes.
+Number    → Numeric value without quotes.
+_         → Valid character in identifiers.
+$         → Valid character in identifiers.
+undefined → Default value of a declared but uninitialized variable.
++         → Addition or string concatenation.
+
+BEST PRACTICE:
+- Always declare variables.
+- Prefer const by default.
+- Use let when reassignment is required.
+- Avoid var.
+- Use meaningful variable names.
+</pre>
